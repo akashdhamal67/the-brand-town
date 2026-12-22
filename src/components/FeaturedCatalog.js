@@ -1,0 +1,94 @@
+import { FILTER_CATEGORIES } from '../data/navigation.js';
+import { getMergedCatalog, getProductEffectivePrice } from '../data/liveCatalog.js';
+import { renderProductCard } from './ProductCard.js';
+import { escapeHtml } from '../utils/html.js';
+
+export function getFilteredProducts(activeCategory, sortBy = 'featured', state = null) {
+  const catalog = getMergedCatalog(state);
+  let list =
+    !activeCategory || activeCategory === 'all'
+      ? [...catalog]
+      : catalog.filter(
+          (p) => p.category === activeCategory || (p.categories && p.categories.includes(activeCategory))
+        );
+
+  if (sortBy === 'price-asc') {
+    list.sort((a, b) => {
+      const pa = getProductEffectivePrice(a);
+      const pb = getProductEffectivePrice(b);
+      if (pa === null && pb === null) return 0;
+      if (pa === null) return 1;
+      if (pb === null) return -1;
+      return pa - pb;
+    });
+  } else if (sortBy === 'price-desc') {
+    list.sort((a, b) => {
+      const pa = getProductEffectivePrice(a);
+      const pb = getProductEffectivePrice(b);
+      if (pa === null && pb === null) return 0;
+      if (pa === null) return 1;
+      if (pb === null) return -1;
+      return pb - pa;
+    });
+  } else if (sortBy === 'newest') {
+    list.sort((a, b) => Number(Boolean(b.isNewArrival)) - Number(Boolean(a.isNewArrival)));
+  }
+
+  return list;
+}
+
+export function renderFeaturedCatalog(state) {
+  const items = getFilteredProducts(state.activeCategory, state.sortBy, state);
+  const sortBy = state.sortBy || 'featured';
+
+  return `
+    <section class="section section--ivory" id="featured" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">04 / Complete Catalog</span>
+            <h2 class="section-title" id="featured-heading">Featured Products</h2>
+          </div>
+          <p class="section-subtitle">
+            Every photograph is captured from authentic @thebrandtown.pune stock. Only verified prices from captions and store signage are listed; unpriced items show in-store inquiry status.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter products by category">
+            ${FILTER_CATEGORIES.map(
+              (cat) => `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${state.activeCategory === cat.id ? 'true' : 'false'}"
+                class="filter-tab ${state.activeCategory === cat.id ? 'is-active' : ''}"
+                data-action="set-category"
+                data-category="${escapeHtml(cat.id)}"
+              >
+                ${escapeHtml(cat.label)}
+              </button>
+            `
+            ).join('')}
+          </div>
+          <div class="catalog-tools">
+            <label for="catalog-sort" class="sr-only">Sort products</label>
+            <select id="catalog-sort" class="catalog-sort-select" aria-label="Sort products">
+              <option value="featured" ${sortBy === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+              <option value="newest" ${sortBy === 'newest' ? 'selected' : ''}>Newest Arrivals</option>
+              <option value="price-asc" ${sortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+              <option value="price-desc" ${sortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+            </select>
+            <span class="catalog-count" id="catalog-count">
+              ${items.length} ${items.length === 1 ? 'Piece' : 'Pieces'}
+            </span>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          ${items.map((product) => renderProductCard(product, state)).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}

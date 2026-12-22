@@ -1,0 +1,28 @@
+import { getMergedCatalog } from '../data/liveCatalog.js';
+import { renderProductCard } from './ProductCard.js';
+
+export function renderNewArrivals(state) {
+  const arrivals = getMergedCatalog(state)
+    .filter((p) => p.imageStatus === 'approved' && p.isNewArrival && p.active !== false)
+    .slice(0, 8);
+
+  return `
+    <section class="section" id="new-arrivals" aria-labelledby="new-arrivals-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">01 / Studio-Cleaned Arrivals</span>
+            <h2 class="section-title" id="new-arrivals-heading">New Arrivals</h2>
+          </div>
+          <p class="section-subtitle">
+            Verified garments isolated onto uniform #F4F4F4 3:4 studio backgrounds while preserving every original seam, print, label, and colour.
+          </p>
+        </div>
+
+        <div class="arrivals-grid">
+          ${arrivals.map((product) => renderProductCard(product, state)).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}

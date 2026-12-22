@@ -1,0 +1,432 @@
+{
+  "bt-slate-leather-jacket": {
+    "id": "bt-slate-leather-jacket",
+    "title": "Slate-Blue Mandarin Leather Jacket",
+    "department": "Leather Jackets",
+    "color": "Slate Blue",
+    "unitPrice": 900,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "cleanImage": "./assets/images/clean/Dgn_027.jpg"
+  },
+  "bt-black-leather-blazer": {
+    "id": "bt-black-leather-blazer",
+    "title": "Black Tailored Leather Blazer-Jacket",
+    "department": "Leather Jackets",
+    "color": "Black",
+    "unitPrice": 900,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "cleanImage": "./assets/images/clean/Dgn_028.jpg"
+  },
+  "bt-indigo-utility-denim": {
+    "id": "bt-indigo-utility-denim",
+    "title": "Indigo Belted Utility Denim Jacket",
+    "department": "Denim Jackets",
+    "color": "Washed Indigo",
+    "unitPrice": null,
+    "priceLabel": "3 Denim Jackets @ ₹1,000",
+    "bundleNote": "3 Denim Jackets @ ₹1,000",
+    "cleanImage": "./assets/images/clean/Dgn_029.jpg"
+  },
+  "bt-ecru-denim-trucker": {
+    "id": "bt-ecru-denim-trucker",
+    "title": "Off-White Denim Trucker Jacket",
+    "department": "Denim Jackets",
+    "color": "Off-White",
+    "unitPrice": null,
+    "priceLabel": "3 Denim Jackets @ ₹1,000",
+    "bundleNote": "3 Denim Jackets @ ₹1,000",
+    "cleanImage": "./assets/images/clean/Dgn_030.jpg"
+  },
+  "bt-blush-utility-shacket": {
+    "id": "bt-blush-utility-shacket",
+    "title": "Blush Oversized Utility Pocket Shacket",
+    "department": "Oversized Shirts",
+    "color": "Muted Blush",
+    "unitPrice": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "cleanImage": "./assets/images/clean/blush07.jpg"
+  },
+  "bt-jeans-iceblue-wide": {
+    "id": "bt-jeans-iceblue-wide",
+    "title": "Ice-Blue Wide-Leg Baggy Jeans",
+    "department": "Baggy Jeans",
+    "color": "Ice Blue",
+    "unitPrice": 300,
+    "priceLabel": "₹300 · 3 Baggy Jeans @ ₹1,000",
+    "bundleNote": "Ladies Jeans @ ₹300 · 3 Baggy Jeans @ ₹1,000",
+    "cleanImage": "./assets/images/clean/Dgn_034.jpg"
+  },
+  "bt-jeans-wideleg-vintage": {
+    "id": "bt-jeans-wideleg-vintage",
+    "title": "Classic Indigo Wide-Leg Baggy Jeans",
+    "department": "Baggy Jeans",
+    "color": "Vintage Indigo",
+    "unitPrice": 300,
+    "priceLabel": "₹300 · 3 Baggy Jeans @ ₹1,000",
+    "bundleNote": "Ladies Jeans @ ₹300 · 3 Baggy Jeans @ ₹1,000",
+    "cleanImage": "./assets/images/clean/Dgn_035.jpg"
+  },
+  "bt-jeans-ashgrey-wide": {
+    "id": "bt-jeans-ashgrey-wide",
+    "title": "Ash-Grey Relaxed Wide-Leg Jeans",
+    "department": "Baggy Jeans",
+    "color": "Ash Grey",
+    "unitPrice": 300,
+    "priceLabel": "₹300 · 3 Baggy Jeans @ ₹1,000",
+    "bundleNote": "Ladies Jeans @ ₹300 · 3 Baggy Jeans @ ₹1,000",
+    "cleanImage": "./assets/images/clean/Dgn_036.jpg"
+  },
+  "bt-trousers-ecru-wide": {
+    "id": "bt-trousers-ecru-wide",
+    "title": "Ecru Straight Wide-Leg Trousers",
+    "department": "Trousers",
+    "color": "Warm Ecru",
+    "unitPrice": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "cleanImage": "./assets/images/clean/Dgn_038.jpg"
+  },
+  "bt-sweatshirt-cobalt": {
+    "id": "bt-sweatshirt-cobalt",
+    "title": "Cobalt \"One Time\" Graphic Sweatshirt",
+    "department": "Crop Sweatshirts",
+    "color": "Cobalt Blue",
+    "unitPrice": 400,
+    "priceLabel": "₹400 · 3 @ ₹1,000",
+    "bundleNote": "Crop Sweatshirts 1 @ ₹400 · 3 @ ₹1,000",
+    "cleanImage": "./assets/images/clean/Dgn_040.jpg"
+  },
+  "bt-sweatshirt-mustard": {
+    "id": "bt-sweatshirt-mustard",
+    "title": "Mustard \"WINTER\" Crewneck Sweatshirt",
+    "department": "Crop Sweatshirts",
+    "color": "Ochre Mustard",
+    "unitPrice": 400,
+    "priceLabel": "₹400 · 3 @ ₹1,000",
+    "bundleNote": "Crop Sweatshirts 1 @ ₹400 · 3 @ ₹1,000",
+    "cleanImage": "./assets/images/clean/Dgn_042.jpg"
+  },
+  "bt-sweatshirt-dustyrose": {
+    "id": "bt-sweatshirt-dustyrose",
+    "title": "Dusty-Rose Graphic Crop Sweatshirt",
+    "department": "Crop Sweatshirts",
+    "color": "Dusty Rose",
+    "unitPrice": 400,
+    "priceLabel": "₹400 · 3 @ ₹1,000",
+    "bundleNote": "Crop Sweatshirts 1 @ ₹400 · 3 @ ₹1,000",
+    "cleanImage": "./assets/images/clean/Dgn_043.jpg"
+  },
+  "bt-knit-slate-striped": {
+    "id": "bt-knit-slate-striped",
+    "title": "Slate-Blue Striped-Sleeve Fuzzy Sweater",
+    "department": "Knitwear",
+    "color": "Slate Blue",
+    "unitPrice": 350,
+    "priceLabel": "₹350 · 2 @ ₹600",
+    "bundleNote": "Angoora 1 @ ₹350 · 2 @ ₹600",
+    "cleanImage": "./assets/images/clean/Dgn_044.jpg"
+  },
+  "bt-pearl-knit-sweater": {
+    "id": "bt-pearl-knit-sweater",
+    "title": "Pearl-Embellished Cream Fuzzy Sweater",
+    "department": "Knitwear",
+    "color": "Cream Pastel",
+    "unitPrice": 350,
+    "priceLabel": "₹350 · 2 @ ₹600",
+    "bundleNote": "Angoora 1 @ ₹350 · 2 @ ₹600",
+    "cleanImage": "./assets/images/clean/Dgn_045.jpg"
+  },
+  "bt-knit-polkadot-cream": {
+    "id": "bt-knit-polkadot-cream",
+    "title": "Polka-Dot Cream Fuzzy Knit Sweater",
+    "department": "Knitwear",
+    "color": "Ivory / Rose / Slate",
+    "unitPrice": 350,
+    "priceLabel": "₹350 · 2 @ ₹600",
+    "bundleNote": "Angoora 1 @ ₹350 · 2 @ ₹600",
+    "cleanImage": "./assets/images/clean/Dgn_047.jpg"
+  },
+  "bt-cognac-leather-jacket": {
+    "id": "bt-cognac-leather-jacket",
+    "title": "Cognac Brown Zip Leather Jacket",
+    "department": "Leather Jackets",
+    "color": "Cognac Brown",
+    "unitPrice": 900,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-camel-leather-shacket": {
+    "id": "bt-camel-leather-shacket",
+    "title": "Camel Buttoned Leather Shirt-Jacket",
+    "department": "Leather Jackets",
+    "color": "Camel Tan",
+    "unitPrice": 900,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-icewash-denim-varsity": {
+    "id": "bt-icewash-denim-varsity",
+    "title": "Ice-Wash Zip-Up Denim Varsity Jacket",
+    "department": "Denim Jackets",
+    "color": "Ice Wash / Grey",
+    "unitPrice": null,
+    "priceLabel": "3 Denim Jackets @ ₹1,000",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-stockholm-sweatshirt": {
+    "id": "bt-stockholm-sweatshirt",
+    "title": "Stockholm 1989 Oversized Sweatshirt",
+    "department": "Hoodies & Sweatshirts",
+    "color": "Jet Black",
+    "unitPrice": 200,
+    "priceLabel": "Sweaters From ₹200",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-knit-charcoal-ombre": {
+    "id": "bt-knit-charcoal-ombre",
+    "title": "Charcoal Ombré Fuzzy Knit Sweater",
+    "department": "Knitwear",
+    "color": "Charcoal / Ivory",
+    "unitPrice": 350,
+    "priceLabel": "₹350 · 2 @ ₹600",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-black-denim-trucker": {
+    "id": "bt-black-denim-trucker",
+    "title": "Black Denim Trucker Jacket",
+    "department": "Denim Jackets",
+    "color": "Washed Black",
+    "unitPrice": null,
+    "priceLabel": "3 Denim Jackets @ ₹1,000",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-black-shearling-leather": {
+    "id": "bt-black-shearling-leather",
+    "title": "Belted Shearling-Collar Leather Jacket",
+    "department": "Leather Jackets",
+    "color": "Black / Cream",
+    "unitPrice": 900,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-varsity-jackets-duo": {
+    "id": "bt-varsity-jackets-duo",
+    "title": "San Francisco & Crimson Varsity Jackets",
+    "department": "Baseball & Varsity",
+    "color": "Cream / Crimson",
+    "unitPrice": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-letterman-lavender": {
+    "id": "bt-letterman-lavender",
+    "title": "Ivory & Lavender Letterman Jacket",
+    "department": "Letterman Edit",
+    "color": "Ivory / Lavender",
+    "unitPrice": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-crop-sweatshirt-blue": {
+    "id": "bt-crop-sweatshirt-blue",
+    "title": "Powder-Blue Graphic Crop Sweatshirt",
+    "department": "Crop Sweatshirts",
+    "color": "Powder Blue",
+    "unitPrice": 400,
+    "priceLabel": "1 @ ₹400 · 3 @ ₹1,000",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-crop-sweatshirt-crimson": {
+    "id": "bt-crop-sweatshirt-crimson",
+    "title": "Crimson Embossed Crop Sweatshirt",
+    "department": "Crop Sweatshirts",
+    "color": "Crimson",
+    "unitPrice": 400,
+    "priceLabel": "1 @ ₹400 · 3 @ ₹1,000",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-crop-sweatshirt-emerald": {
+    "id": "bt-crop-sweatshirt-emerald",
+    "title": "Emerald Graphic Crewneck Sweatshirt",
+    "department": "Crop Sweatshirts",
+    "color": "Emerald Green",
+    "unitPrice": 400,
+    "priceLabel": "1 @ ₹400 · 3 @ ₹1,000",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-crop-hoodie-terracotta": {
+    "id": "bt-crop-hoodie-terracotta",
+    "title": "Terracotta Trefoil Crop Hoodie",
+    "department": "Crop Hoodies",
+    "color": "Terracotta",
+    "unitPrice": 400,
+    "priceLabel": "1 @ ₹400 · 3 @ ₹1,000",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-fleece-hoodie-ivory": {
+    "id": "bt-fleece-hoodie-ivory",
+    "title": "Ivory Zip-Up Fleece Hoodie",
+    "department": "Winter Layers",
+    "color": "Ivory",
+    "unitPrice": 200,
+    "priceLabel": "Sweaters From ₹200",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-mens-graphic-tees": {
+    "id": "bt-mens-graphic-tees",
+    "title": "Black Graphic & Cobalt Drop-Shoulder Tees",
+    "department": "",
+    "color": "Black / Cobalt",
+    "unitPrice": 200,
+    "priceLabel": "Men Tee ₹200 · Drop Shoulder ₹500",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-mens-wear-shirts": {
+    "id": "bt-mens-wear-shirts",
+    "title": "bt-mens-wear-shirts",
+    "department": "",
+    "color": "Assorted",
+    "unitPrice": 200,
+    "priceLabel": "Men T-Shirt @ ₹200",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-tops-pearl-pinstripe": {
+    "id": "bt-tops-pearl-pinstripe",
+    "title": "Pearl-Studded Black & Pinstripe Tops",
+    "department": "Trending Tops",
+    "color": "Black / Pinstripe",
+    "unitPrice": null,
+    "priceLabel": "Buy any 3 Tops @ ₹500",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-tops-crimson-gingham": {
+    "id": "bt-tops-crimson-gingham",
+    "title": "Crimson Fold-Collar & Gingham Tops",
+    "department": "Trending Tops",
+    "color": "Crimson / Gingham",
+    "unitPrice": null,
+    "priceLabel": "Buy any 3 Tops @ ₹500",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-tops-floral-olive": {
+    "id": "bt-tops-floral-olive",
+    "title": "Tie-Dye Floral & Olive Ruffle Cami Tops",
+    "department": "Korean & Summer Tops",
+    "color": "Pink Floral / Olive",
+    "unitPrice": 250,
+    "priceLabel": "Korean Crop Top 1 @ ₹250 · 3 @ ₹700",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-skirts-cream-denim": {
+    "id": "bt-skirts-cream-denim",
+    "title": "Pleated Ecru Midi & Blue Denim Skirts",
+    "department": "Skirts",
+    "color": "Ecru / Denim Blue",
+    "unitPrice": 300,
+    "priceLabel": "Starting at ₹300 · 3 @ ₹900",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-womens-shorts-duo": {
+    "id": "bt-womens-shorts-duo",
+    "title": "Charcoal Belted Denim & Track Shorts",
+    "department": "Shorts",
+    "color": "Charcoal / Black",
+    "unitPrice": 250,
+    "priceLabel": "₹250 · 3 Shorts @ ₹500",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-purses-tritone-tote": {
+    "id": "bt-purses-tritone-tote",
+    "title": "Tri-Tone Structured Handbag & Cream Tote",
+    "department": "Purses & Handbags",
+    "color": "Black / Taupe / Cream",
+    "unitPrice": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-handbags-collection": {
+    "id": "bt-handbags-collection",
+    "title": "Crimson, Tan & Cobalt Structured Bags",
+    "department": "Purses & Handbags",
+    "color": "Crimson / Tan / Cobalt",
+    "unitPrice": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "bt-customized-perfumes": {
+    "id": "bt-customized-perfumes",
+    "title": "Customized Perfumes & Statement Watches",
+    "department": "Perfumes & Accessories",
+    "color": "Assorted",
+    "unitPrice": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "trend-outerwear": {
+    "id": "trend-outerwear",
+    "title": "Leather & Tailored Outerwear",
+    "department": "",
+    "color": "As photographed",
+    "unitPrice": null,
+    "priceLabel": "Price on inquiry",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "trend-denim": {
+    "id": "trend-denim",
+    "title": "Denim Jackets & Wide-Leg Jeans",
+    "department": "",
+    "color": "As photographed",
+    "unitPrice": null,
+    "priceLabel": "Price on inquiry",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "trend-sweats": {
+    "id": "trend-sweats",
+    "title": "Graphic Crop Sweatshirts",
+    "department": "",
+    "color": "As photographed",
+    "unitPrice": null,
+    "priceLabel": "Price on inquiry",
+    "bundleNote": null,
+    "cleanImage": null
+  },
+  "trend-knits": {
+    "id": "trend-knits",
+    "title": "Angoora & Fuzzy Knitwear",
+    "department": "",
+    "color": "As photographed",
+    "unitPrice": null,
+    "priceLabel": "Price on inquiry",
+    "bundleNote": null,
+    "cleanImage": null
+  }
+}

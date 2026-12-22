@@ -1,0 +1,57 @@
+import { TRENDING_COLLECTIONS } from '../data/catalog.js';
+import { Icons } from './Icons.js';
+import { escapeHtml } from '../utils/html.js';
+
+export function renderTrendingCollections() {
+  return `
+    <section class="section" id="collections" aria-labelledby="collections-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">03 / Editorial Focus</span>
+            <h2 class="section-title" id="collections-heading">Trending Collections</h2>
+          </div>
+          <p class="section-subtitle">
+            Key collections presented with verified studio photography and exact bundle or starting pricing.
+          </p>
+        </div>
+
+        <div class="trending-grid">
+          ${TRENDING_COLLECTIONS.map(
+            (col) => `
+            <article class="editorial-panel reveal">
+              <div class="editorial-panel__media editorial-panel__media--studio">
+                <img
+                  src="${escapeHtml(col.image)}"
+                  alt="${escapeHtml(col.title)}"
+                  style="object-fit: contain;"
+                  loading="lazy"
+                />
+              </div>
+              <div class="editorial-panel__body">
+                <div>
+                  <span class="eyebrow">${escapeHtml(col.eyebrow)}</span>
+                  <h3 class="editorial-panel__title">${escapeHtml(col.title)}</h3>
+                  <p class="editorial-panel__desc">${escapeHtml(col.description)}</p>
+                </div>
+                <div>
+                  <p class="editorial-panel__note">${escapeHtml(col.note)}</p>
+                  <a
+                    href="#featured"
+                    class="btn btn--outline btn--sm"
+                    style="margin-top: 1rem;"
+                    data-filter-category="${escapeHtml(col.filterCategory)}"
+                  >
+                    View Collection
+                    ${Icons.arrowRight}
+                  </a>
+                </div>
+              </div>
+            </article>
+          `
+          ).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}

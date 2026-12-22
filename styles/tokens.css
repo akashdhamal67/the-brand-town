@@ -1,0 +1,57 @@
+/* ==========================================================================
+   THE BRAND TOWN, PUNE — DESIGN SYSTEM TOKENS
+   Editorial Monochrome Architecture · Original Website Theme
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Minimal Black, White & Warm Neutrals */
+  --color-bg: #ffffff;
+  --color-bg-ivory: #f7f6f3;
+  --color-bg-stone: #eeece6;
+  --color-bg-ink: #0b0b0b;
+  --color-bg-charcoal: #181816;
+
+  --color-text: #111110;
+  --color-text-muted: #5e5d58;
+  --color-text-subtle: #8b8982;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: rgba(255, 255, 255, 0.72);
+
+  --color-border: #e4e2dc;
+  --color-border-strong: #111110;
+  --color-border-inverse: rgba(255, 255, 255, 0.22);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.6875rem;      /* 11px */
+  --text-sm: 0.75rem;        /* 12px */
+  --text-base: 0.875rem;     /* 14px */
+  --text-md: 1rem;           /* 16px */
+  --text-lg: 1.25rem;        /* 20px */
+  --text-xl: clamp(1.5rem, 2.2vw, 2.25rem);
+  --text-2xl: clamp(2rem, 3.6vw, 3.5rem);
+  --text-hero: clamp(2.5rem, 6vw, 5.75rem);
+
+  /* Spacing & Layout */
+  --container-max: 1440px;
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --section-space: clamp(4.5rem, 8.5vw, 8.5rem);
+  --header-height: 68px;
+
+  /* Sharp Editorial Geometry */
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-med: 480ms;
+  --duration-slow: 800ms;
+
+  /* Elevation */
+  --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.14);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.22);
+}

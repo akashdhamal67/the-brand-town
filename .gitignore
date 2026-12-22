@@ -1,0 +1,12 @@
+.env
+.env.local
+.tbt_orders_db.json
+.tbt_store.db
+.tbt_store.db-wal
+.tbt_store.db-shm
+assets/images/uploads/
+__pycache__/
+*.pyc
+.DS_Store
+backups/
+.vton_private_tmp/

@@ -1,0 +1,20 @@
+export const BRAND = {
+  name: 'The Brand Town',
+  shortName: 'THE BRAND TOWN',
+  city: 'Pune',
+  tagline: 'FASHION FADES, STYLE IS ETERNAL.',
+  logoImage: './assets/images/brand-logo-red.jpg',
+  instagramHandle: '@thebrandtown.pune',
+  instagramUrl: 'https://www.instagram.com/thebrandtown.pune/',
+  phoneDisplay: '9420016870',
+  phoneFormatted: '+91 94200 16870',
+  phoneHref: 'tel:+919420016870',
+  whatsappHref: 'https://wa.me/919420016870',
+  addressLine1: 'Shop No. LG 10, East Court,',
+  addressLine2: 'Phoenix Marketcity, Viman Nagar, Pune.',
+  address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+  addressShort: 'LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune',
+  hours: 'Storefront timings available on inquiry · 9420016870',
+  instagramSyncNote:
+    'Product photography and verified pricing are sourced directly from public @thebrandtown.pune reels (6 public reels accessible without Instagram login; remaining posts and highlights require authenticated Instagram access).',
+};

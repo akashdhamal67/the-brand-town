@@ -1,0 +1,1498 @@
+[
+  {
+    "id": "bt-slate-leather-jacket",
+    "title": "Slate-Blue Mandarin Leather Jacket",
+    "category": "leather-jackets",
+    "categories": [
+      "womens",
+      "leather-jackets"
+    ],
+    "department": "Leather Jackets",
+    "color": "Slate Blue",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_027.jpg",
+    "image": "./assets/images/clean/Dgn_027.jpg",
+    "unitPrice": 900,
+    "salePriceINR": null,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "description": "Minimalist slate-blue faux-leather jacket featuring a clean mandarin band collar, concealed placket, and straight tailored hem.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": true,
+    "isHighlight": true
+  },
+  {
+    "id": "bt-black-leather-blazer",
+    "title": "Black Tailored Leather Blazer-Jacket",
+    "category": "leather-jackets",
+    "categories": [
+      "womens",
+      "leather-jackets"
+    ],
+    "department": "Leather Jackets",
+    "color": "Black",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_028.jpg",
+    "image": "./assets/images/clean/Dgn_028.jpg",
+    "unitPrice": 900,
+    "salePriceINR": null,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "description": "Single-breasted black leather blazer-jacket with notched lapels and front flap pockets.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": true,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-indigo-utility-denim",
+    "title": "Indigo Belted Utility Denim Jacket",
+    "category": "denim-jackets",
+    "categories": [
+      "womens",
+      "mens",
+      "denim-jackets"
+    ],
+    "department": "Denim Jackets",
+    "color": "Washed Indigo",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_029.jpg",
+    "image": "./assets/images/clean/Dgn_029.jpg",
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "3 Denim Jackets @ ₹1,000",
+    "bundleNote": "3 Denim Jackets @ ₹1,000",
+    "description": "Longline washed indigo denim utility jacket with four-pocket front, rope drawstring waist, and chest crest patch.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": true,
+    "isHighlight": true
+  },
+  {
+    "id": "bt-ecru-denim-trucker",
+    "title": "Off-White Denim Trucker Jacket",
+    "category": "denim-jackets",
+    "categories": [
+      "womens",
+      "mens",
+      "denim-jackets"
+    ],
+    "department": "Denim Jackets",
+    "color": "Off-White",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_030.jpg",
+    "image": "./assets/images/clean/Dgn_030.jpg",
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "3 Denim Jackets @ ₹1,000",
+    "bundleNote": "3 Denim Jackets @ ₹1,000",
+    "description": "Crisp off-white cotton denim trucker jacket with twin buttoned flap chest pockets and metal tack buttons.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": true,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-blush-utility-shacket",
+    "title": "Blush Oversized Utility Pocket Shacket",
+    "category": "tops",
+    "categories": [
+      "womens",
+      "mens",
+      "tops"
+    ],
+    "department": "Oversized Shirts",
+    "color": "Muted Blush",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/blush07.jpg",
+    "image": "./assets/images/clean/blush07.jpg",
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "description": "Relaxed band-collar oversized shirt jacket in muted blush with twin angled patch pockets.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": true,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-jeans-iceblue-wide",
+    "title": "Ice-Blue Wide-Leg Baggy Jeans",
+    "category": "womens",
+    "categories": [
+      "womens"
+    ],
+    "department": "Baggy Jeans",
+    "color": "Ice Blue",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_034.jpg",
+    "image": "./assets/images/clean/Dgn_034.jpg",
+    "unitPrice": 300,
+    "salePriceINR": null,
+    "priceLabel": "₹300 · 3 Baggy Jeans @ ₹1,000",
+    "bundleNote": "Ladies Jeans @ ₹300 · 3 Baggy Jeans @ ₹1,000",
+    "description": "High-waisted ice-blue wash wide-leg denim with subtle front crease lines and relaxed drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": true,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-jeans-wideleg-vintage",
+    "title": "Classic Indigo Wide-Leg Baggy Jeans",
+    "category": "womens",
+    "categories": [
+      "womens"
+    ],
+    "department": "Baggy Jeans",
+    "color": "Vintage Indigo",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_035.jpg",
+    "image": "./assets/images/clean/Dgn_035.jpg",
+    "unitPrice": 300,
+    "salePriceINR": null,
+    "priceLabel": "₹300 · 3 Baggy Jeans @ ₹1,000",
+    "bundleNote": "Ladies Jeans @ ₹300 · 3 Baggy Jeans @ ₹1,000",
+    "description": "High-rise double-button vintage indigo wide-leg jeans with classic contrast stitching.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": true
+  },
+  {
+    "id": "bt-jeans-ashgrey-wide",
+    "title": "Ash-Grey Relaxed Wide-Leg Jeans",
+    "category": "womens",
+    "categories": [
+      "womens"
+    ],
+    "department": "Baggy Jeans",
+    "color": "Ash Grey",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_036.jpg",
+    "image": "./assets/images/clean/Dgn_036.jpg",
+    "unitPrice": 300,
+    "salePriceINR": null,
+    "priceLabel": "₹300 · 3 Baggy Jeans @ ₹1,000",
+    "bundleNote": "Ladies Jeans @ ₹300 · 3 Baggy Jeans @ ₹1,000",
+    "description": "Washed ash-grey wide-leg denim trousers with relaxed hip and straight full-length leg.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-trousers-ecru-wide",
+    "title": "Ecru Straight Wide-Leg Trousers",
+    "category": "womens",
+    "categories": [
+      "womens"
+    ],
+    "department": "Trousers",
+    "color": "Warm Ecru",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_038.jpg",
+    "image": "./assets/images/clean/Dgn_038.jpg",
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "description": "Warm ecru straight-cut twill trousers with five-pocket styling and clean minimal finish.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-sweatshirt-cobalt",
+    "title": "Cobalt \"One Time\" Graphic Sweatshirt",
+    "category": "hoodies",
+    "categories": [
+      "womens",
+      "hoodies"
+    ],
+    "department": "Crop Sweatshirts",
+    "color": "Cobalt Blue",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_040.jpg",
+    "image": "./assets/images/clean/Dgn_040.jpg",
+    "unitPrice": 400,
+    "salePriceINR": null,
+    "priceLabel": "₹400 · 3 @ ₹1,000",
+    "bundleNote": "Crop Sweatshirts 1 @ ₹400 · 3 @ ₹1,000",
+    "description": "Cobalt-blue drop-shoulder crewneck sweatshirt featuring tonal portrait artwork and \"One Time\" print.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": true,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-sweatshirt-mustard",
+    "title": "Mustard \"WINTER\" Crewneck Sweatshirt",
+    "category": "hoodies",
+    "categories": [
+      "womens",
+      "hoodies"
+    ],
+    "department": "Crop Sweatshirts",
+    "color": "Ochre Mustard",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_042.jpg",
+    "image": "./assets/images/clean/Dgn_042.jpg",
+    "unitPrice": 400,
+    "salePriceINR": null,
+    "priceLabel": "₹400 · 3 @ ₹1,000",
+    "bundleNote": "Crop Sweatshirts 1 @ ₹400 · 3 @ ₹1,000",
+    "description": "Ochre-mustard cropped fleece crewneck finished with serif \"WINTER\" chest embroidery.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": true
+  },
+  {
+    "id": "bt-sweatshirt-dustyrose",
+    "title": "Dusty-Rose Graphic Crop Sweatshirt",
+    "category": "hoodies",
+    "categories": [
+      "womens",
+      "hoodies"
+    ],
+    "department": "Crop Sweatshirts",
+    "color": "Dusty Rose",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_043.jpg",
+    "image": "./assets/images/clean/Dgn_043.jpg",
+    "unitPrice": 400,
+    "salePriceINR": null,
+    "priceLabel": "₹400 · 3 @ ₹1,000",
+    "bundleNote": "Crop Sweatshirts 1 @ ₹400 · 3 @ ₹1,000",
+    "description": "Dusty-rose cropped crewneck sweatshirt with four-panel monochrome print and ribbed mock collar.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": true,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-knit-slate-striped",
+    "title": "Slate-Blue Striped-Sleeve Fuzzy Sweater",
+    "category": "tops",
+    "categories": [
+      "womens",
+      "tops"
+    ],
+    "department": "Knitwear",
+    "color": "Slate Blue",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_044.jpg",
+    "image": "./assets/images/clean/Dgn_044.jpg",
+    "unitPrice": 350,
+    "salePriceINR": null,
+    "priceLabel": "₹350 · 2 @ ₹600",
+    "bundleNote": "Angoora 1 @ ₹350 · 2 @ ₹600",
+    "description": "Plush slate-blue angoora-finish knit pullover with contrast ivory and ochre sleeve stripes.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-pearl-knit-sweater",
+    "title": "Pearl-Embellished Cream Fuzzy Sweater",
+    "category": "tops",
+    "categories": [
+      "womens",
+      "tops"
+    ],
+    "department": "Knitwear",
+    "color": "Cream Pastel",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_045.jpg",
+    "image": "./assets/images/clean/Dgn_045.jpg",
+    "unitPrice": 350,
+    "salePriceINR": null,
+    "priceLabel": "₹350 · 2 @ ₹600",
+    "bundleNote": "Angoora 1 @ ₹350 · 2 @ ₹600",
+    "description": "Pastel-flecked cream fuzzy knit pullover accented with radiating neckline pearls.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-knit-polkadot-cream",
+    "title": "Polka-Dot Cream Fuzzy Knit Sweater",
+    "category": "tops",
+    "categories": [
+      "womens",
+      "tops"
+    ],
+    "department": "Knitwear",
+    "color": "Ivory / Rose / Slate",
+    "imageStatus": "approved",
+    "cleanImage": "./assets/images/clean/Dgn_047.jpg",
+    "image": "./assets/images/clean/Dgn_047.jpg",
+    "unitPrice": 350,
+    "salePriceINR": null,
+    "priceLabel": "₹350 · 2 @ ₹600",
+    "bundleNote": "Angoora 1 @ ₹350 · 2 @ ₹600",
+    "description": "Soft ivory brushed knit sweater patterned with oversized muted rose and slate-blue dots.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-cognac-leather-jacket",
+    "title": "Cognac Brown Zip Leather Jacket",
+    "category": "leather-jackets",
+    "categories": [
+      "mens",
+      "womens",
+      "leather-jackets"
+    ],
+    "department": "Leather Jackets",
+    "color": "Cognac Brown",
+    "imageStatus": "manual-review",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 900,
+    "salePriceINR": null,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "description": "Stand-collar cognac zip leather jacket. Clean uncropped studio photograph pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-camel-leather-shacket",
+    "title": "Camel Buttoned Leather Shirt-Jacket",
+    "category": "leather-jackets",
+    "categories": [
+      "womens",
+      "leather-jackets"
+    ],
+    "department": "Leather Jackets",
+    "color": "Camel Tan",
+    "imageStatus": "manual-review",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 900,
+    "salePriceINR": null,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "description": "Point-collar camel leather shirt-jacket. Clean standalone photograph pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-icewash-denim-varsity",
+    "title": "Ice-Wash Zip-Up Denim Varsity Jacket",
+    "category": "denim-jackets",
+    "categories": [
+      "womens",
+      "mens",
+      "denim-jackets"
+    ],
+    "department": "Denim Jackets",
+    "color": "Ice Wash / Grey",
+    "imageStatus": "manual-review",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "3 Denim Jackets @ ₹1,000",
+    "bundleNote": null,
+    "description": "Full-zip two-tone ice-wash denim jacket. Clean standalone photograph pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-stockholm-sweatshirt",
+    "title": "Stockholm 1989 Oversized Sweatshirt",
+    "category": "hoodies",
+    "categories": [
+      "mens",
+      "womens",
+      "hoodies"
+    ],
+    "department": "Hoodies & Sweatshirts",
+    "color": "Jet Black",
+    "imageStatus": "manual-review",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 200,
+    "salePriceINR": null,
+    "priceLabel": "Sweaters From ₹200",
+    "bundleNote": null,
+    "description": "Black Stockholm 1989 arc-print sweatshirt. Uncropped studio photograph pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-knit-charcoal-ombre",
+    "title": "Charcoal Ombré Fuzzy Knit Sweater",
+    "category": "tops",
+    "categories": [
+      "womens",
+      "tops"
+    ],
+    "department": "Knitwear",
+    "color": "Charcoal / Ivory",
+    "imageStatus": "manual-review",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 350,
+    "salePriceINR": null,
+    "priceLabel": "₹350 · 2 @ ₹600",
+    "bundleNote": null,
+    "description": "Charcoal-to-ivory ombré fuzzy knit pullover. Clean studio cutout pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-black-denim-trucker",
+    "title": "Black Denim Trucker Jacket",
+    "category": "denim-jackets",
+    "categories": [
+      "womens",
+      "mens",
+      "denim-jackets"
+    ],
+    "department": "Denim Jackets",
+    "color": "Washed Black",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "3 Denim Jackets @ ₹1,000",
+    "bundleNote": null,
+    "description": "Washed black button-down utility denim jacket. Clean product photo pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-black-shearling-leather",
+    "title": "Belted Shearling-Collar Leather Jacket",
+    "category": "leather-jackets",
+    "categories": [
+      "womens",
+      "leather-jackets"
+    ],
+    "department": "Leather Jackets",
+    "color": "Black / Cream",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 900,
+    "salePriceINR": null,
+    "priceLabel": "From ₹900",
+    "bundleNote": null,
+    "description": "Glossy black belted leather jacket with cream shearling collar. Clean photo pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-varsity-jackets-duo",
+    "title": "San Francisco & Crimson Varsity Jackets",
+    "category": "denim-jackets",
+    "categories": [
+      "mens",
+      "womens",
+      "denim-jackets"
+    ],
+    "department": "Baseball & Varsity",
+    "color": "Cream / Crimson",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "description": "Cream script and crimson snap-front varsity jackets. Separate clean photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-letterman-lavender",
+    "title": "Ivory & Lavender Letterman Jacket",
+    "category": "denim-jackets",
+    "categories": [
+      "womens",
+      "mens",
+      "denim-jackets"
+    ],
+    "department": "Letterman Edit",
+    "color": "Ivory / Lavender",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "description": "Two-tone ivory and pastel lavender letterman jacket. Unobstructed flat/hanger photo pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-crop-sweatshirt-blue",
+    "title": "Powder-Blue Graphic Crop Sweatshirt",
+    "category": "hoodies",
+    "categories": [
+      "womens",
+      "hoodies"
+    ],
+    "department": "Crop Sweatshirts",
+    "color": "Powder Blue",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 400,
+    "salePriceINR": null,
+    "priceLabel": "1 @ ₹400 · 3 @ ₹1,000",
+    "bundleNote": null,
+    "description": "Powder-blue graphic crop sweatshirt. Clean photo without overlay banner pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-crop-sweatshirt-crimson",
+    "title": "Crimson Embossed Crop Sweatshirt",
+    "category": "hoodies",
+    "categories": [
+      "womens",
+      "hoodies"
+    ],
+    "department": "Crop Sweatshirts",
+    "color": "Crimson",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 400,
+    "salePriceINR": null,
+    "priceLabel": "1 @ ₹400 · 3 @ ₹1,000",
+    "bundleNote": null,
+    "description": "Crimson tonal-embossed crop sweatshirt. Clean photo without overlay pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-crop-sweatshirt-emerald",
+    "title": "Emerald Graphic Crewneck Sweatshirt",
+    "category": "hoodies",
+    "categories": [
+      "womens",
+      "hoodies"
+    ],
+    "department": "Crop Sweatshirts",
+    "color": "Emerald Green",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 400,
+    "salePriceINR": null,
+    "priceLabel": "1 @ ₹400 · 3 @ ₹1,000",
+    "bundleNote": null,
+    "description": "Emerald cotton crewneck sweatshirt. Clean photo without overlay pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-crop-hoodie-terracotta",
+    "title": "Terracotta Trefoil Crop Hoodie",
+    "category": "hoodies",
+    "categories": [
+      "womens",
+      "hoodies"
+    ],
+    "department": "Crop Hoodies",
+    "color": "Terracotta",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 400,
+    "salePriceINR": null,
+    "priceLabel": "1 @ ₹400 · 3 @ ₹1,000",
+    "bundleNote": null,
+    "description": "Terracotta hooded crop sweatshirt. Clean photo without overlay pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-fleece-hoodie-ivory",
+    "title": "Ivory Zip-Up Fleece Hoodie",
+    "category": "hoodies",
+    "categories": [
+      "womens",
+      "mens",
+      "hoodies"
+    ],
+    "department": "Winter Layers",
+    "color": "Ivory",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 200,
+    "salePriceINR": null,
+    "priceLabel": "Sweaters From ₹200",
+    "bundleNote": null,
+    "description": "Plush ivory sherpa-fleece zip hoodie. Clean standalone photo pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-mens-graphic-tees",
+    "title": "Black Graphic & Cobalt Drop-Shoulder Tees",
+    "category": "mens",
+    "categories": [
+      "mens"
+    ],
+    "department": "",
+    "color": "Black / Cobalt",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 200,
+    "salePriceINR": null,
+    "priceLabel": "Men Tee ₹200 · Drop Shoulder ₹500",
+    "bundleNote": null,
+    "description": "Graphic street print black tee & drop-shoulder cobalt tee. Unobstructed photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-mens-wear-shirts",
+    "title": "bt-mens-wear-shirts",
+    "category": "mens",
+    "categories": [
+      "mens"
+    ],
+    "department": "",
+    "color": "Assorted",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 200,
+    "salePriceINR": null,
+    "priceLabel": "Men T-Shirt @ ₹200",
+    "bundleNote": null,
+    "description": "Men’s shirts & cotton tees. Individual clean garment photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-tops-pearl-pinstripe",
+    "title": "Pearl-Studded Black & Pinstripe Tops",
+    "category": "tops",
+    "categories": [
+      "womens",
+      "tops"
+    ],
+    "department": "Trending Tops",
+    "color": "Black / Pinstripe",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "Buy any 3 Tops @ ₹500",
+    "bundleNote": null,
+    "description": "Pearl-studded black blouse & pinstripe collar top. Clean individual photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-tops-crimson-gingham",
+    "title": "Crimson Fold-Collar & Gingham Tops",
+    "category": "tops",
+    "categories": [
+      "womens",
+      "tops"
+    ],
+    "department": "Trending Tops",
+    "color": "Crimson / Gingham",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "Buy any 3 Tops @ ₹500",
+    "bundleNote": null,
+    "description": "Crimson fold-collar top & gingham shirt. Clean standalone photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-tops-floral-olive",
+    "title": "Tie-Dye Floral & Olive Ruffle Cami Tops",
+    "category": "tops",
+    "categories": [
+      "womens",
+      "tops"
+    ],
+    "department": "Korean & Summer Tops",
+    "color": "Pink Floral / Olive",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 250,
+    "salePriceINR": null,
+    "priceLabel": "Korean Crop Top 1 @ ₹250 · 3 @ ₹700",
+    "bundleNote": null,
+    "description": "Pink tie-dye & olive ruffled cami tops. Clean individual photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-skirts-cream-denim",
+    "title": "Pleated Ecru Midi & Blue Denim Skirts",
+    "category": "womens",
+    "categories": [
+      "womens"
+    ],
+    "department": "Skirts",
+    "color": "Ecru / Denim Blue",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 300,
+    "salePriceINR": null,
+    "priceLabel": "Starting at ₹300 · 3 @ ₹900",
+    "bundleNote": null,
+    "description": "Double-button pleated ecru midi skirt & washed denim skirts. Clean photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-womens-shorts-duo",
+    "title": "Charcoal Belted Denim & Track Shorts",
+    "category": "womens",
+    "categories": [
+      "womens"
+    ],
+    "department": "Shorts",
+    "color": "Charcoal / Black",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": 250,
+    "salePriceINR": null,
+    "priceLabel": "₹250 · 3 Shorts @ ₹500",
+    "bundleNote": null,
+    "description": "Belted charcoal denim shorts & contrast-piped shorts. Clean individual photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-purses-tritone-tote",
+    "title": "Tri-Tone Structured Handbag & Cream Tote",
+    "category": "accessories",
+    "categories": [
+      "accessories",
+      "womens"
+    ],
+    "department": "Purses & Handbags",
+    "color": "Black / Taupe / Cream",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "description": "Tri-tone structured satchel & cream tote bag. Clean standalone product photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-handbags-collection",
+    "title": "Crimson, Tan & Cobalt Structured Bags",
+    "category": "accessories",
+    "categories": [
+      "accessories",
+      "womens"
+    ],
+    "department": "Purses & Handbags",
+    "color": "Crimson / Tan / Cobalt",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "description": "Crimson, tan & cobalt crossbody bags. Clean standalone product photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "bt-customized-perfumes",
+    "title": "Customized Perfumes & Statement Watches",
+    "category": "accessories",
+    "categories": [
+      "accessories",
+      "mens",
+      "womens"
+    ],
+    "department": "Perfumes & Accessories",
+    "color": "Assorted",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": null,
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "In-store pricing",
+    "bundleNote": null,
+    "description": "In-store custom fragrance bar & crystal watches. Individual studio photos pending.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "trend-outerwear",
+    "title": "Leather & Tailored Outerwear",
+    "category": "",
+    "categories": [],
+    "department": "",
+    "color": "As photographed",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": "./assets/images/clean/Dgn_027.jpg",
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "Price on inquiry",
+    "bundleNote": null,
+    "description": "Mandarin-collar slate faux leather and tailored black leather blazers isolated from our Viman Nagar store collection.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "trend-denim",
+    "title": "Denim Jackets & Wide-Leg Jeans",
+    "category": "",
+    "categories": [],
+    "department": "",
+    "color": "As photographed",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": "./assets/images/clean/Dgn_030.jpg",
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "Price on inquiry",
+    "bundleNote": null,
+    "description": "Belted indigo utility jackets, off-white cotton truckers, and high-rise wide-leg denim in ice-blue, vintage indigo, and ash grey.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "trend-sweats",
+    "title": "Graphic Crop Sweatshirts",
+    "category": "",
+    "categories": [],
+    "department": "",
+    "color": "As photographed",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": "./assets/images/clean/Dgn_042.jpg",
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "Price on inquiry",
+    "bundleNote": null,
+    "description": "Cobalt, mustard, and dusty-rose boxy crewneck sweatshirts with bold chest embroidery and portrait prints.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  },
+  {
+    "id": "trend-knits",
+    "title": "Angoora & Fuzzy Knitwear",
+    "category": "",
+    "categories": [],
+    "department": "",
+    "color": "As photographed",
+    "imageStatus": "rejected",
+    "cleanImage": null,
+    "image": "./assets/images/clean/Dgn_045.jpg",
+    "unitPrice": null,
+    "salePriceINR": null,
+    "priceLabel": "Price on inquiry",
+    "bundleNote": null,
+    "description": "Pearl-embellished ivory pullovers, pastel polka-dot knits, and striped slate angoora sweaters.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stockBySize": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    },
+    "lowStockThreshold": 2,
+    "active": true,
+    "isNewArrival": false,
+    "isHighlight": false
+  }
+]
