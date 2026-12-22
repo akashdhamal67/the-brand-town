@@ -1,10 +1,12 @@
-import { getMergedCatalog } from '../data/liveCatalog.js';
+import { getMergedCatalog, hasRealPhoto } from '../data/liveCatalog.js';
 import { renderProductCard } from './ProductCard.js';
 
 export function renderNewArrivals(state) {
   const arrivals = getMergedCatalog(state)
-    .filter((p) => p.imageStatus === 'approved' && p.isNewArrival && p.active !== false)
+    .filter((p) => hasRealPhoto(p) && p.isNewArrival && p.active !== false)
     .slice(0, 8);
+
+  if (!arrivals.length) return '';
 
   return `
     <section class="section" id="new-arrivals" aria-labelledby="new-arrivals-heading">

@@ -1,10 +1,16 @@
 import { SHOP_THE_LOOKS } from '../data/looks.js';
 import { PRODUCTS } from '../data/catalog.js';
-import { renderPlaceholderMedia } from './ProductCard.js';
+import { hasRealPhoto } from '../data/liveCatalog.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderShopTheLook() {
-  const productById = new Map(PRODUCTS.map((p) => [p.id, p]));
+  const productById = new Map(PRODUCTS.filter(hasRealPhoto).map((p) => [p.id, p]));
+  const visibleLooks = SHOP_THE_LOOKS.map((look) => ({
+    ...look,
+    linkedProducts: look.productIds.map((id) => productById.get(id)).filter(Boolean),
+    hotspots: look.hotspots.filter((spot) => productById.has(spot.productId)),
+  })).filter((look) => look.linkedProducts.length > 0);
+  if (!visibleLooks.length) return '';
 
   return `
     <section class="section section--ivory" id="shop-the-look" aria-labelledby="shop-look-heading">
@@ -20,10 +26,8 @@ export function renderShopTheLook() {
         </div>
 
         <div class="looks-layout">
-          ${SHOP_THE_LOOKS.map((look) => {
-            const linkedProducts = look.productIds
-              .map((id) => productById.get(id))
-              .filter(Boolean);
+          ${visibleLooks.map((look) => {
+            const linkedProducts = look.linkedProducts;
 
             return `
               <article class="look-card reveal">

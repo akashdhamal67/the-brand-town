@@ -1,10 +1,13 @@
 import { PRODUCTS } from '../data/catalog.js';
+import { hasRealPhoto } from '../data/liveCatalog.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderStoreHighlights() {
   const highlights = PRODUCTS.filter(
-    (p) => p.imageStatus === 'approved' && p.isHighlight
+    (p) => hasRealPhoto(p) && p.isHighlight
   ).slice(0, 4);
+
+  if (!highlights.length) return '';
 
   return `
     <section class="section section--ink" id="highlights" aria-labelledby="highlights-heading">

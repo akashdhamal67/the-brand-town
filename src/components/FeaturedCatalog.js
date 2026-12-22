@@ -1,10 +1,10 @@
 import { FILTER_CATEGORIES } from '../data/navigation.js';
-import { getMergedCatalog, getProductEffectivePrice } from '../data/liveCatalog.js';
+import { getMergedCatalog, getProductEffectivePrice, hasRealPhoto } from '../data/liveCatalog.js';
 import { renderProductCard } from './ProductCard.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function getFilteredProducts(activeCategory, sortBy = 'featured', state = null) {
-  const catalog = getMergedCatalog(state);
+  const catalog = getMergedCatalog(state).filter(hasRealPhoto);
   let list =
     !activeCategory || activeCategory === 'all'
       ? [...catalog]
@@ -38,8 +38,15 @@ export function getFilteredProducts(activeCategory, sortBy = 'featured', state =
 }
 
 export function renderFeaturedCatalog(state) {
+  const allVisible = getMergedCatalog(state).filter(hasRealPhoto);
+  if (!allVisible.length) return '';
   const items = getFilteredProducts(state.activeCategory, state.sortBy, state);
   const sortBy = state.sortBy || 'featured';
+  const visibleCategories = FILTER_CATEGORIES.filter(
+    (cat) =>
+      cat.id === 'all' ||
+      allVisible.some((p) => p.category === cat.id || (p.categories && p.categories.includes(cat.id)))
+  );
 
   return `
     <section class="section section--ivory" id="featured" aria-labelledby="featured-heading">
@@ -56,7 +63,7 @@ export function renderFeaturedCatalog(state) {
 
         <div class="filter-bar">
           <div class="filter-tabs" role="tablist" aria-label="Filter products by category">
-            ${FILTER_CATEGORIES.map(
+            ${visibleCategories.map(
               (cat) => `
               <button
                 type="button"

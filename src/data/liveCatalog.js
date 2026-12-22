@@ -72,3 +72,7 @@ export function getProductEffectivePrice(product) {
   if (typeof product.effectivePriceINR === 'number') return product.effectivePriceINR;
   return typeof product.unitPrice === 'number' ? product.unitPrice : null;
 }
+
+export function hasRealPhoto(product) {
+  return Boolean(product && product.imageStatus === 'approved' && product.cleanImage);
+}
