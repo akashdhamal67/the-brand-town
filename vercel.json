@@ -19,5 +19,19 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/vton/status/:jobId",
+      "destination": "/api/vton/status?jobId=:jobId"
+    },
+    {
+      "source": "/api/vton/asset/:jobId/:role",
+      "destination": "/api/vton/asset?jobId=:jobId&role=:role"
+    },
+    {
+      "source": "/api/vton/session/:jobId",
+      "destination": "/api/vton/session?jobId=:jobId"
+    }
   ]
 }

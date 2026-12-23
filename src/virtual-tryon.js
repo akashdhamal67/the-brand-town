@@ -6,12 +6,38 @@ import { getCartTotalCount } from './components/Navbar.js';
 import { renderFooter } from './components/Footer.js';
 import { escapeHtml } from './utils/html.js';
 
+const DEFAULT_CURATED_MODELS = [
+  {
+    id: 'bt-model-aarav',
+    name: 'Aarav',
+    subtitle: 'Full-Body Streetwear · Male',
+    pose: 'Standing walk, 3:4 full-frame',
+    image: './assets/images/vton-models/model-aarav-streetwear.jpg',
+  },
+  {
+    id: 'bt-model-meera',
+    name: 'Meera',
+    subtitle: 'Editorial Outdoor · Female',
+    pose: 'Upper & mid-body front view',
+    image: './assets/images/vton-models/model-meera-editorial.jpg',
+  },
+  {
+    id: 'bt-model-riya',
+    name: 'Riya',
+    subtitle: 'Studio Lookbook · Female',
+    pose: 'Front-facing relaxed fit',
+    image: './assets/images/vton-models/model-riya-studio.jpg',
+  },
+];
+
 const vtonState = {
   config: null,
   liveProducts: [],
   categoryFilter: 'all',
   selectedProductId: null,
   selectedSize: 'M',
+  selectedMode: 'self', // 'self' (Mode A) | 'model' (Mode B)
+  selectedModelId: 'bt-model-aarav',
   photoDataUrl: null,
   photoMeta: null,
   consentAccepted: false,
@@ -29,6 +55,16 @@ function newIdem() {
   return typeof crypto !== 'undefined' && crypto.randomUUID
     ? crypto.randomUUID()
     : `vton_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function getCuratedModels() {
+  const list = vtonState.config?.curatedModels;
+  return Array.isArray(list) && list.length ? list : DEFAULT_CURATED_MODELS;
+}
+
+function getSelectedModel() {
+  const models = getCuratedModels();
+  return models.find((m) => m.id === vtonState.selectedModelId) || models[0] || null;
 }
 
 function getTryOnProducts() {
@@ -95,7 +131,9 @@ async function pollStatus(jobId) {
 
 async function handleGenerate() {
   const prod = getSelectedProduct();
-  if (!prod || !vtonState.photoDataUrl || !vtonState.consentAccepted) return;
+  const model = getSelectedModel();
+  const hasPerson = vtonState.selectedMode === 'model' ? Boolean(model) : Boolean(vtonState.photoDataUrl);
+  if (!prod || !hasPerson || !vtonState.consentAccepted) return;
 
   stopPolling();
   vtonState.error = null;
@@ -105,14 +143,26 @@ async function handleGenerate() {
   vtonState.idempotencyKey = vtonState.idempotencyKey || newIdem();
   render();
 
+  const payload =
+    vtonState.selectedMode === 'model'
+      ? {
+          mode: 'model',
+          modelId: model.id,
+          productId: prod.id,
+          consentAccepted: vtonState.consentAccepted,
+          idempotencyKey: vtonState.idempotencyKey,
+        }
+      : {
+          mode: 'self',
+          productId: prod.id,
+          photoDataUrl: vtonState.photoDataUrl,
+          consentAccepted: vtonState.consentAccepted,
+          idempotencyKey: vtonState.idempotencyKey,
+        };
+
   const res = await apiJson('/api/vton/run', {
     method: 'POST',
-    body: JSON.stringify({
-      productId: prod.id,
-      photoDataUrl: vtonState.photoDataUrl,
-      consentAccepted: vtonState.consentAccepted,
-      idempotencyKey: vtonState.idempotencyKey,
-    }),
+    body: JSON.stringify(payload),
   });
 
   if (!res.ok || !res.data.jobId) {
@@ -124,8 +174,9 @@ async function handleGenerate() {
 
   vtonState.jobId = res.data.jobId;
   vtonState.jobStatus = res.data.status || 'starting';
-  vtonState.inputPreviewUrl = res.data.inputPreviewUrl || vtonState.photoDataUrl;
-  vtonState.idempotencyKey = null; // Reset for next distinct generation
+  vtonState.inputPreviewUrl =
+    res.data.inputPreviewUrl || (vtonState.selectedMode === 'model' ? model.image : vtonState.photoDataUrl);
+  vtonState.idempotencyKey = null;
   render();
   pollStatus(res.data.jobId);
 }
@@ -161,6 +212,7 @@ function handleFileChosen(file) {
   const reader = new FileReader();
   reader.onload = () => {
     vtonState.error = null;
+    vtonState.selectedMode = 'self';
     vtonState.photoDataUrl = reader.result;
     vtonState.photoMeta = { name: file.name, sizeKB: Math.round(file.size / 1024) };
     vtonState.outputPreviewUrl = null;
@@ -175,10 +227,11 @@ function render() {
   const root = document.getElementById('vton-root');
   if (!root) return;
 
-  const storeState = store.getState();
-  const bagCount = getCartTotalCount(storeState.bag);
+  const bagCount = getCartTotalCount();
   const products = getTryOnProducts();
   const selected = getSelectedProduct();
+  const models = getCuratedModels();
+  const selectedModel = getSelectedModel();
   const cfg = vtonState.config;
   const configured = Boolean(cfg && cfg.configured);
   const sizes = selected?.sizes || SIZE_OPTIONS;
@@ -186,7 +239,8 @@ function render() {
   const sizeStock = selected ? getSizeStock(selected, activeSize) : 0;
   const effPrice = selected ? getProductEffectivePrice(selected) : null;
   const isBusy = ['starting', 'in_queue', 'processing'].includes(vtonState.jobStatus);
-  const canGenerate = configured && Boolean(selected) && Boolean(vtonState.photoDataUrl) && vtonState.consentAccepted && !isBusy;
+  const hasSubject = vtonState.selectedMode === 'model' ? Boolean(selectedModel) : Boolean(vtonState.photoDataUrl);
+  const canGenerate = configured && Boolean(selected) && hasSubject && vtonState.consentAccepted && !isBusy;
 
   const cats = [
     ['all', 'All Garments'],
@@ -222,35 +276,39 @@ function render() {
     <main class="vton-main">
       <div class="container">
         <div class="vton-hero-banner">
-          <span class="eyebrow">AI Virtual Try-On · Powered by ${escapeHtml(cfg?.provider?.toUpperCase() || 'FASHN AI')}</span>
-          <h1 class="section-title" style="margin-top:0.4rem;">THE BRAND TOWN — VIRTUAL FITTING ROOM</h1>
+          <span class="eyebrow">AI Virtual Try-On · Powered by ${escapeHtml((cfg?.provider || 'FASHN').toUpperCase())}</span>
+          <h1 class="section-title">THE BRAND TOWN — VIRTUAL FITTING ROOM</h1>
           <p class="vton-disclaimer">
-            Select a verified Brand Town garment and upload a clear front-facing photo to preview an AI-generated try-on.
-            <strong>Important:</strong> Generated previews are visual styling aids only and do not guarantee exact fabric texture, colour accuracy, or physical garment size/fit.
+            Select a verified Brand Town garment, then either upload your own photograph (<strong>Mode A</strong>) or choose a curated Brand Town model (<strong>Mode B</strong>). <strong>Important:</strong> Generated previews are visual styling aids only and do not guarantee exact fabric texture, colour accuracy, or physical garment size/fit.
           </p>
         </div>
 
         ${
-          !configured
-            ? `<div class="notice-box" style="margin-bottom:1.75rem;">
-                <strong>External AI Provider Requires Configuration:</strong> Set <code>FASHN_API_KEY</code> in your server environment variables (<code>.env</code>) to enable live virtual try-on generation via FASHN AI (<code>https://api.fashn.ai/v1/run</code>). Live generation stays disabled until credentials are configured.
+          cfg && !configured
+            ? `<div class="vton-pending-banner" role="status">
+                <strong>AI Generation Status — Pending Provider Activation:</strong> The Virtual Fitting Room interface, upload validation, curated model gallery, and FASHN AI backend integration are installed and ready. To activate live outfit generation, set <code>FASHN_API_KEY</code> in your server environment variables (<code>.env</code> or Vercel Project Settings → Environment Variables) and redeploy/restart the server.
               </div>`
             : ''
         }
 
-        ${vtonState.error ? `<div class="checkout-error-banner" style="margin-bottom:1.5rem;" role="alert">${escapeHtml(vtonState.error)}</div>` : ''}
-        ${vtonState.bagBanner ? `<div class="notice-box" style="margin-bottom:1.5rem;">${escapeHtml(vtonState.bagBanner)} <a href="./index.html#featured" style="text-decoration:underline;margin-left:0.5rem;">Open Storefront Bag →</a></div>` : ''}
+        ${vtonState.error ? `<div class="vton-error-box" role="alert">${escapeHtml(vtonState.error)}</div>` : ''}
+        ${
+          vtonState.bagBanner
+            ? `<div class="vton-status-bar" style="margin-bottom:1.25rem;background:#ecfdf5;border-color:#059669;color:#065f46;" role="status">${escapeHtml(vtonState.bagBanner)}</div>`
+            : ''
+        }
 
         <div class="vton-workspace">
-          <!-- Step 1 & 2: Product Selection & Preview -->
-          <section class="vton-panel" aria-label="Choose Your Brand Town Product">
+          <!-- Step 01: Choose Real Brand Town Garment -->
+          <section class="vton-panel" id="vton-step-garment" aria-label="Choose Your Brand Town Product">
             <span class="eyebrow">Step 01</span>
             <h2 class="vton-step-title">Choose Your Brand Town Product</h2>
 
-            <div class="filter-tabs" style="margin-bottom:0.85rem;">
+            <div class="filter-tabs" style="margin-bottom:1rem;">
               ${cats
                 .map(
-                  ([cid, clbl]) => `<button type="button" class="filter-tab ${vtonState.categoryFilter === cid ? 'is-active' : ''}" data-action="vton-filter" data-cat="${cid}">${clbl}</button>`
+                  ([cid, clbl]) =>
+                    `<button type="button" class="filter-tab ${vtonState.categoryFilter === cid ? 'is-active' : ''}" data-action="vton-filter" data-cat="${cid}">${clbl}</button>`
                 )
                 .join('')}
             </div>
@@ -259,10 +317,10 @@ function render() {
               ${products
                 .map(
                   (p) => `<button type="button" class="vton-prod-tile ${selected?.id === p.id ? 'is-selected' : ''}" data-action="vton-select-prod" data-id="${escapeHtml(p.id)}">
-                  <img src="${escapeHtml(p.cleanImage)}" alt="${escapeHtml(p.title)}" class="vton-prod-tile__img" loading="lazy" decoding="async" />
-                  <span class="vton-prod-tile__name">${escapeHtml(p.title)}</span>
-                  <span class="vton-prod-tile__price">${escapeHtml(p.priceLabel)}</span>
-                </button>`
+                    <img class="vton-prod-tile__img" src="${escapeHtml(p.cleanImage)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+                    <span class="vton-prod-tile__title">${escapeHtml(p.title)}</span>
+                    <span class="vton-prod-tile__price">${escapeHtml(p.priceLabel)}</span>
+                  </button>`
                 )
                 .join('')}
             </div>
@@ -270,19 +328,20 @@ function render() {
             ${
               selected
                 ? `<div class="vton-selected-box">
-                    <img src="${escapeHtml(selected.cleanImage)}" alt="${escapeHtml(selected.title)}" class="vton-selected-box__img" />
+                    <img class="vton-selected-box__img" src="${escapeHtml(selected.cleanImage)}" alt="${escapeHtml(selected.title)}" />
                     <div>
-                      <span class="eyebrow">${escapeHtml(selected.department)} · ${escapeHtml(selected.color || '')}</span>
-                      <h3 style="font-family:var(--font-display);font-size:1.35rem;font-weight:500;margin-top:0.2rem;">${escapeHtml(selected.title)}</h3>
-                      <p style="font-size:0.85rem;font-weight:500;margin-top:0.25rem;">${escapeHtml(selected.priceLabel)}${effPrice && selected.salePriceINR ? ` (Sale ₹${effPrice})` : ''}</p>
+                      <span class="eyebrow">${escapeHtml(selected.categoryLabel)} · ${escapeHtml(selected.color)}</span>
+                      <h3 style="font-family:var(--font-display);font-size:1.35rem;font-weight:400;margin-top:0.2rem;">${escapeHtml(selected.title)}</h3>
+                      <p style="font-size:0.9rem;color:var(--color-text-muted);margin-top:0.25rem;">
+                        ${effPrice !== null ? escapeHtml(selected.priceLabel) : escapeHtml(selected.priceLabel)}
+                      </p>
                       <div style="margin-top:0.65rem;">
-                        <div style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.35rem;">
-                          Size: ${escapeHtml(activeSize)} ${selected.stockBySize ? `(${sizeStock} in stock)` : ''}
-                        </div>
+                        <span class="eyebrow" style="display:block;margin-bottom:0.35rem;">Size: ${escapeHtml(activeSize)} (${sizeStock} in stock)</span>
                         <div class="size-pills">
                           ${sizes
                             .map(
-                              (sz) => `<button type="button" class="size-pill ${activeSize === sz ? 'is-active' : ''}" data-action="vton-size" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`
+                              (sz) =>
+                                `<button type="button" class="size-pill ${activeSize === sz ? 'is-active' : ''}" data-action="vton-size" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`
                             )
                             .join('')}
                         </div>
@@ -293,42 +352,93 @@ function render() {
             }
           </section>
 
-          <!-- Step 3 & 4: Upload Photo + Privacy Consent + Generate -->
-          <section class="vton-panel" aria-label="Upload Your Photo and Generate">
+          <!-- Step 02: Select Try-On Mode (Mode A: Self | Mode B: AI Model) + Consent + Generate -->
+          <section class="vton-panel" id="vton-step-subject" aria-label="Choose Try-On Mode and Generate">
             <span class="eyebrow">Step 02</span>
-            <h2 class="vton-step-title">Upload Your Photo</h2>
+            <h2 class="vton-step-title">Select Try-On Mode</h2>
 
-            <div class="vton-upload-drop">
-              ${
-                vtonState.photoDataUrl
-                  ? `<div class="vton-upload-preview-wrap">
-                      <img src="${escapeHtml(vtonState.photoDataUrl)}" alt="Uploaded customer portrait preview" />
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;">
-                      <label class="btn btn--outline btn--sm" for="vton-file-input" style="cursor:pointer;">Replace Photo</label>
-                      <button type="button" class="btn btn--outline btn--sm" data-action="vton-delete-photo">Remove / Delete My Photo</button>
-                    </div>`
-                  : `<div class="vton-guidelines">
-                      <strong>Photo Guidelines for Accurate Previews:</strong>
-                      <ul style="margin-top:0.3rem;padding-left:1rem;list-style:disc;">
-                        <li>Front-facing, well-lit portrait with face and upper body clearly visible.</li>
-                        <li>Minimal clutter behind you; stand naturally facing the camera.</li>
-                        <li>Supported formats: JPEG, PNG, or WebP (max 8 MB, minimum 320×420 px).</li>
-                      </ul>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center;">
-                      <label class="btn btn--primary btn--sm" for="vton-file-input" style="cursor:pointer;">Upload From Gallery / Computer</label>
-                      <label class="btn btn--outline btn--sm" for="vton-camera-input" style="cursor:pointer;">Use Camera (Mobile)</label>
-                    </div>`
-              }
-              <input type="file" id="vton-file-input" accept="image/jpeg,image/png,image/webp" class="sr-only" />
-              <input type="file" id="vton-camera-input" accept="image/jpeg,image/png,image/webp" capture="user" class="sr-only" />
+            <div class="vton-mode-tabs" role="tablist" aria-label="Try-On Mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${vtonState.selectedMode === 'self' ? 'true' : 'false'}"
+                class="vton-mode-tab ${vtonState.selectedMode === 'self' ? 'is-active' : ''}"
+                data-action="vton-mode"
+                data-mode="self"
+              >
+                Mode A · Try On Yourself
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${vtonState.selectedMode === 'model' ? 'true' : 'false'}"
+                class="vton-mode-tab ${vtonState.selectedMode === 'model' ? 'is-active' : ''}"
+                data-action="vton-mode"
+                data-mode="model"
+              >
+                Mode B · Choose an AI Model
+              </button>
             </div>
+
+            ${
+              vtonState.selectedMode === 'model'
+                ? `<div aria-label="Curated Brand Town Models">
+                    <div class="vton-model-grid">
+                      ${models
+                        .map(
+                          (m) => `<button type="button" class="vton-model-card ${selectedModel?.id === m.id ? 'is-selected' : ''}" data-action="vton-select-model" data-model-id="${escapeHtml(m.id)}">
+                            <img class="vton-model-card__img" src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" />
+                            <span class="vton-model-card__name">${escapeHtml(m.name)}</span>
+                            <span class="vton-model-card__meta">${escapeHtml(m.subtitle)}</span>
+                          </button>`
+                        )
+                        .join('')}
+                    </div>
+                    ${
+                      selectedModel
+                        ? `<p style="font-size:0.78rem;color:var(--color-text-muted);margin-bottom:0.75rem;">
+                            Selected Model: <strong>${escapeHtml(selectedModel.name)}</strong> (${escapeHtml(selectedModel.pose)}) — previewing <strong>${escapeHtml(selected?.title || '')}</strong>.
+                          </p>`
+                        : ''
+                    }
+                  </div>`
+                : `<div class="vton-upload-drop">
+                    ${
+                      vtonState.photoDataUrl
+                        ? `<div class="vton-upload-preview-wrap">
+                            <img src="${escapeHtml(vtonState.photoDataUrl)}" alt="Uploaded customer portrait preview" />
+                          </div>
+                          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;">
+                            <label class="btn btn--outline btn--sm" for="vton-file-input" style="cursor:pointer;">Replace Photo</label>
+                            <button type="button" class="btn btn--outline btn--sm" data-action="vton-delete-photo">Remove / Delete My Photo</button>
+                          </div>`
+                        : `<div class="vton-guidelines">
+                            <strong>Photo Guidelines for Accurate Previews:</strong>
+                            <ul style="margin-top:0.3rem;padding-left:1rem;list-style:disc;">
+                              <li>Front-facing, well-lit full-body or upper-body photo clearly showing you.</li>
+                              <li>Minimal clutter behind you; stand naturally facing the camera.</li>
+                              <li>Supported formats: JPG, JPEG, PNG, or WebP (max 8 MB, minimum 320×420 px).</li>
+                            </ul>
+                          </div>
+                          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center;">
+                            <label class="btn btn--primary btn--sm" for="vton-file-input" style="cursor:pointer;">Upload From Gallery / Computer</label>
+                            <label class="btn btn--outline btn--sm" for="vton-camera-input" style="cursor:pointer;">Use Camera (Mobile)</label>
+                          </div>`
+                    }
+                  </div>`
+            }
+
+            <input type="file" id="vton-file-input" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+            <input type="file" id="vton-camera-input" accept="image/jpeg,image/png,image/webp" capture="user" class="sr-only" />
 
             <label class="vton-consent-label">
               <input type="checkbox" id="vton-consent" ${vtonState.consentAccepted ? 'checked' : ''} />
               <span>
-                I give explicit permission to upload and temporarily process my photograph via external AI provider <strong>FASHN AI</strong> for this virtual try-on preview. Photos are not used for model training, are not shared publicly, and temporary server copies expire automatically (${cfg?.retentionMinutes || 15} min) or immediately on Delete My Photo.
+                ${
+                  vtonState.selectedMode === 'model'
+                    ? `I understand this AI preview is generated via external provider <strong>FASHN AI</strong> as a visual styling aid only and does not guarantee exact fabric appearance or physical fit.`
+                    : `I give explicit permission to upload and temporarily process my photograph via external AI provider <strong>FASHN AI</strong> for this virtual try-on preview. Photos are not used for model training, are not shared publicly, and temporary server copies expire automatically (${cfg?.retentionMinutes || 15} min) or immediately on Delete My Photo.`
+                }
               </span>
             </label>
 
@@ -353,7 +463,7 @@ function render() {
                     ? 'Generating AI Try-On...'
                     : configured
                     ? 'Generate AI Try-On'
-                    : 'AI Provider Configuration Required'
+                    : 'AI Generation Pending API Key'
                 }
               </button>
               <button
@@ -380,9 +490,9 @@ function render() {
 
                 <div class="vton-compare-grid">
                   <div class="vton-compare-card">
-                    <span class="eyebrow">Before · Your Photo</span>
+                    <span class="eyebrow">${vtonState.selectedMode === 'model' ? `Model · ${escapeHtml(selectedModel?.name || 'Brand Town')}` : 'Before · Your Photo'}</span>
                     <div class="vton-compare-frame">
-                      <img src="${escapeHtml(vtonState.inputPreviewUrl || vtonState.photoDataUrl)}" alt="Original uploaded customer photograph" />
+                      <img src="${escapeHtml(vtonState.inputPreviewUrl || (vtonState.selectedMode === 'model' ? selectedModel?.image : vtonState.photoDataUrl))}" alt="Original subject photograph" />
                     </div>
                   </div>
                   <div class="vton-compare-card">
@@ -401,14 +511,20 @@ function render() {
 
                 <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;">
                   <button type="button" class="btn btn--primary" data-action="vton-add-cart" ${sizeStock <= 0 ? 'disabled' : ''}>
-                    Add to Cart · ${escapeHtml(selected?.priceLabel || '')}
+                    Add to Cart · ${escapeHtml(selected?.priceLabel || '')} (${escapeHtml(activeSize)})
                   </button>
                   <a href="${escapeHtml(vtonState.outputPreviewUrl)}" download="thebrandtown-tryon-${escapeHtml(selected?.id || 'preview')}.jpg" class="btn btn--outline">
                     Download Preview
                   </a>
+                  <button type="button" class="btn btn--outline" data-action="vton-try-another-model">Try Another Model</button>
                   <button type="button" class="btn btn--outline" data-action="vton-try-another">Try Another Product</button>
-                  <label for="vton-file-input" class="btn btn--outline" style="cursor:pointer;">Change Photo</label>
-                  <button type="button" class="btn btn--outline" data-action="vton-delete-photo" style="border-color:#b91c1c;color:#991b1b;">Delete My Photo</button>
+                  <a href="./index.html?product=${escapeHtml(selected?.id || '')}#featured" class="btn btn--outline">Return to Product</a>
+                  ${
+                    vtonState.selectedMode === 'self'
+                      ? `<label for="vton-file-input" class="btn btn--outline" style="cursor:pointer;">Change Photo</label>
+                         <button type="button" class="btn btn--outline" data-action="vton-delete-photo" style="border-color:#b91c1c;color:#991b1b;">Delete My Photo</button>`
+                      : ''
+                  }
                 </div>
               </section>`
             : ''
@@ -449,12 +565,33 @@ document.addEventListener('click', (e) => {
   } else if (act === 'vton-size') {
     vtonState.selectedSize = el.getAttribute('data-size') || 'M';
     render();
+  } else if (act === 'vton-mode') {
+    vtonState.selectedMode = el.getAttribute('data-mode') === 'model' ? 'model' : 'self';
+    vtonState.outputPreviewUrl = null;
+    vtonState.jobStatus = 'idle';
+    vtonState.error = null;
+    vtonState.idempotencyKey = newIdem();
+    render();
+  } else if (act === 'vton-select-model') {
+    vtonState.selectedModelId = el.getAttribute('data-model-id') || DEFAULT_CURATED_MODELS[0].id;
+    vtonState.outputPreviewUrl = null;
+    vtonState.jobStatus = 'idle';
+    vtonState.error = null;
+    vtonState.idempotencyKey = newIdem();
+    render();
   } else if (act === 'vton-generate') {
     handleGenerate();
   } else if (act === 'vton-delete-photo') {
     handleDeleteMyPhoto();
+  } else if (act === 'vton-try-another-model') {
+    vtonState.selectedMode = 'model';
+    vtonState.outputPreviewUrl = null;
+    vtonState.jobStatus = 'idle';
+    vtonState.idempotencyKey = newIdem();
+    render();
+    document.getElementById('vton-step-subject')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else if (act === 'vton-try-another') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('vton-step-garment')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else if (act === 'vton-add-cart') {
     const prod = getSelectedProduct();
     if (!prod) return;
@@ -467,7 +604,9 @@ document.addEventListener('click', (e) => {
 });
 
 document.addEventListener('DOMContentLoaded', async () => {
-  const urlProd = new URLSearchParams(window.location.search).get('product');
+  const qs = new URLSearchParams(window.location.search);
+  const urlProd = qs.get('product');
+  const urlSize = qs.get('size');
   const [cfgRes, prodRes] = await Promise.all([apiJson('/api/vton/config'), apiJson('/api/products')]);
   vtonState.config = cfgRes.ok ? cfgRes.data : { configured: false, provider: 'fashn' };
   if (prodRes.ok && Array.isArray(prodRes.data.products)) {
@@ -476,6 +615,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const available = getTryOnProducts();
   vtonState.selectedProductId =
     urlProd && available.some((p) => p.id === urlProd) ? urlProd : available[0]?.id || null;
+  if (urlSize && SIZE_OPTIONS.includes(urlSize)) {
+    vtonState.selectedSize = urlSize;
+  }
   vtonState.idempotencyKey = newIdem();
   render();
 });

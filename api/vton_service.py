@@ -16,6 +16,7 @@ import os
 import re
 import secrets
 import sqlite3
+import struct
 import tempfile
 import threading
 import time
@@ -24,14 +25,35 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-import cv2
-import numpy as np
-from PIL import Image, ImageOps
-
 from store_backend import BASE_DIR, _init_db, _sqlite_path
 
 _VTON_LOCK = threading.Lock()
-_VTON_TMP_DIR = Path(os.environ.get("TBT_VTON_TMP_DIR", str(BASE_DIR / ".vton_private_tmp")))
+_DEFAULT_TMP = "/tmp/.vton_private_tmp" if os.environ.get("VERCEL") else str(BASE_DIR / ".vton_private_tmp")
+_VTON_TMP_DIR = Path(os.environ.get("TBT_VTON_TMP_DIR", _DEFAULT_TMP))
+
+CURATED_MODELS = [
+    {
+        "id": "bt-model-aarav",
+        "name": "Aarav",
+        "subtitle": "Full-Body Streetwear · Male",
+        "pose": "Standing walk, 3:4 full-frame",
+        "image": "./assets/images/vton-models/model-aarav-streetwear.jpg",
+    },
+    {
+        "id": "bt-model-meera",
+        "name": "Meera",
+        "subtitle": "Editorial Outdoor · Female",
+        "pose": "Upper & mid-body front view",
+        "image": "./assets/images/vton-models/model-meera-editorial.jpg",
+    },
+    {
+        "id": "bt-model-riya",
+        "name": "Riya",
+        "subtitle": "Studio Lookbook · Female",
+        "pose": "Front-facing relaxed fit",
+        "image": "./assets/images/vton-models/model-riya-studio.jpg",
+    },
+]
 _TTL_SECONDS = int(os.environ.get("VTON_RETENTION_SECONDS", "900"))  # 15 minutes default
 _DAILY_USER_LIMIT = int(os.environ.get("VTON_DAILY_LIMIT_PER_USER", "5"))
 _DAILY_GLOBAL_CAP = int(os.environ.get("VTON_DAILY_GLOBAL_CAP", "100"))
@@ -46,6 +68,7 @@ def _get_face_cascade():
     global _FACE_CASCADE
     if _FACE_CASCADE is None:
         try:
+            import cv2
             xml = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
             if xml.is_file():
                 _FACE_CASCADE = cv2.CascadeClassifier(str(xml))
@@ -119,6 +142,7 @@ def get_vton_config() -> dict:
         "retentionMinutes": max(1, _TTL_SECONDS // 60),
         "estimatedCreditsPerRun": est_credits,
         "estimatedCostUsdPerRun": est_usd,
+        "curatedModels": CURATED_MODELS,
         "privacy": {
             "trainsOnCustomerPhotos": False,
             "publicStorage": False,
@@ -195,6 +219,19 @@ def validate_and_prepare_customer_photo(raw_bytes: bytes) -> tuple[bool, dict, s
         return False, {}, "Unsupported image format. Please upload a valid JPEG, PNG, or WebP photograph."
 
     try:
+        import cv2
+        import numpy as np
+        from PIL import Image, ImageOps
+        has_cv = True
+    except ImportError:
+        has_cv = False
+
+    if not has_cv:
+        mime = "image/png" if is_png else ("image/webp" if is_webp else "image/jpeg")
+        data_uri = f"data:{mime};base64," + base64.b64encode(raw_bytes).decode("ascii")
+        return True, {"bytes": raw_bytes, "dataUri": data_uri, "width": 0, "height": 0, "sharpness": 0.0}, ""
+
+    try:
         img = Image.open(io.BytesIO(raw_bytes))
         img = ImageOps.exif_transpose(img).convert("RGB")
     except Exception:
@@ -208,7 +245,6 @@ def validate_and_prepare_customer_photo(raw_bytes: bytes) -> tuple[bool, dict, s
     if ratio < 0.35 or ratio > 1.85:
         return False, {}, "Please use a standard portrait or 3:4 / 4:5 upper-body or full-body photograph."
 
-    # Quality check: contrast std-dev & Laplacian focus sharpness
     rgb_np = np.array(img)
     gray = cv2.cvtColor(rgb_np, cv2.COLOR_RGB2GRAY)
     std_lum = float(gray.std())
@@ -222,7 +258,6 @@ def validate_and_prepare_customer_photo(raw_bytes: bytes) -> tuple[bool, dict, s
     if sharpness < 12.0:
         return False, {}, "Photo appears too blurry for accurate virtual try-on. Please upload a sharper image."
 
-    # Person / portrait visibility check (OpenCV face cascade if available + upper-center YCrCb skin-hue cue)
     if os.environ.get("VTON_SKIP_PERSON_CHECK") != "1":
         person_detected = False
         face_cascade = _get_face_cascade()
@@ -243,7 +278,6 @@ def validate_and_prepare_customer_photo(raw_bytes: bytes) -> tuple[bool, dict, s
                 "No clearly visible front-facing person detected. Please upload a well-lit front-facing photo showing your upper body and face clearly."
             )
 
-    # Normalize max dimension to 1024px JPEG
     if max(w, h) > 1024:
         img.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
@@ -345,17 +379,33 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
     if not product_id:
         return 400, {"error": "Please select a Brand Town product first."}, sid
 
-    data_url = str(payload.get("photoDataUrl") or "")
-    if "," not in data_url:
-        return 400, {"error": "Please upload a customer photo before generating."}, sid
-    try:
-        raw_photo = base64.b64decode(data_url.split(",", 1)[1], validate=True)
-    except Exception:
-        return 400, {"error": "Uploaded image encoding is invalid."}, sid
+    mode = str(payload.get("mode") or "self").strip().lower()
+    if mode == "model":
+        model_id = str(payload.get("modelId") or "").strip()
+        model_rec = next((m for m in CURATED_MODELS if m["id"] == model_id), None)
+        if not model_rec:
+            return 400, {"error": "Please select a valid Brand Town model."}, sid
+        m_rel = model_rec["image"].lstrip("./")
+        m_path = (BASE_DIR / m_rel).resolve()
+        if not m_path.is_file():
+            return 500, {"error": "Selected model photograph is unavailable on server."}, sid
+        m_bytes = m_path.read_bytes()
+        prep = {
+            "bytes": m_bytes,
+            "dataUri": "data:image/jpeg;base64," + base64.b64encode(m_bytes).decode("ascii"),
+        }
+    else:
+        data_url = str(payload.get("photoDataUrl") or "")
+        if "," not in data_url:
+            return 400, {"error": "Please upload a customer photo before generating."}, sid
+        try:
+            raw_photo = base64.b64decode(data_url.split(",", 1)[1], validate=True)
+        except Exception:
+            return 400, {"error": "Uploaded image encoding is invalid."}, sid
 
-    ok_img, prep, img_err = validate_and_prepare_customer_photo(raw_photo)
-    if not ok_img:
-        return 400, {"error": img_err}, sid
+        ok_img, prep, img_err = validate_and_prepare_customer_photo(raw_photo)
+        if not ok_img:
+            return 400, {"error": img_err}, sid
 
     idem_key = str(payload.get("idempotencyKey") or "").strip()[:80]
     ip_h = _ip_hash(client_ip)

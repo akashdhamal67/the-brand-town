@@ -733,4 +733,9 @@ document.addEventListener('DOMContentLoaded', () => {
     store.dismissIntro();
     store.openReview('all');
   }
+  const urlProd = new URLSearchParams(window.location.search).get('product');
+  if (urlProd) {
+    store.dismissIntro();
+    setTimeout(() => store.openQuickView(urlProd), 120);
+  }
 });

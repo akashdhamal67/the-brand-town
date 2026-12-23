@@ -429,13 +429,9 @@ export function renderOverlays(state) {
           <a href="./admin.html" class="btn btn--primary" style="width:100%;">
             Open Admin Dashboard
           </a>
-          ${
-            state.vtonConfig?.configured
-              ? `<a href="./virtual-tryon.html" class="btn btn--outline" style="width:100%;">
-                  Open Virtual Fitting Room (AI)
-                </a>`
-              : ''
-          }
+          <a href="./virtual-tryon.html" class="btn btn--outline" style="width:100%;">
+            ✨ AI VIRTUAL TRY-ON
+          </a>
           <button type="button" class="btn btn--outline" style="width:100%;" data-action="open-review">
             Open Image Review Gallery
           </button>
@@ -572,13 +568,9 @@ export function renderOverlays(state) {
               >
                 ${state.wishlist.includes(qvProduct.id) ? 'Saved in Wishlist' : 'Save to Wishlist'}
               </button>
-              ${
-                state.vtonConfig?.configured && qvProduct.imageStatus === 'approved' && qvProduct.cleanImage
-                  ? `<a href="./virtual-tryon.html?product=${escapeHtml(qvProduct.id)}" class="btn btn--outline" style="width:100%;">
-                      Try On in Virtual Fitting Room
-                    </a>`
-                  : ''
-              }
+              <a href="./virtual-tryon.html?product=${escapeHtml(qvProduct.id)}&amp;size=${encodeURIComponent(state.detailSize)}" class="btn btn--primary" style="width:100%;letter-spacing:0.12em;">
+                ✨ AI VIRTUAL TRY-ON
+              </a>
             </div>
           </div>
         </div>
