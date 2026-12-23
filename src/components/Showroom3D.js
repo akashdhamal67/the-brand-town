@@ -184,6 +184,13 @@ export function renderShowroom3D(state) {
               >
                 Full Product Details ${Icons.arrowRight}
               </button>
+              <a
+                href="./virtual-tryon.html?product=${escapeHtml(activeItem.id)}&amp;size=${encodeURIComponent(selectedSize)}"
+                class="btn btn--ghost-light"
+                style="width:100%;"
+              >
+                ✨ AI VIRTUAL TRY-ON
+              </a>
             </div>
           </aside>
         </div>

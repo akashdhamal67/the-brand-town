@@ -72,6 +72,11 @@ export function renderProductCard(product, state) {
           >
             ${unavailable ? 'Out of Stock' : 'Add to Cart'}
           </button>
+          ${
+            hasCleanImage
+              ? `<a href="./virtual-tryon.html?product=${escapeHtml(product.id)}" class="quickbar-btn" aria-label="AI Virtual Try-On for ${escapeHtml(product.title)}">✨ Try On</a>`
+              : ''
+          }
         </div>
       </div>
 
