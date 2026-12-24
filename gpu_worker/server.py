@@ -16,6 +16,7 @@ import threading
 import time
 from typing import Literal
 
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, HTTPException
 from PIL import Image, ImageOps
 from pydantic import BaseModel, Field
@@ -29,11 +30,19 @@ _PIPELINE = None
 _PIPELINE_LOAD_LOCK = threading.Lock()
 _INFERENCE_LOCK = threading.Lock()
 
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    if os.environ.get("VTON_PRELOAD", "0").strip() == "1":
+        _get_pipeline()
+    yield
+
+
 app = FastAPI(
     title="The Brand Town — Self-Hosted VTON Worker",
     version="1.5.0",
     docs_url=None,
     redoc_url=None,
+    lifespan=_lifespan,
 )
 
 

@@ -2,7 +2,8 @@ FROM pytorch/pytorch:2.4.0-cuda12.1-cudnn9-runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
-    VTON_WEIGHTS_DIR=/app/weights
+    VTON_WEIGHTS_DIR=/app/weights \
+    VTON_PRELOAD=1
 
 WORKDIR /app
 
@@ -23,7 +24,7 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY server.py /app/server.py
 COPY runpod_handler.py /app/runpod_handler.py
 
-EXPOSE 8000
+EXPOSE 8001
 
 # Default: HTTP FastAPI server (override CMD to `python runpod_handler.py` for RunPod Serverless)
-CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "1"]
