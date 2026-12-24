@@ -523,6 +523,7 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
             init_status = "processing"
             completed_iso = None
             output_url = None
+            output_data_url = None
 
             if gpu_endpoint:
                 st_code, w_resp = _self_hosted_gpu_http(gpu_endpoint, worker_payload, worker_token, gpu_timeout)
@@ -536,6 +537,7 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
                 init_status = "completed"
                 completed_iso = datetime.now(timezone.utc).isoformat()
                 output_url = make_asset_url(job_id, "output", exp)
+                output_data_url = "data:image/jpeg;base64," + base64.b64encode(out_bytes).decode("ascii")
             elif runpod_id and runpod_key:
                 rp_url = f"https://api.runpod.ai/v2/{runpod_id}/runsync"
                 st_code, rp_resp = _runpod_http("POST", rp_url, runpod_key, {"input": worker_payload}, gpu_timeout)
@@ -551,6 +553,7 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
                     init_status = "completed"
                     completed_iso = datetime.now(timezone.utc).isoformat()
                     output_url = make_asset_url(job_id, "output", exp)
+                    output_data_url = "data:image/jpeg;base64," + base64.b64encode(out_bytes).decode("ascii")
                 elif rp_resp.get("id"):
                     remote_id = f"runpod:{rp_resp['id']}"
                     init_status = "processing"
@@ -587,6 +590,8 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
             }
             if output_url:
                 resp_body["outputPreviewUrl"] = output_url
+            if output_data_url:
+                resp_body["outputDataUrl"] = output_data_url
 
             return (200 if init_status == "completed" else 202), resp_body, sid
         finally:
@@ -673,6 +678,7 @@ def poll_vton_status(job_id: str, headers) -> tuple[int, dict]:
                         "productId": row["product_id"],
                         "inputPreviewUrl": make_asset_url(job_id, "input", exp),
                         "outputPreviewUrl": make_asset_url(job_id, "output", exp),
+                        "outputDataUrl": "data:image/jpeg;base64," + base64.b64encode(out_bytes).decode("ascii"),
                         "creditsUsed": 0,
                     }
 

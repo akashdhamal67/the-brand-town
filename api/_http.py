@@ -6,9 +6,9 @@ from http.server import BaseHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
-def read_json_body(handler: BaseHTTPRequestHandler) -> dict:
+def read_json_body(handler: BaseHTTPRequestHandler, max_bytes: int = 262144) -> dict:
     length = int(handler.headers.get("Content-Length") or 0)
-    if length <= 0 or length > 262144:
+    if length <= 0 or length > max_bytes:
         return {}
     raw = handler.rfile.read(length)
     return json.loads(raw.decode("utf-8"))

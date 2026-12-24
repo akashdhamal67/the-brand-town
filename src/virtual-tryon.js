@@ -83,13 +83,21 @@ function getSelectedProduct() {
 }
 
 async function apiJson(url, opts = {}) {
-  const res = await fetch(url, {
-    credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
-    ...opts,
-  });
-  const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, status: res.status, data };
+  try {
+    const res = await fetch(url, {
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+      ...opts,
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      data: { error: 'Virtual Try-On is temporarily unavailable. Please try again shortly.' },
+    };
+  }
 }
 
 function stopPolling() {
@@ -99,8 +107,14 @@ function stopPolling() {
   }
 }
 
-async function pollStatus(jobId) {
+async function pollStatus(jobId, attempt = 0) {
   if (!jobId || vtonState.jobId !== jobId) return;
+  if (attempt > 60) {
+    vtonState.jobStatus = 'failed';
+    vtonState.error = 'Virtual Try-On is temporarily unavailable. Please try again shortly.';
+    render();
+    return;
+  }
   const res = await apiJson(`/api/vton/status/${encodeURIComponent(jobId)}`);
   if (!res.ok) {
     vtonState.jobStatus = 'failed';
@@ -111,7 +125,7 @@ async function pollStatus(jobId) {
 
   vtonState.jobStatus = res.data.status || vtonState.jobStatus;
   if (res.data.inputPreviewUrl) vtonState.inputPreviewUrl = res.data.inputPreviewUrl;
-  if (res.data.outputPreviewUrl) vtonState.outputPreviewUrl = res.data.outputPreviewUrl;
+  if (res.data.outputDataUrl || res.data.outputPreviewUrl) vtonState.outputPreviewUrl = res.data.outputDataUrl || res.data.outputPreviewUrl;
 
   if (vtonState.jobStatus === 'completed') {
     vtonState.error = null;
@@ -126,14 +140,36 @@ async function pollStatus(jobId) {
   }
 
   render();
-  vtonState.pollTimer = setTimeout(() => pollStatus(jobId), 2000);
+  vtonState.pollTimer = setTimeout(() => pollStatus(jobId, attempt + 1), 2000);
 }
 
 async function handleGenerate() {
   const prod = getSelectedProduct();
   const model = getSelectedModel();
   const hasPerson = vtonState.selectedMode === 'model' ? Boolean(model) : Boolean(vtonState.photoDataUrl);
-  if (!prod || !hasPerson || !vtonState.consentAccepted) return;
+  if (!prod) {
+    vtonState.error = 'Please select a product to try on.';
+    render();
+    return;
+  }
+  if (!hasPerson) {
+    vtonState.error =
+      vtonState.selectedMode === 'model'
+        ? 'Please select a model first.'
+        : 'Please upload your photograph first.';
+    render();
+    return;
+  }
+  if (!vtonState.consentAccepted) {
+    vtonState.error = 'Please tick the privacy consent checkbox above before clicking TRY IT ON.';
+    render();
+    return;
+  }
+  if (vtonState.config && !vtonState.config.configured) {
+    vtonState.error = 'Virtual Try-On is temporarily unavailable. Please try again shortly.';
+    render();
+    return;
+  }
 
   stopPolling();
   vtonState.error = null;
@@ -176,8 +212,8 @@ async function handleGenerate() {
   vtonState.jobStatus = res.data.status || 'processing';
   vtonState.inputPreviewUrl =
     res.data.inputPreviewUrl || (vtonState.selectedMode === 'model' ? model.image : vtonState.photoDataUrl);
-  if (res.data.outputPreviewUrl) {
-    vtonState.outputPreviewUrl = res.data.outputPreviewUrl;
+  if (res.data.outputDataUrl || res.data.outputPreviewUrl) {
+    vtonState.outputPreviewUrl = res.data.outputDataUrl || res.data.outputPreviewUrl;
   }
   vtonState.idempotencyKey = null;
   render();
@@ -216,16 +252,43 @@ function handleFileChosen(file) {
     render();
     return;
   }
-  const reader = new FileReader();
-  reader.onload = () => {
+  const applyDataUrl = (dataUrl) => {
     vtonState.error = null;
     vtonState.selectedMode = 'self';
-    vtonState.photoDataUrl = reader.result;
+    vtonState.photoDataUrl = dataUrl;
     vtonState.photoMeta = { name: file.name, sizeKB: Math.round(file.size / 1024) };
     vtonState.outputPreviewUrl = null;
     vtonState.jobStatus = 'idle';
     vtonState.idempotencyKey = newIdem();
     render();
+  };
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const rawUrl = String(reader.result || '');
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 1024;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (w > maxDim || h > maxDim) {
+        const scale = maxDim / Math.max(w, h);
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, w, h);
+        applyDataUrl(canvas.toDataURL('image/jpeg', 0.88));
+        return;
+      }
+      applyDataUrl(rawUrl);
+    };
+    img.onerror = () => applyDataUrl(rawUrl);
+    img.src = rawUrl;
   };
   reader.readAsDataURL(file);
 }
@@ -467,7 +530,7 @@ function render() {
                 class="btn btn--primary"
                 style="width:100%;"
                 data-action="vton-generate"
-                ${canGenerate ? '' : 'disabled style="opacity:0.45;cursor:not-allowed;"'}
+                ${isBusy ? 'disabled style="opacity:0.65;cursor:wait;"' : ''}
               >
                 ${
                   isBusy

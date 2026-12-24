@@ -6,7 +6,7 @@ from vton_service import start_vton_generation
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
-        payload = read_json_body(self) or {}
+        payload = read_json_body(self, max_bytes=4 * 1024 * 1024) or {}
         client_ip = (self.headers.get("X-Forwarded-For") or "127.0.0.1").split(",")[0].strip()
         st, resp, sid = start_vton_generation(payload, self.headers, client_ip)
         self.send_response(st)
