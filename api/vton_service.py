@@ -19,6 +19,7 @@ import sqlite3
 import struct
 import tempfile
 import threading
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -58,6 +59,16 @@ _TTL_SECONDS = int(os.environ.get("VTON_RETENTION_SECONDS", "900"))  # 15 minute
 _DAILY_USER_LIMIT = int(os.environ.get("VTON_DAILY_LIMIT_PER_USER", "5"))
 _DAILY_GLOBAL_CAP = int(os.environ.get("VTON_DAILY_GLOBAL_CAP", "100"))
 _EPHEMERAL_KEY = secrets.token_bytes(32)
+_CUSTOMER_UNAVAILABLE_MSG = "Virtual Try-On is temporarily unavailable. Please try again shortly."
+
+
+def _normalize_gpu_endpoint(raw: str) -> str:
+    ep = (raw or "").strip()
+    if not ep:
+        return ""
+    if not ep.rstrip("/").endswith("/tryon"):
+        return ep.rstrip("/") + "/tryon"
+    return ep
 
 # Lazy OpenCV detectors loaded once safely
 _FACE_CASCADE = None
@@ -349,7 +360,8 @@ def _self_hosted_gpu_http(endpoint: str, body: dict, worker_token: str = "", tim
             err_json = {"error": raw or f"HTTP {e.code}"}
         return e.code, err_json
     except Exception as exc:
-        return 502, {"error": f"Unable to reach self-hosted GPU inference server: {exc}"}
+        print(f"[VTON] GPU worker connection error: {exc}", file=sys.stderr)
+        return 502, {"error": _CUSTOMER_UNAVAILABLE_MSG}
 
 
 def _runpod_http(method: str, url: str, api_key: str, body: dict | None = None, timeout_sec: int = 120) -> tuple[int, dict]:
@@ -372,7 +384,8 @@ def _runpod_http(method: str, url: str, api_key: str, body: dict | None = None, 
             err_json = {"error": raw or f"HTTP {e.code}"}
         return e.code, err_json
     except Exception as exc:
-        return 502, {"error": f"Unable to communicate with RunPod Serverless worker: {exc}"}
+        print(f"[VTON] RunPod worker connection error: {exc}", file=sys.stderr)
+        return 502, {"error": _CUSTOMER_UNAVAILABLE_MSG}
 
 
 def _decode_output_image_bytes(out_val: str) -> bytes:
@@ -387,9 +400,11 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
     sid = _get_or_create_vton_session(headers)
 
     if not cfg["configured"]:
+        print("[VTON] VTON_GPU_ENDPOINT / VTON_RUNPOD_ENDPOINT_ID not configured.", file=sys.stderr)
         return 503, {
             "configured": False,
-            "error": "Self-hosted GPU inference worker is not connected yet. Set VTON_GPU_ENDPOINT (or VTON_RUNPOD_ENDPOINT_ID) in your server environment.",
+            "unavailable": True,
+            "error": _CUSTOMER_UNAVAILABLE_MSG,
         }, sid
 
     if not isinstance(payload, dict):
@@ -487,7 +502,7 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
             (_VTON_TMP_DIR / f"{job_id}_input.jpg").write_bytes(prep["bytes"])
 
             model_name = cfg["modelName"]
-            gpu_endpoint = os.environ.get("VTON_GPU_ENDPOINT", "").strip()
+            gpu_endpoint = _normalize_gpu_endpoint(os.environ.get("VTON_GPU_ENDPOINT", ""))
             worker_token = os.environ.get("VTON_WORKER_TOKEN", "").strip()
             runpod_id = os.environ.get("VTON_RUNPOD_ENDPOINT_ID", "").strip()
             runpod_key = os.environ.get("VTON_RUNPOD_API_KEY", "").strip()
@@ -513,8 +528,9 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
                 st_code, w_resp = _self_hosted_gpu_http(gpu_endpoint, worker_payload, worker_token, gpu_timeout)
                 if st_code >= 400 or not w_resp.get("output_image"):
                     _purge_job_files(job_id)
-                    err_msg = w_resp.get("detail") or w_resp.get("error") or f"GPU worker error (HTTP {st_code})."
-                    return 502 if st_code >= 500 else 400, {"error": str(err_msg)}, sid
+                    raw_err = w_resp.get("detail") or w_resp.get("error") or f"HTTP {st_code}"
+                    print(f"[VTON] GPU worker failed ({st_code}): {raw_err}", file=sys.stderr)
+                    return 502, {"unavailable": True, "error": _CUSTOMER_UNAVAILABLE_MSG}, sid
                 out_bytes = _decode_output_image_bytes(str(w_resp["output_image"]))
                 (_VTON_TMP_DIR / f"{job_id}_output.jpg").write_bytes(out_bytes)
                 init_status = "completed"
@@ -525,8 +541,9 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
                 st_code, rp_resp = _runpod_http("POST", rp_url, runpod_key, {"input": worker_payload}, gpu_timeout)
                 if st_code >= 400 or rp_resp.get("status") == "FAILED":
                     _purge_job_files(job_id)
-                    err_msg = rp_resp.get("error") or f"RunPod worker error (HTTP {st_code})."
-                    return 502 if st_code >= 500 else 400, {"error": str(err_msg)}, sid
+                    raw_err = rp_resp.get("error") or f"HTTP {st_code}"
+                    print(f"[VTON] RunPod worker failed ({st_code}): {raw_err}", file=sys.stderr)
+                    return 502, {"unavailable": True, "error": _CUSTOMER_UNAVAILABLE_MSG}, sid
                 rp_out = rp_resp.get("output") or {}
                 if rp_resp.get("status") == "COMPLETED" and isinstance(rp_out, dict) and rp_out.get("output_image"):
                     out_bytes = _decode_output_image_bytes(str(rp_out["output_image"]))
@@ -539,10 +556,11 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
                     init_status = "processing"
                 else:
                     _purge_job_files(job_id)
-                    return 502, {"error": "Unexpected response from RunPod GPU worker."}, sid
+                    print(f"[VTON] Unexpected RunPod response: {rp_resp}", file=sys.stderr)
+                    return 502, {"unavailable": True, "error": _CUSTOMER_UNAVAILABLE_MSG}, sid
             else:
                 _purge_job_files(job_id)
-                return 503, {"error": "Self-hosted GPU inference endpoint is not configured."}, sid
+                return 503, {"unavailable": True, "error": _CUSTOMER_UNAVAILABLE_MSG}, sid
 
             c.execute(
                 """
@@ -660,7 +678,7 @@ def poll_vton_status(job_id: str, headers) -> tuple[int, dict]:
 
                 return 200, {"jobId": job_id, "status": "processing", "productId": row["product_id"]}
 
-            return 503, {"error": "Self-hosted GPU inference worker is unavailable."}
+            return 503, {"unavailable": True, "error": _CUSTOMER_UNAVAILABLE_MSG}
         finally:
             c.close()
 
