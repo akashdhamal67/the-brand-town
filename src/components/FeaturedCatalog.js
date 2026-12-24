@@ -37,11 +37,56 @@ export function getFilteredProducts(activeCategory, sortBy = 'featured', state =
   return list;
 }
 
+export const MOBILE_CATALOG_BREAKPOINT = '(max-width: 768px)';
+export const MOBILE_CATALOG_INITIAL_COUNT = 4;
+export const MOBILE_CATALOG_BATCH_SIZE = 4;
+export const DESKTOP_CATALOG_INITIAL_COUNT = 8;
+export const DESKTOP_CATALOG_BATCH_SIZE = 8;
+
+export function isMobileCatalogViewport() {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia(MOBILE_CATALOG_BREAKPOINT).matches
+    : false;
+}
+
+export function getCatalogInitialCount() {
+  return isMobileCatalogViewport() ? MOBILE_CATALOG_INITIAL_COUNT : DESKTOP_CATALOG_INITIAL_COUNT;
+}
+
+export function getCatalogBatchSize() {
+  return isMobileCatalogViewport() ? MOBILE_CATALOG_BATCH_SIZE : DESKTOP_CATALOG_BATCH_SIZE;
+}
+
+export function renderCatalogActions(totalCount, visibleCount) {
+  const initialCount = getCatalogInitialCount();
+  if (totalCount <= initialCount) {
+    return '';
+  }
+  const shownCount = Math.min(visibleCount, totalCount);
+  const allVisible = shownCount >= totalCount;
+
+  return `
+    <div class="catalog-actions" id="catalog-actions">
+      <p class="catalog-actions__status">Showing ${shownCount} of ${totalCount} pieces</p>
+      <button
+        type="button"
+        class="btn btn--outline catalog-toggle-btn"
+        data-action="${allVisible ? 'catalog-show-less' : 'catalog-show-more'}"
+      >
+        ${allVisible ? 'SHOW LESS' : 'SHOW MORE'}
+      </button>
+    </div>
+  `;
+}
+
 export function renderFeaturedCatalog(state) {
   const allVisible = getMergedCatalog(state).filter(hasRealPhoto);
   if (!allVisible.length) return '';
   const items = getFilteredProducts(state.activeCategory, state.sortBy, state);
   const sortBy = state.sortBy || 'featured';
+  const initialCount = getCatalogInitialCount();
+  const limit = Math.max(initialCount, state.featuredVisibleCount || initialCount);
+  const visibleItems = items.slice(0, limit);
   const visibleCategories = FILTER_CATEGORIES.filter(
     (cat) =>
       cat.id === 'all' ||
@@ -93,8 +138,10 @@ export function renderFeaturedCatalog(state) {
         </div>
 
         <div class="catalog-grid" id="catalog-grid">
-          ${items.map((product) => renderProductCard(product, state)).join('')}
+          ${visibleItems.map((product) => renderProductCard(product, state)).join('')}
         </div>
+
+        ${renderCatalogActions(items.length, visibleItems.length)}
       </div>
     </section>
   `;

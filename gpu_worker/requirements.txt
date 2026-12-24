@@ -1,0 +1,7 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pillow>=10.0.0
+pydantic>=2.7.0
+runpod>=1.7.0
+# Install fashn-vton-1.5 from official Apache 2.0 repo:
+# git clone https://github.com/fashn-AI/fashn-vton-1.5.git && pip install -e ./fashn-vton-1.5

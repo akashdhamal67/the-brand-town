@@ -1,7 +1,7 @@
 """
-Production-Oriented AI Virtual Try-On Service for THE BRAND TOWN, Pune.
-Primary Provider: FASHN AI (https://api.fashn.ai/v1/run & /v1/status/{id}).
-Configurable Provider Hook: supports future 'fal' adapter evaluation.
+Self-Hosted AI Virtual Try-On Service for THE BRAND TOWN, Pune.
+Primary Inference: Open-Source fashn-vton-1.5 (Apache 2.0) running on self-hosted GPU worker.
+Zero third-party AI API keys or paid AI SaaS integrations.
 Strict Privacy: Ephemeral temp storage outside web root, base64 non-URL inputs,
 signed short-lived access tokens, 15-min TTL auto-purge, and instant Delete My Photo.
 """
@@ -117,36 +117,31 @@ def _conn() -> sqlite3.Connection:
 
 
 def get_vton_config() -> dict:
-    provider = os.environ.get("VTON_PROVIDER", "fashn").strip().lower() or "fashn"
-    fashn_key = os.environ.get("FASHN_API_KEY", "").strip()
-    fal_key = os.environ.get("FAL_KEY", "").strip()
-    model_name = os.environ.get("FASHN_MODEL_NAME", "tryon-v1.6").strip() or "tryon-v1.6"
-    test_mode = os.environ.get("FASHN_TEST_MODE", "").strip() == "1"
+    provider = os.environ.get("VTON_PROVIDER", "self_hosted").strip().lower() or "self_hosted"
+    gpu_endpoint = os.environ.get("VTON_GPU_ENDPOINT", "").strip()
+    runpod_endpoint_id = os.environ.get("VTON_RUNPOD_ENDPOINT_ID", "").strip()
+    runpod_api_key = os.environ.get("VTON_RUNPOD_API_KEY", "").strip()
+    model_name = "fashn-vton-1.5"
 
-    if provider == "fashn":
-        configured = bool(fashn_key) or test_mode
-    elif provider == "fal":
-        configured = bool(fal_key) or test_mode
+    if provider == "self_hosted":
+        configured = bool(gpu_endpoint) or bool(runpod_endpoint_id and runpod_api_key)
     else:
         configured = False
-
-    est_credits = 4 if model_name == "tryon-max" else 1
-    est_usd = round(est_credits * 0.075, 3)
 
     return {
         "configured": configured,
         "provider": provider,
         "modelName": model_name,
-        "testMode": bool(test_mode and not fashn_key),
+        "license": "Apache-2.0",
         "dailyUserLimit": _DAILY_USER_LIMIT,
         "retentionMinutes": max(1, _TTL_SECONDS // 60),
-        "estimatedCreditsPerRun": est_credits,
-        "estimatedCostUsdPerRun": est_usd,
+        "estimatedCreditsPerRun": 0,
+        "estimatedCostUsdPerRun": 0.0,
         "curatedModels": CURATED_MODELS,
         "privacy": {
             "trainsOnCustomerPhotos": False,
             "publicStorage": False,
-            "fashnReturnBase64": True,
+            "selfHostedInference": True,
             "tempRetentionSeconds": _TTL_SECONDS,
         },
     }
@@ -334,18 +329,17 @@ def _ip_hash(client_ip: str) -> str:
     return hashlib.sha256(f"{client_ip}|vton-salt".encode("utf-8")).hexdigest()[:24]
 
 
-def _fashn_http(method: str, path: str, api_key: str, body: dict | None = None) -> tuple[int, dict]:
-    url = f"https://api.fashn.ai{path}"
-    data = json.dumps(body).encode("utf-8") if body is not None else None
+def _self_hosted_gpu_http(endpoint: str, body: dict, worker_token: str = "", timeout_sec: int = 120) -> tuple[int, dict]:
+    data = json.dumps(body).encode("utf-8")
     headers = {
-        "Authorization": f"Bearer {api_key}",
-        "User-Agent": "TheBrandTown-VirtualFittingRoom/1.0",
+        "Content-Type": "application/json",
+        "User-Agent": "TheBrandTown-VirtualFittingRoom/2.0",
     }
-    if data is not None:
-        headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    if worker_token:
+        headers["Authorization"] = f"Bearer {worker_token}"
+    req = urllib.request.Request(endpoint, data=data, headers=headers, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
             return resp.status, json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         raw = e.read().decode("utf-8", errors="ignore")
@@ -355,7 +349,36 @@ def _fashn_http(method: str, path: str, api_key: str, body: dict | None = None) 
             err_json = {"error": raw or f"HTTP {e.code}"}
         return e.code, err_json
     except Exception as exc:
-        return 502, {"error": f"Unable to communicate with FASHN AI API: {exc}"}
+        return 502, {"error": f"Unable to reach self-hosted GPU inference server: {exc}"}
+
+
+def _runpod_http(method: str, url: str, api_key: str, body: dict | None = None, timeout_sec: int = 120) -> tuple[int, dict]:
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "User-Agent": "TheBrandTown-VirtualFittingRoom/2.0",
+    }
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", errors="ignore")
+        try:
+            err_json = json.loads(raw)
+        except Exception:
+            err_json = {"error": raw or f"HTTP {e.code}"}
+        return e.code, err_json
+    except Exception as exc:
+        return 502, {"error": f"Unable to communicate with RunPod Serverless worker: {exc}"}
+
+
+def _decode_output_image_bytes(out_val: str) -> bytes:
+    if out_val.startswith("data:image/") and "," in out_val:
+        return base64.b64decode(out_val.split(",", 1)[1], validate=True)
+    return base64.b64decode(out_val, validate=True)
 
 
 def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, dict, str]:
@@ -366,7 +389,7 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
     if not cfg["configured"]:
         return 503, {
             "configured": False,
-            "error": "Virtual Fitting Room requires FASHN_API_KEY to be configured on the server.",
+            "error": "Self-hosted GPU inference worker is not connected yet. Set VTON_GPU_ENDPOINT (or VTON_RUNPOD_ENDPOINT_ID) in your server environment.",
         }, sid
 
     if not isinstance(payload, dict):
@@ -464,46 +487,62 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
             (_VTON_TMP_DIR / f"{job_id}_input.jpg").write_bytes(prep["bytes"])
 
             model_name = cfg["modelName"]
-            fashn_key = os.environ.get("FASHN_API_KEY", "").strip()
+            gpu_endpoint = os.environ.get("VTON_GPU_ENDPOINT", "").strip()
+            worker_token = os.environ.get("VTON_WORKER_TOKEN", "").strip()
+            runpod_id = os.environ.get("VTON_RUNPOD_ENDPOINT_ID", "").strip()
+            runpod_key = os.environ.get("VTON_RUNPOD_API_KEY", "").strip()
+            steps = int(os.environ.get("VTON_INFERENCE_STEPS", "30"))
+            guidance = float(os.environ.get("VTON_GUIDANCE_SCALE", "1.5"))
+            gpu_timeout = int(os.environ.get("VTON_GPU_TIMEOUT", "120"))
 
-            if cfg["provider"] == "fashn" and fashn_key:
-                # Official FASHN /v1/run schema verified against docs.fashn.ai
-                if model_name == "tryon-max":
-                    fashn_payload = {
-                        "model_name": "tryon-max",
-                        "inputs": {
-                            "model_image": prep["dataUri"],
-                            "product_image": garment_uri,
-                            "return_base64": True,
-                        },
-                    }
-                else:
-                    fashn_payload = {
-                        "model_name": "tryon-v1.6",
-                        "inputs": {
-                            "model_image": prep["dataUri"],
-                            "garment_image": garment_uri,
-                            "category": cat_hint,
-                            "garment_photo_type": "flat-lay",
-                            "return_base64": True,
-                        },
-                    }
-                st_code, f_resp = _fashn_http("POST", "/v1/run", fashn_key, fashn_payload)
-                if st_code >= 400 or not f_resp.get("id"):
+            worker_payload = {
+                "person_image": prep["dataUri"],
+                "garment_image": garment_uri,
+                "category": cat_hint,
+                "garment_photo_type": "flat-lay",
+                "num_timesteps": steps,
+                "guidance_scale": guidance,
+            }
+
+            remote_id = job_id
+            init_status = "processing"
+            completed_iso = None
+            output_url = None
+
+            if gpu_endpoint:
+                st_code, w_resp = _self_hosted_gpu_http(gpu_endpoint, worker_payload, worker_token, gpu_timeout)
+                if st_code >= 400 or not w_resp.get("output_image"):
                     _purge_job_files(job_id)
-                    err_msg = f_resp.get("error") or f"FASHN AI rejected request (HTTP {st_code})."
-                    if st_code == 402 or "credit" in str(err_msg).lower():
-                        err_msg = "FASHN AI account credits are exhausted or unavailable."
+                    err_msg = w_resp.get("detail") or w_resp.get("error") or f"GPU worker error (HTTP {st_code})."
                     return 502 if st_code >= 500 else 400, {"error": str(err_msg)}, sid
-                remote_id = str(f_resp["id"])
-                init_status = "starting"
-            elif cfg["testMode"]:
-                # Explicit FASHN_TEST_MODE=1 only for offline automated test verification
-                remote_id = f"fashn_test_{secrets.token_hex(6)}"
-                init_status = "starting"
+                out_bytes = _decode_output_image_bytes(str(w_resp["output_image"]))
+                (_VTON_TMP_DIR / f"{job_id}_output.jpg").write_bytes(out_bytes)
+                init_status = "completed"
+                completed_iso = datetime.now(timezone.utc).isoformat()
+                output_url = make_asset_url(job_id, "output", exp)
+            elif runpod_id and runpod_key:
+                rp_url = f"https://api.runpod.ai/v2/{runpod_id}/runsync"
+                st_code, rp_resp = _runpod_http("POST", rp_url, runpod_key, {"input": worker_payload}, gpu_timeout)
+                if st_code >= 400 or rp_resp.get("status") == "FAILED":
+                    _purge_job_files(job_id)
+                    err_msg = rp_resp.get("error") or f"RunPod worker error (HTTP {st_code})."
+                    return 502 if st_code >= 500 else 400, {"error": str(err_msg)}, sid
+                rp_out = rp_resp.get("output") or {}
+                if rp_resp.get("status") == "COMPLETED" and isinstance(rp_out, dict) and rp_out.get("output_image"):
+                    out_bytes = _decode_output_image_bytes(str(rp_out["output_image"]))
+                    (_VTON_TMP_DIR / f"{job_id}_output.jpg").write_bytes(out_bytes)
+                    init_status = "completed"
+                    completed_iso = datetime.now(timezone.utc).isoformat()
+                    output_url = make_asset_url(job_id, "output", exp)
+                elif rp_resp.get("id"):
+                    remote_id = f"runpod:{rp_resp['id']}"
+                    init_status = "processing"
+                else:
+                    _purge_job_files(job_id)
+                    return 502, {"error": "Unexpected response from RunPod GPU worker."}, sid
             else:
                 _purge_job_files(job_id)
-                return 503, {"error": "Selected AI provider requires API credentials on the server."}, sid
+                return 503, {"error": "Self-hosted GPU inference endpoint is not configured."}, sid
 
             c.execute(
                 """
@@ -511,23 +550,27 @@ def start_vton_generation(payload: dict, headers, client_ip: str) -> tuple[int, 
                     job_id, session_id, client_ip_hash, provider, model_name, remote_prediction_id,
                     product_id, category_hint, status, error_message, credits_used, estimated_cost_usd,
                     idempotency_key, deleted, created_at, expires_at, completed_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, 0.0, ?, 0, ?, ?, NULL)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, 0.0, ?, 0, ?, ?, ?)
                 """,
                 (
                     job_id, sid, ip_h, cfg["provider"], model_name, remote_id,
-                    product_id, cat_hint, init_status, idem_key or None, now_iso, exp,
+                    product_id, cat_hint, init_status, idem_key or None, now_iso, exp, completed_iso,
                 ),
             )
             c.commit()
 
-            return 202, {
+            resp_body = {
                 "jobId": job_id,
                 "status": init_status,
                 "provider": cfg["provider"],
                 "modelName": model_name,
                 "expiresAt": exp,
                 "inputPreviewUrl": make_asset_url(job_id, "input", exp),
-            }, sid
+            }
+            if output_url:
+                resp_body["outputPreviewUrl"] = output_url
+
+            return (200 if init_status == "completed" else 202), resp_body, sid
         finally:
             c.close()
 
@@ -561,51 +604,47 @@ def poll_vton_status(job_id: str, headers) -> tuple[int, dict]:
                     "creditsUsed": row["credits_used"],
                 }
 
-            fashn_key = os.environ.get("FASHN_API_KEY", "").strip()
-            test_mode = os.environ.get("FASHN_TEST_MODE", "").strip() == "1"
+            remote_id = str(row["remote_prediction_id"] or "")
+            runpod_id = os.environ.get("VTON_RUNPOD_ENDPOINT_ID", "").strip()
+            runpod_key = os.environ.get("VTON_RUNPOD_API_KEY", "").strip()
 
-            if fashn_key and not str(row["remote_prediction_id"]).startswith("fashn_test_"):
-                st_code, f_stat = _fashn_http("GET", f"/v1/status/{row['remote_prediction_id']}", fashn_key)
+            if remote_id.startswith("runpod:") and runpod_id and runpod_key:
+                rp_job_id = remote_id.split(":", 1)[1]
+                st_code, rp_stat = _runpod_http(
+                    "GET",
+                    f"https://api.runpod.ai/v2/{runpod_id}/status/{rp_job_id}",
+                    runpod_key,
+                    None,
+                    30,
+                )
                 if st_code >= 400:
-                    return 502, {"jobId": job_id, "status": status, "error": f_stat.get("error") or f"Status check failed ({st_code})."}
+                    return 502, {"jobId": job_id, "status": status, "error": rp_stat.get("error") or f"Status check failed ({st_code})."}
 
-                new_status = str(f_stat.get("status") or status)
-                err_obj = f_stat.get("error")
-                if new_status == "failed" or err_obj:
-                    err_str = err_obj.get("message") if isinstance(err_obj, dict) else str(err_obj or "Try-on generation failed.")
-                    c.execute(
-                        "UPDATE vton_jobs SET status='failed', error_message=? WHERE job_id=?",
-                        (err_str, job_id),
-                    )
+                rp_status = str(rp_stat.get("status") or "").upper()
+                if rp_status == "FAILED":
+                    err_str = str(rp_stat.get("error") or "Try-on generation failed.")
+                    c.execute("UPDATE vton_jobs SET status='failed', error_message=? WHERE job_id=?", (err_str, job_id))
                     c.commit()
                     return 200, {"jobId": job_id, "status": "failed", "error": err_str}
 
-                if new_status == "completed":
-                    outputs = f_stat.get("output") or []
-                    if not outputs:
+                if rp_status == "COMPLETED":
+                    rp_out = rp_stat.get("output") or {}
+                    out_val = rp_out.get("output_image") if isinstance(rp_out, dict) else None
+                    if not out_val:
                         c.execute(
-                            "UPDATE vton_jobs SET status='failed', error_message='Empty output returned by provider.' WHERE job_id=?",
+                            "UPDATE vton_jobs SET status='failed', error_message='Empty output returned by GPU worker.' WHERE job_id=?",
                             (job_id,),
                         )
                         c.commit()
-                        return 200, {"jobId": job_id, "status": "failed", "error": "Empty output returned by AI provider."}
+                        return 200, {"jobId": job_id, "status": "failed", "error": "Empty output returned by GPU worker."}
 
-                    first = str(outputs[0])
-                    if first.startswith("data:image/"):
-                        out_bytes = base64.b64decode(first.split(",", 1)[1])
-                    else:
-                        # Download ephemeral CDN output cleanly into private temp store without exposing public URL
-                        with urllib.request.urlopen(urllib.request.Request(first, headers={"User-Agent": "TheBrandTown/1.0"}), timeout=15) as r:
-                            out_bytes = r.read()
-
+                    out_bytes = _decode_output_image_bytes(str(out_val))
                     _VTON_TMP_DIR.mkdir(parents=True, exist_ok=True)
                     (_VTON_TMP_DIR / f"{job_id}_output.jpg").write_bytes(out_bytes)
-                    credits = 4 if row["model_name"] == "tryon-max" else 1
-                    est_usd = round(credits * 0.075, 3)
                     now_iso = datetime.now(timezone.utc).isoformat()
                     c.execute(
-                        "UPDATE vton_jobs SET status='completed', credits_used=?, estimated_cost_usd=?, completed_at=? WHERE job_id=?",
-                        (credits, est_usd, now_iso, job_id),
+                        "UPDATE vton_jobs SET status='completed', completed_at=? WHERE job_id=?",
+                        (now_iso, job_id),
                     )
                     c.commit()
                     return 200, {
@@ -616,38 +655,12 @@ def poll_vton_status(job_id: str, headers) -> tuple[int, dict]:
                         "productId": row["product_id"],
                         "inputPreviewUrl": make_asset_url(job_id, "input", exp),
                         "outputPreviewUrl": make_asset_url(job_id, "output", exp),
-                        "creditsUsed": credits,
+                        "creditsUsed": 0,
                     }
 
-                c.execute("UPDATE vton_jobs SET status=? WHERE job_id=?", (new_status, job_id))
-                c.commit()
-                return 200, {"jobId": job_id, "status": new_status, "productId": row["product_id"]}
+                return 200, {"jobId": job_id, "status": "processing", "productId": row["product_id"]}
 
-            elif test_mode and str(row["remote_prediction_id"]).startswith("fashn_test_"):
-                # Local FASHN_TEST_MODE=1 pipeline check (synthesizes test output file without external billable API)
-                inp = _VTON_TMP_DIR / f"{job_id}_input.jpg"
-                out = _VTON_TMP_DIR / f"{job_id}_output.jpg"
-                if inp.is_file():
-                    out.write_bytes(inp.read_bytes())
-                now_iso = datetime.now(timezone.utc).isoformat()
-                c.execute(
-                    "UPDATE vton_jobs SET status='completed', credits_used=1, estimated_cost_usd=0.075, completed_at=? WHERE job_id=?",
-                    (now_iso, job_id),
-                )
-                c.commit()
-                return 200, {
-                    "jobId": job_id,
-                    "status": "completed",
-                    "testMode": True,
-                    "provider": row["provider"],
-                    "modelName": row["model_name"],
-                    "productId": row["product_id"],
-                    "inputPreviewUrl": make_asset_url(job_id, "input", exp),
-                    "outputPreviewUrl": make_asset_url(job_id, "output", exp),
-                    "creditsUsed": 1,
-                }
-
-            return 503, {"error": "AI credentials unavailable."}
+            return 503, {"error": "Self-hosted GPU inference worker is unavailable."}
         finally:
             c.close()
 

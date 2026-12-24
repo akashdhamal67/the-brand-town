@@ -430,7 +430,7 @@ export function renderOverlays(state) {
             Open Admin Dashboard
           </a>
           <a href="./virtual-tryon.html" class="btn btn--outline" style="width:100%;">
-            ✨ AI VIRTUAL TRY-ON
+            TRY IT ON
           </a>
           <button type="button" class="btn btn--outline" style="width:100%;" data-action="open-review">
             Open Image Review Gallery

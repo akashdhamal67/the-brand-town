@@ -45,6 +45,7 @@ const state = {
   introOpen: isIntroInitiallyOpen(),
   activeCategory: 'all',
   sortBy: 'featured',
+  featuredVisibleCount: null,
   searchQuery: '',
   liveProducts: [],
   storeSettings: null,
@@ -129,11 +130,23 @@ export const store = {
 
   setCategory(category) {
     state.activeCategory = category;
+    state.featuredVisibleCount = null;
     notify();
   },
 
   setSortBy(sortBy) {
     state.sortBy = sortBy || 'featured';
+    state.featuredVisibleCount = null;
+    notify();
+  },
+
+  showMoreCatalog(currentVisible, batchSize) {
+    state.featuredVisibleCount = currentVisible + batchSize;
+    notify();
+  },
+
+  showLessCatalog() {
+    state.featuredVisibleCount = null;
     notify();
   },
 

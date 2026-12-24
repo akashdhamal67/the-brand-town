@@ -7,7 +7,15 @@ import { renderHero } from './components/Hero.js';
 import { renderNewArrivals } from './components/NewArrivals.js';
 import { renderCategoryShowcase } from './components/CategoryShowcase.js';
 import { renderTrendingCollections } from './components/TrendingCollections.js';
-import { renderFeaturedCatalog } from './components/FeaturedCatalog.js';
+import {
+  renderFeaturedCatalog,
+  getFilteredProducts,
+  renderCatalogActions,
+  getCatalogInitialCount,
+  getCatalogBatchSize,
+  MOBILE_CATALOG_BREAKPOINT,
+} from './components/FeaturedCatalog.js';
+import { renderProductCard } from './components/ProductCard.js';
 import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js';
 import { renderShopTheLook } from './components/ShopTheLook.js';
 import { renderBrandStory } from './components/BrandStory.js';
@@ -212,6 +220,7 @@ function renderStaticShell() {
 let prevIntroOpen = store.getState().introOpen;
 let prevCategory = store.getState().activeCategory;
 let prevSortBy = store.getState().sortBy;
+let prevFeaturedVisibleCount = store.getState().featuredVisibleCount;
 let prevLiveProducts = store.getState().liveProducts;
 let prevShowroomIndex = store.getState().showroomIndex;
 let prevShowroomSize = store.getState().showroomSize;
@@ -234,6 +243,7 @@ function handleStateUpdate(state) {
   if (catalogDirty) {
     prevCategory = state.activeCategory;
     prevSortBy = state.sortBy;
+    prevFeaturedVisibleCount = state.featuredVisibleCount;
     const featuredMount = document.getElementById('featured-mount');
     if (featuredMount) {
       featuredMount.innerHTML = renderFeaturedCatalog(state);
@@ -241,6 +251,49 @@ function handleStateUpdate(state) {
       featuredMount.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       if (window.ScrollTrigger) {
         setTimeout(() => window.ScrollTrigger.refresh(), 40);
+      }
+    }
+  } else if (state.featuredVisibleCount !== prevFeaturedVisibleCount) {
+    prevFeaturedVisibleCount = state.featuredVisibleCount;
+    const featuredMount = document.getElementById('featured-mount');
+    const grid = document.getElementById('catalog-grid');
+
+    if (state.featuredVisibleCount !== null && grid) {
+      const items = getFilteredProducts(state.activeCategory, state.sortBy, state);
+      const startIdx = grid.querySelectorAll('.product-card').length;
+      const newItems = items.slice(startIdx, state.featuredVisibleCount);
+
+      if (newItems.length) {
+        const temp = document.createElement('div');
+        temp.innerHTML = newItems.map((product) => renderProductCard(product, state)).join('');
+        Array.from(temp.children).forEach((card, idx) => {
+          card.classList.add('is-visible', 'catalog-card--entering');
+          card.style.animationDelay = `${idx * 45}ms`;
+          grid.appendChild(card);
+        });
+      }
+
+      const actionsEl = document.getElementById('catalog-actions');
+      const nextActionsHtml = renderCatalogActions(items.length, startIdx + newItems.length);
+      if (actionsEl) {
+        actionsEl.outerHTML = nextActionsHtml;
+      } else if (nextActionsHtml) {
+        grid.insertAdjacentHTML('afterend', nextActionsHtml);
+      }
+
+      if (window.ScrollTrigger) {
+        setTimeout(() => window.ScrollTrigger.refresh(), 60);
+      }
+    } else if (featuredMount) {
+      featuredMount.innerHTML = renderFeaturedCatalog(state);
+      observeReveals(featuredMount);
+      featuredMount.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      const featuredSection = document.getElementById('featured');
+      if (featuredSection) {
+        featuredSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (window.ScrollTrigger) {
+        setTimeout(() => window.ScrollTrigger.refresh(), 60);
       }
     }
   }
@@ -595,6 +648,15 @@ function bindEvents() {
       case 'set-category':
         store.setCategory(actionEl.getAttribute('data-category') || 'all');
         break;
+      case 'catalog-show-more': {
+        const currentCount =
+          document.querySelectorAll('#catalog-grid .product-card').length || getCatalogInitialCount();
+        store.showMoreCatalog(currentCount, getCatalogBatchSize());
+        break;
+      }
+      case 'catalog-show-less':
+        store.showLessCatalog();
+        break;
       case 'toggle-wishlist':
         if (productId) store.toggleWishlist(productId);
         break;
@@ -729,6 +791,23 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { ensurePaymentConfig(); syncOrderHistory(); syncCatalogAndSettings(); }, 400);
   }
   store.subscribe(handleStateUpdate);
+  if (typeof window.matchMedia === 'function') {
+    const mobileMq = window.matchMedia(MOBILE_CATALOG_BREAKPOINT);
+    const onViewportChange = () => {
+      const featuredMount = document.getElementById('featured-mount');
+      if (!featuredMount) return;
+      const currentState = store.getState();
+      featuredMount.innerHTML = renderFeaturedCatalog(currentState);
+      observeReveals(featuredMount);
+      featuredMount.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      if (window.ScrollTrigger) {
+        setTimeout(() => window.ScrollTrigger.refresh(), 40);
+      }
+    };
+    if (typeof mobileMq.addEventListener === 'function') {
+      mobileMq.addEventListener('change', onViewportChange);
+    }
+  }
   if (window.location.hash === '#review-gallery') {
     store.dismissIntro();
     store.openReview('all');

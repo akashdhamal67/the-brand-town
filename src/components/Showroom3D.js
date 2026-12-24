@@ -189,7 +189,7 @@ export function renderShowroom3D(state) {
                 class="btn btn--ghost-light"
                 style="width:100%;"
               >
-                ✨ AI VIRTUAL TRY-ON
+                TRY IT ON
               </a>
             </div>
           </aside>

@@ -74,7 +74,7 @@ export function renderProductCard(product, state) {
           </button>
           ${
             hasCleanImage
-              ? `<a href="./virtual-tryon.html?product=${escapeHtml(product.id)}" class="quickbar-btn" aria-label="AI Virtual Try-On for ${escapeHtml(product.title)}">✨ Try On</a>`
+              ? `<a href="./virtual-tryon.html?product=${escapeHtml(product.id)}" class="quickbar-btn" aria-label="AI Virtual Try-On for ${escapeHtml(product.title)}">TRY IT ON</a>`
               : ''
           }
         </div>
