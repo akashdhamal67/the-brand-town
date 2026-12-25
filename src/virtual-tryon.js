@@ -143,6 +143,73 @@ async function pollStatus(jobId, attempt = 0) {
   vtonState.pollTimer = setTimeout(() => pollStatus(jobId, attempt + 1), 2000);
 }
 
+let gradioModulePromise = null;
+
+async function getGradioClient() {
+  if (!gradioModulePromise) {
+    gradioModulePromise = import('https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js');
+  }
+  return gradioModulePromise;
+}
+
+function buildGarmentDescription(prod) {
+  if (!prod) return 'garment';
+  const parts = [prod.title];
+  if (prod.department) parts.push(prod.department);
+  if (prod.category) parts.push(String(prod.category).replace(/-/g, ' '));
+  return parts.filter(Boolean).join(', ');
+}
+
+async function fetchAsBlob(urlOrDataUrl) {
+  const resolved = urlOrDataUrl.startsWith('data:')
+    ? urlOrDataUrl
+    : new URL(urlOrDataUrl, window.location.href).href;
+  const res = await fetch(resolved);
+  if (!res.ok) throw new Error('Unable to load image asset.');
+  return res.blob();
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('Failed to read generated image.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function runZeroGpuTryOn(subjectUrl, prod) {
+  const [{ Client, handle_file }, subjectBlob, garmentBlob] = await Promise.all([
+    getGradioClient(),
+    fetchAsBlob(subjectUrl),
+    fetchAsBlob(prod.cleanImage),
+  ]);
+
+  const client = await Client.connect('yisol/IDM-VTON');
+  const result = await client.predict('/tryon', [
+    { background: handle_file(subjectBlob), layers: [], composite: null },
+    handle_file(garmentBlob),
+    buildGarmentDescription(prod),
+    true,
+    true,
+    30,
+    42,
+  ]);
+
+  const out = result?.data?.[0];
+  const outUrl = typeof out === 'string' ? out : out?.url || out?.path;
+  if (!outUrl || typeof outUrl !== 'string') {
+    throw new Error('No try-on image returned.');
+  }
+
+  try {
+    const outBlob = await fetchAsBlob(outUrl);
+    return await blobToDataUrl(outBlob);
+  } catch {
+    return outUrl;
+  }
+}
+
 async function handleGenerate() {
   const prod = getSelectedProduct();
   const model = getSelectedModel();
@@ -165,12 +232,6 @@ async function handleGenerate() {
     render();
     return;
   }
-  if (vtonState.config && !vtonState.config.configured) {
-    vtonState.error = 'Virtual Try-On is temporarily unavailable. Please try again shortly.';
-    render();
-    return;
-  }
-
   stopPolling();
   vtonState.error = null;
   vtonState.bagBanner = null;
@@ -178,6 +239,27 @@ async function handleGenerate() {
   vtonState.jobStatus = 'starting';
   vtonState.idempotencyKey = vtonState.idempotencyKey || newIdem();
   render();
+
+  if (!vtonState.config?.configured) {
+    const subjectUrl = vtonState.selectedMode === 'model' ? model.image : vtonState.photoDataUrl;
+    vtonState.inputPreviewUrl = subjectUrl;
+    vtonState.jobStatus = 'processing';
+    render();
+    try {
+      const outputUrl = await runZeroGpuTryOn(subjectUrl, prod);
+      vtonState.outputPreviewUrl = outputUrl;
+      vtonState.jobStatus = 'completed';
+      vtonState.idempotencyKey = null;
+      render();
+      document.getElementById('vton-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      vtonState.jobStatus = 'failed';
+      vtonState.error =
+        'The free AI fitting room is currently busy or queued. Please try again in a moment, or send your photo on WhatsApp for styling assistance.';
+      render();
+    }
+    return;
+  }
 
   const payload =
     vtonState.selectedMode === 'model'
@@ -310,15 +392,24 @@ function render() {
   const effPrice = selected ? getProductEffectivePrice(selected) : null;
   const isBusy = ['starting', 'in_queue', 'processing'].includes(vtonState.jobStatus);
   const hasSubject = vtonState.selectedMode === 'model' ? Boolean(selectedModel) : Boolean(vtonState.photoDataUrl);
-  const canGenerate = configured && Boolean(selected) && hasSubject && vtonState.consentAccepted && !isBusy;
+  const canGenerate = Boolean(selected) && hasSubject && vtonState.consentAccepted && !isBusy;
 
-  const cats = [
+  const allEligible = getMergedCatalog({ liveProducts: vtonState.liveProducts }).filter(
+    (p) => p.imageStatus === 'approved' && Boolean(p.cleanImage) && p.active !== false
+  );
+  const allCats = [
     ['all', 'All Garments'],
     ['leather-jackets', 'Leather Jackets'],
     ['denim-jackets', 'Denim Jackets'],
     ['hoodies', 'Hoodies & Sweatshirts'],
     ['sweaters', 'Knitwear & Sweaters'],
+    ['shirts', 'Shirts'],
+    ['tshirts', 'T-Shirts'],
+    ['womens-wear', "Women's Wear"],
   ];
+  const cats = allCats.filter(
+    ([cid]) => cid === 'all' || allEligible.some((p) => p.category === cid || (p.categories && p.categories.includes(cid)))
+  );
 
   root.innerHTML = `
     <header class="vton-header" role="banner">
@@ -354,14 +445,24 @@ function render() {
         </div>
 
         ${
-          cfg && !configured
-            ? `<div class="vton-unavailable-banner" role="status">
-                Virtual Try-On is temporarily unavailable. Please try again shortly.
+          vtonState.error
+            ? `<div class="vton-error-box" role="alert">
+                <div>${escapeHtml(vtonState.error)}</div>
+                <div style="margin-top:0.65rem;">
+                  <a
+                    href="${escapeHtml(BRAND.whatsappHref)}?text=${encodeURIComponent(
+                      `Hi The Brand Town, I'd like to try on "${selected?.title || 'this outfit'}" and get styling help.`
+                    )}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--outline btn--sm"
+                  >
+                    Try via WhatsApp Store
+                  </a>
+                </div>
               </div>`
             : ''
         }
-
-        ${vtonState.error ? `<div class="vton-error-box" role="alert">${escapeHtml(vtonState.error)}</div>` : ''}
         ${
           vtonState.bagBanner
             ? `<div class="vton-status-bar" style="margin-bottom:1.25rem;background:#ecfdf5;border-color:#059669;color:#065f46;" role="status">${escapeHtml(vtonState.bagBanner)}</div>`
