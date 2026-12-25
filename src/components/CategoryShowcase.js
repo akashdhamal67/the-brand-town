@@ -28,6 +28,7 @@ export function renderCategoryShowcase() {
                 alt="${escapeHtml(tile.title)}"
                 class="category-tile__img category-tile__img--studio"
                 loading="lazy"
+                  decoding="async"
               />
               <div class="category-tile__scrim category-tile__scrim--studio" aria-hidden="true"></div>
               <div class="category-tile__content">

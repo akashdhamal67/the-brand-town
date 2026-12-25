@@ -38,6 +38,7 @@ export function renderInstagramLookbook() {
                   alt="${escapeHtml(post.tag)}"
                   style="object-position: ${escapeHtml(post.focalPoint)};"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span class="ig-card__pill">${escapeHtml(post.tag)}</span>
               </div>

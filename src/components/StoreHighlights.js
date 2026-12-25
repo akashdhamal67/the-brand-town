@@ -33,6 +33,7 @@ export function renderStoreHighlights() {
                   alt="${escapeHtml(item.title)}"
                   style="object-fit:contain;"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span class="highlight-card__tag">${escapeHtml(item.highlightLabel || 'Store Highlight')}</span>
               </div>

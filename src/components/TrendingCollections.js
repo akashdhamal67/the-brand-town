@@ -26,6 +26,7 @@ export function renderTrendingCollections() {
                   alt="${escapeHtml(col.title)}"
                   style="object-fit: contain;"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div class="editorial-panel__body">

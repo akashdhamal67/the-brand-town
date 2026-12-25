@@ -38,6 +38,7 @@ export function renderShopTheLook() {
                     class="look-card__img"
                     style="object-position: ${escapeHtml(look.focalPoint)};"
                     loading="lazy"
+                  decoding="async"
                   />
                   ${look.hotspots
                     .map(
@@ -83,6 +84,7 @@ export function renderShopTheLook() {
                                 class="look-item-row__thumb"
                                 style="object-fit:contain;background:#f4f4f4;"
                                 loading="lazy"
+                  decoding="async"
                               />`
                             : `<div class="look-item-row__thumb" style="background:#f4f4f4;display:flex;align-items:center;justify-content:center;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;text-align:center;color:#777;padding:2px;">Soon</div>`
                         }

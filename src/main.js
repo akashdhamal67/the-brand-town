@@ -44,6 +44,7 @@ import {
   animateIntroExit,
   initScrollAnimations,
 } from './modules/motion.js';
+import { initMobileSliders } from './modules/mobileSliders.js';
 
 let revealObserver = null;
 let cleanupParticles = () => {};
@@ -213,6 +214,7 @@ function renderStaticShell() {
   attachHeroVideoFallback();
   initScrollAnimations();
   observeReveals(app);
+  initMobileSliders(app);
   updateHeaderScrollState();
   syncBodyScrollLock(state);
 }
@@ -248,6 +250,7 @@ function handleStateUpdate(state) {
     if (featuredMount) {
       featuredMount.innerHTML = renderFeaturedCatalog(state);
       observeReveals(featuredMount);
+      initMobileSliders(featuredMount);
       featuredMount.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       if (window.ScrollTrigger) {
         setTimeout(() => window.ScrollTrigger.refresh(), 40);
@@ -287,6 +290,7 @@ function handleStateUpdate(state) {
     } else if (featuredMount) {
       featuredMount.innerHTML = renderFeaturedCatalog(state);
       observeReveals(featuredMount);
+      initMobileSliders(featuredMount);
       featuredMount.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       const featuredSection = document.getElementById('featured');
       if (featuredSection) {
@@ -799,6 +803,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const currentState = store.getState();
       featuredMount.innerHTML = renderFeaturedCatalog(currentState);
       observeReveals(featuredMount);
+      initMobileSliders(featuredMount);
       featuredMount.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       if (window.ScrollTrigger) {
         setTimeout(() => window.ScrollTrigger.refresh(), 40);

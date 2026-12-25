@@ -58,6 +58,9 @@ export function getCatalogBatchSize() {
 }
 
 export function renderCatalogActions(totalCount, visibleCount) {
+  if (isMobileCatalogViewport()) {
+    return '';
+  }
   const initialCount = getCatalogInitialCount();
   if (totalCount <= initialCount) {
     return '';
@@ -86,7 +89,7 @@ export function renderFeaturedCatalog(state) {
   const sortBy = state.sortBy || 'featured';
   const initialCount = getCatalogInitialCount();
   const limit = Math.max(initialCount, state.featuredVisibleCount || initialCount);
-  const visibleItems = items.slice(0, limit);
+  const visibleItems = isMobileCatalogViewport() ? items : items.slice(0, limit);
   const visibleCategories = FILTER_CATEGORIES.filter(
     (cat) =>
       cat.id === 'all' ||
