@@ -1,6 +1,8 @@
+import { BRAND } from '../data/brand.js';
 import { SHOP_THE_LOOKS } from '../data/looks.js';
 import { PRODUCTS } from '../data/catalog.js';
 import { hasRealPhoto } from '../data/liveCatalog.js';
+import { Icons } from './Icons.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderShopTheLook() {
@@ -19,6 +21,15 @@ export function renderShopTheLook() {
           <div>
             <span class="eyebrow">06 / Styled Ensembles</span>
             <h2 class="section-title" id="shop-look-heading">Shop the Look</h2>
+            <a
+              href="${escapeHtml(BRAND.instagramUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shop-look-ig-link"
+            >
+              ${Icons.instagram}
+              <span>${escapeHtml(BRAND.instagramHandle)}</span>
+            </a>
           </div>
           <p class="section-subtitle">
             Complete silhouettes worn on campaign & store models. Select any marker or piece below to inspect its verified studio garment card.

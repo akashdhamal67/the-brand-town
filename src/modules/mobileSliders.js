@@ -7,7 +7,6 @@ const SLIDER_SELECTORS = [
   '.catalog-grid',
   '.looks-layout',
   '.highlights-grid',
-  '.lookbook-grid',
 ];
 
 const MAX_DOT_COUNT = 10;
