@@ -1130,91 +1130,349 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. INSTAGRAM LOOKBOOK
+   9. INSTAGRAM LOOKBOOK — EDITORIAL MOTION SHOWCASE
    -------------------------------------------------------------------------- */
-.lookbook-grid {
+.lookbook-showcase {
+  overflow-x: clip;
+}
+
+.lookbook-showcase__title {
+  max-width: 14ch;
+}
+
+.cine-showcase {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.75rem);
-}
-
-@media (max-width: 960px) {
-  .lookbook-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .lookbook-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.ig-card {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
-  display: flex;
-  flex-direction: column;
-}
-
-.ig-card__media {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
   position: relative;
-  aspect-ratio: 4 / 5;
+}
+
+.cine-stage {
+  position: relative;
+  height: min(72vh, 600px);
+  min-height: 460px;
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+  overflow: visible;
+}
+
+.cine-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%) translateX(var(--tx, 0%)) scale(var(--sc, 1)) rotateY(var(--ry, 0deg));
+  opacity: var(--op, 1);
+  z-index: var(--z, 1);
+  transition:
+    transform 560ms var(--ease-editorial),
+    opacity 460ms var(--ease-editorial);
+  cursor: pointer;
+  outline: none;
+}
+
+.cine-card[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.cine-card:focus-visible .cine-card__frame {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: 4px;
+}
+
+.cine-card__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background-color: var(--color-bg-stone);
+  border: 1px solid rgba(17, 17, 16, 0.14);
+  box-shadow:
+    0 24px 54px rgba(17, 17, 16, 0.14),
+    0 6px 18px rgba(17, 17, 16, 0.08);
+  transition:
+    border-color var(--duration-med) var(--ease-editorial),
+    box-shadow var(--duration-med) var(--ease-editorial);
 }
 
-.ig-card__media img {
+.cine-card.is-active {
+  cursor: default;
+}
+
+.cine-card.is-active .cine-card__frame {
+  border-color: rgba(17, 17, 16, 0.22);
+  box-shadow:
+    0 32px 72px rgba(17, 17, 16, 0.2),
+    0 10px 24px rgba(17, 17, 16, 0.1);
+}
+
+.cine-card.is-side:hover .cine-card__frame {
+  border-color: rgba(17, 17, 16, 0.28);
+}
+
+.cine-card__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(247, 246, 243, var(--dim, 0));
+  pointer-events: none;
+  transition: background-color 460ms var(--ease-editorial);
+}
+
+.cine-card__media {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--ease-editorial);
+  display: block;
 }
 
-.ig-card:hover .ig-card__media img {
-  transform: scale(1.04);
+.cine-card.is-active .cine-card__media--still {
+  animation: cineEditorialDrift 14s ease-in-out infinite alternate;
 }
 
-.ig-card__pill {
+@keyframes cineEditorialDrift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.cine-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 11, 11, 0.42) 0%,
+    rgba(11, 11, 11, 0.06) 32%,
+    rgba(11, 11, 11, 0) 60%
+  );
+  pointer-events: none;
+}
+
+.cine-card__pill {
   position: absolute;
   top: 0.85rem;
   left: 0.85rem;
-  padding: 0.35rem 0.65rem;
-  background-color: rgba(255, 255, 255, 0.92);
+  z-index: 2;
+  padding: 0.32rem 0.62rem;
+  background-color: rgba(247, 246, 243, 0.92);
   color: var(--color-text);
   font-size: 0.625rem;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  border: 1px solid rgba(17, 17, 16, 0.08);
+  pointer-events: none;
 }
 
-.ig-card__body {
-  padding: 1.15rem 1.25rem;
+.cine-card__controls {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 3;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.9rem;
-  flex: 1;
+  align-items: center;
+  gap: 0.45rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-editorial);
 }
 
-.ig-card__caption {
-  font-size: 0.8125rem;
+.cine-card.is-active .cine-card__controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cine-ctl-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(17, 17, 16, 0.72);
+  color: var(--color-text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.cine-ctl-btn:hover {
+  background-color: rgba(17, 17, 16, 0.92);
+  transform: scale(1.04);
+}
+
+.cine-ctl-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cine-info {
+  position: relative;
+  z-index: 2;
+}
+
+.cine-info__counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
   color: var(--color-text-muted);
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+}
+
+.cine-info__counter strong {
+  font-size: 2.15rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.cine-info__tag {
+  display: block;
+  margin-top: 1.35rem;
+}
+
+.cine-info__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.5vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  margin-top: 0.45rem;
+}
+
+.cine-info__caption {
+  margin-top: 0.85rem;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.cine-progress {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border);
+  margin-top: 1.75rem;
   overflow: hidden;
 }
 
-.ig-card__footer {
+.cine-progress__bar {
+  display: block;
+  height: 100%;
+  background-color: var(--color-text);
+  transition: width 420ms var(--ease-editorial);
+}
+
+.cine-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-border);
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.cine-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cine-arrow-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+  background-color: transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.cine-arrow-btn:hover {
+  background-color: var(--color-text);
+  color: var(--color-text-inverse);
+}
+
+.cine-arrow-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cine-open-link {
   font-size: var(--text-xs);
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border-strong);
+  padding-bottom: 0.2rem;
+  transition: opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.cine-open-link:hover {
+  opacity: 0.65;
+}
+
+.cine-info__cta {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .cine-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .cine-stage {
+    height: clamp(340px, 88vw, 480px);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .cine-card {
+    height: auto;
+    width: min(56vw, 250px);
+    aspect-ratio: 9 / 16;
+  }
+
+  .cine-info {
+    text-align: center;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .cine-nav {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .cine-info__cta {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-card,
+  .cine-progress__bar {
+    transition: none;
+  }
+  .cine-card.is-active .cine-card__media--still {
+    animation: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
