@@ -835,6 +835,7 @@
 }
 
 .look-card__img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -843,38 +844,6 @@
 
 .look-card:hover .look-card__img {
   transform: scale(1.03);
-}
-
-.look-hotspot {
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1.5px solid var(--color-bg-ink);
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-  transition: transform 220ms ease, background-color 220ms ease;
-}
-
-.look-hotspot::after {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-bg-ink);
-}
-
-.look-hotspot:hover {
-  transform: translate(-50%, -50%) scale(1.18);
-  background-color: var(--color-bg-ink);
-}
-
-.look-hotspot:hover::after {
-  background-color: var(--color-text-inverse);
 }
 
 .look-card__body {

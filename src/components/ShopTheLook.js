@@ -10,7 +10,6 @@ export function renderShopTheLook() {
   const visibleLooks = SHOP_THE_LOOKS.map((look) => ({
     ...look,
     linkedProducts: look.productIds.map((id) => productById.get(id)).filter(Boolean),
-    hotspots: look.hotspots.filter((spot) => productById.has(spot.productId)),
   })).filter((look) => look.linkedProducts.length > 0);
   if (!visibleLooks.length) return '';
 
@@ -43,29 +42,29 @@ export function renderShopTheLook() {
             return `
               <article class="look-card reveal">
                 <div class="look-card__stage">
-                  <img
-                    src="${escapeHtml(look.image)}"
-                    alt="${escapeHtml(look.title)}"
-                    class="look-card__img"
-                    style="object-position: ${escapeHtml(look.focalPoint)};"
-                    loading="lazy"
-                  decoding="async"
-                  />
-                  ${look.hotspots
-                    .map(
-                      (spot) => `
-                    <button
-                      type="button"
-                      class="look-hotspot"
-                      style="left: ${spot.x}%; top: ${spot.y}%;"
-                      aria-label="Inspect ${escapeHtml(spot.label)}"
-                      title="${escapeHtml(spot.label)}"
-                      data-action="quick-view"
-                      data-product-id="${escapeHtml(spot.productId)}"
-                    ></button>
-                  `
-                    )
-                    .join('')}
+                  ${
+                    look.videoUrl
+                      ? `<video
+                          src="${escapeHtml(look.videoUrl)}"
+                          poster="${escapeHtml(look.image)}"
+                          class="look-card__img"
+                          style="object-position: ${escapeHtml(look.focalPoint)};"
+                          autoplay
+                          muted
+                          loop
+                          playsinline
+                          preload="metadata"
+                          aria-label="${escapeHtml(look.title)}"
+                        ></video>`
+                      : `<img
+                          src="${escapeHtml(look.image)}"
+                          alt="${escapeHtml(look.title)}"
+                          class="look-card__img"
+                          style="object-position: ${escapeHtml(look.focalPoint)};"
+                          loading="lazy"
+                          decoding="async"
+                        />`
+                  }
                 </div>
 
                 <div class="look-card__body">
