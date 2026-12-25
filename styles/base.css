@@ -13,6 +13,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-bg);
@@ -77,6 +79,7 @@ ol {
 
 .section {
   padding-block: var(--section-space);
+  overflow-x: clip;
 }
 
 .section--ivory {

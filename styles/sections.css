@@ -3194,6 +3194,20 @@ main {
 }
 
 @media (max-width: 768px) {
+
+  /* Prevent iOS Safari auto-zoom on form controls & double-tap zoom */
+  input,
+  select,
+  textarea,
+  .catalog-sort-select {
+    font-size: 16px !important;
+  }
+
+  .drawer:not(.is-open) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   /* De-zoom mobile header, hero, headings & section rhythm (360px - 430px) */
   :root {
     --header-height: 58px;
