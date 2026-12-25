@@ -24,12 +24,12 @@ export const SHOP_THE_LOOKS = [
   {
     id: 'look-03',
     number: 'Look 03',
-    title: 'Viman Nagar Street & College Edit',
-    subtitle: 'Korean Crop Tops · Hoodies · Denim Jackets · Blazers · Leather',
+    title: 'Viman Nagar Store Drops',
+    subtitle: 'Tops · Crop Hoodies · Sweaters · Leather & Denim Jackets',
     videoUrl: null,
-    embedUrl: 'https://www.instagram.com/p/DeCHlXADIOP/embed/',
-    image: './assets/images/lookbook/storefront-vimannagar.jpg',
-    focalPoint: '50% 30%',
+    embedUrl: 'https://www.instagram.com/p/DhDQy-5RhJv/embed/',
+    image: './assets/images/lookbook/reel-viman-nagar-street.jpg',
+    focalPoint: '50% 22%',
     productIds: ['bt-ecru-denim-trucker', 'bt-blush-utility-shacket', 'bt-trousers-ecru-wide'],
   },
 ];
