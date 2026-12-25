@@ -2,7 +2,6 @@ import { Icons } from '../components/Icons.js';
 
 const SLIDER_SELECTORS = [
   '.arrivals-grid',
-  '.category-grid',
   '.trending-grid',
   '.catalog-grid',
   '.looks-layout',

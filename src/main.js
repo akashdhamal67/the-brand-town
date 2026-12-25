@@ -5,7 +5,6 @@ import { renderCinematicIntro } from './components/CinematicIntro.js';
 import { renderNavbar, renderCampaignRibbon, getCartTotalCount } from './components/Navbar.js';
 import { renderHero } from './components/Hero.js';
 import { renderNewArrivals } from './components/NewArrivals.js';
-import { renderCategoryShowcase } from './components/CategoryShowcase.js';
 import { renderTrendingCollections } from './components/TrendingCollections.js';
 import {
   renderFeaturedCatalog,
@@ -185,7 +184,6 @@ function renderStaticShell() {
       ${renderHero()}
       ${renderCampaignRibbon()}
       ${renderNewArrivals(state)}
-      ${renderCategoryShowcase()}
       ${renderTrendingCollections()}
       <div id="featured-mount">
         ${renderFeaturedCatalog(state)}

@@ -103,7 +103,7 @@ export function renderFeaturedCatalog(state) {
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow">04 / Complete Catalog</span>
+            <span class="eyebrow">03 / Complete Catalog</span>
             <h2 class="section-title" id="featured-heading">Featured Products</h2>
           </div>
           <p class="section-subtitle">

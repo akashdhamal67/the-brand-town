@@ -19,7 +19,7 @@ export function renderShopTheLook() {
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow">06 / Styled Ensembles</span>
+            <span class="eyebrow">05 / Styled Ensembles</span>
             <h2 class="section-title" id="shop-look-heading">Shop the Look</h2>
             <a
               href="${escapeHtml(BRAND.instagramUrl)}"

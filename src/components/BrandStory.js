@@ -22,7 +22,7 @@ export function renderBrandStory() {
           </div>
 
           <div class="brand-story-copy reveal">
-            <span class="eyebrow">08 / Brand Philosophy</span>
+            <span class="eyebrow">06 / Brand Philosophy</span>
             <h2 class="section-title" id="brand-story-heading">
               Fashion Fades.<br />Style Is Eternal.
             </h2>

@@ -12,7 +12,7 @@ export function renderVisitStore() {
               <div class="brand-seal brand-seal--md">
                 <img src="${escapeHtml(BRAND.logoImage)}" alt="${escapeHtml(BRAND.name)} Logo" />
               </div>
-              <span class="eyebrow">09 / Visit Our Store</span>
+              <span class="eyebrow">07 / Visit Our Store</span>
             </div>
 
             <h2 class="section-title" id="visit-store-heading">

@@ -8,7 +8,7 @@ export function renderTrendingCollections() {
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow">03 / Editorial Focus</span>
+            <span class="eyebrow">02 / Editorial Focus</span>
             <h2 class="section-title" id="collections-heading">Trending Collections</h2>
           </div>
           <p class="section-subtitle">
