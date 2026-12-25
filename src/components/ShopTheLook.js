@@ -56,14 +56,23 @@ export function renderShopTheLook() {
                           preload="metadata"
                           aria-label="${escapeHtml(look.title)}"
                         ></video>`
-                      : `<img
-                          src="${escapeHtml(look.image)}"
-                          alt="${escapeHtml(look.title)}"
-                          class="look-card__img"
-                          style="object-position: ${escapeHtml(look.focalPoint)};"
-                          loading="lazy"
-                          decoding="async"
-                        />`
+                      : look.embedUrl
+                        ? `<iframe
+                            src="${escapeHtml(look.embedUrl)}"
+                            class="look-card__embed"
+                            title="${escapeHtml(look.title)}"
+                            loading="lazy"
+                            allow="autoplay; encrypted-media"
+                            allowfullscreen
+                          ></iframe>`
+                        : `<img
+                            src="${escapeHtml(look.image)}"
+                            alt="${escapeHtml(look.title)}"
+                            class="look-card__img"
+                            style="object-position: ${escapeHtml(look.focalPoint)};"
+                            loading="lazy"
+                            decoding="async"
+                          />`
                   }
                 </div>
 
