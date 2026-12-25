@@ -19,7 +19,6 @@ import { renderProductCard } from './components/ProductCard.js';
 import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js';
 import { renderShopTheLook } from './components/ShopTheLook.js';
 import { renderBrandStory } from './components/BrandStory.js';
-import { renderStoreHighlights } from './components/StoreHighlights.js';
 import { renderInstagramLookbook } from './components/InstagramLookbook.js';
 import { renderVisitStore } from './components/VisitStore.js';
 import { renderFooter } from './components/Footer.js';
@@ -197,7 +196,6 @@ function renderStaticShell() {
       </div>
       ${renderShopTheLook()}
       ${renderBrandStory()}
-      ${renderStoreHighlights()}
       ${renderInstagramLookbook()}
       ${renderVisitStore()}
     </main>
