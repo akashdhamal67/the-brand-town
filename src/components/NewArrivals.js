@@ -2,9 +2,12 @@ import { getMergedCatalog, hasRealPhoto } from '../data/liveCatalog.js';
 import { renderProductCard } from './ProductCard.js';
 
 export function renderNewArrivals(state) {
-  const arrivals = getMergedCatalog(state)
-    .filter((p) => hasRealPhoto(p) && p.isNewArrival && p.active !== false)
-    .slice(0, 8);
+  const rawArrivals = getMergedCatalog(state)
+    .filter((p) => hasRealPhoto(p) && p.isNewArrival && p.active !== false);
+  const arrivals = (rawArrivals.length > 3
+    ? [...rawArrivals.slice(3), ...rawArrivals.slice(0, 3)]
+    : rawArrivals
+  ).slice(0, 8);
 
   if (!arrivals.length) return '';
 

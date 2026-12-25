@@ -32,6 +32,8 @@ export function getFilteredProducts(activeCategory, sortBy = 'featured', state =
     });
   } else if (sortBy === 'newest') {
     list.sort((a, b) => Number(Boolean(b.isNewArrival)) - Number(Boolean(a.isNewArrival)));
+  } else if (sortBy === 'featured' && list.length > 5) {
+    list = [...list.slice(5), ...list.slice(0, 5)];
   }
 
   return list;

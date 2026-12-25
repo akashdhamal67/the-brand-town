@@ -54,7 +54,7 @@ export const CATEGORY_TILES = [
     title: 'Leather Jackets',
     eyebrow: 'Starting From ₹900',
     cta: 'Shop Leather',
-    image: './assets/images/clean/Dgn_027.jpg',
+    image: './assets/images/clean/Dgn_028.jpg',
     spanClass: 'category-tile--compact',
   },
   {

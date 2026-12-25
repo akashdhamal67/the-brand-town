@@ -1091,18 +1091,8 @@ export const PRODUCTS = [
 
 export const TRENDING_COLLECTIONS = [
   {
-    id: 'trend-outerwear',
-    eyebrow: 'Collection 01',
-    title: 'Leather & Tailored Outerwear',
-    description:
-      'Mandarin-collar slate faux leather and tailored black leather blazers isolated from our Viman Nagar store collection.',
-    note: 'Leather Jackets From ₹900',
-    image: './assets/images/clean/Dgn_027.jpg',
-    filterCategory: 'leather-jackets',
-  },
-  {
     id: 'trend-denim',
-    eyebrow: 'Collection 02',
+    eyebrow: 'Collection 01',
     title: 'Denim Jackets & Wide-Leg Jeans',
     description:
       'Belted indigo utility jackets, off-white cotton truckers, and high-rise wide-leg denim in ice-blue, vintage indigo, and ash grey.',
@@ -1112,13 +1102,23 @@ export const TRENDING_COLLECTIONS = [
   },
   {
     id: 'trend-sweats',
-    eyebrow: 'Collection 03',
+    eyebrow: 'Collection 02',
     title: 'Graphic Crop Sweatshirts',
     description:
       'Cobalt, mustard, and dusty-rose boxy crewneck sweatshirts with bold chest embroidery and portrait prints.',
     note: '1 @ ₹400 · 3 Crop Hoodies @ ₹1,000',
     image: './assets/images/clean/Dgn_042.jpg',
     filterCategory: 'hoodies',
+  },
+  {
+    id: 'trend-outerwear',
+    eyebrow: 'Collection 03',
+    title: 'Leather & Tailored Outerwear',
+    description:
+      'Mandarin-collar slate faux leather and tailored black leather blazers isolated from our Viman Nagar store collection.',
+    note: 'Leather Jackets From ₹900',
+    image: './assets/images/clean/Dgn_028.jpg',
+    filterCategory: 'leather-jackets',
   },
   {
     id: 'trend-knits',
