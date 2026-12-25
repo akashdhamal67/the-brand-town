@@ -1091,18 +1091,8 @@ export const PRODUCTS = [
 
 export const TRENDING_COLLECTIONS = [
   {
-    id: 'trend-denim',
-    eyebrow: 'Collection 01',
-    title: 'Denim Jackets & Wide-Leg Jeans',
-    description:
-      'Belted indigo utility jackets, off-white cotton truckers, and high-rise wide-leg denim in ice-blue, vintage indigo, and ash grey.',
-    note: '3 Denim Jackets @ ₹1,000 · 3 Baggy Jeans @ ₹1,000',
-    image: './assets/images/clean/Dgn_030.jpg',
-    filterCategory: 'denim-jackets',
-  },
-  {
     id: 'trend-sweats',
-    eyebrow: 'Collection 02',
+    eyebrow: 'Collection 01',
     title: 'Graphic Crop Sweatshirts',
     description:
       'Cobalt, mustard, and dusty-rose boxy crewneck sweatshirts with bold chest embroidery and portrait prints.',
@@ -1111,23 +1101,33 @@ export const TRENDING_COLLECTIONS = [
     filterCategory: 'hoodies',
   },
   {
-    id: 'trend-outerwear',
-    eyebrow: 'Collection 03',
-    title: 'Leather & Tailored Outerwear',
-    description:
-      'Mandarin-collar slate faux leather and tailored black leather blazers isolated from our Viman Nagar store collection.',
-    note: 'Leather Jackets From ₹900',
-    image: './assets/images/clean/Dgn_028.jpg',
-    filterCategory: 'leather-jackets',
-  },
-  {
     id: 'trend-knits',
-    eyebrow: 'Collection 04',
+    eyebrow: 'Collection 02',
     title: 'Angoora & Fuzzy Knitwear',
     description:
       'Pearl-embellished ivory pullovers, pastel polka-dot knits, and striped slate angoora sweaters.',
     note: 'Angoora 1 @ ₹350 · 2 @ ₹600',
     image: './assets/images/clean/Dgn_045.jpg',
     filterCategory: 'tops',
+  },
+  {
+    id: 'trend-denim',
+    eyebrow: 'Collection 03',
+    title: 'Denim Jackets & Wide-Leg Jeans',
+    description:
+      'Belted indigo utility jackets, off-white cotton truckers, and high-rise wide-leg denim in ice-blue, vintage indigo, and ash grey.',
+    note: '3 Denim Jackets @ ₹1,000 · 3 Baggy Jeans @ ₹1,000',
+    image: './assets/images/clean/Dgn_029.jpg',
+    filterCategory: 'denim-jackets',
+  },
+  {
+    id: 'trend-outerwear',
+    eyebrow: 'Collection 04',
+    title: 'Leather & Tailored Outerwear',
+    description:
+      'Mandarin-collar slate faux leather and tailored black leather blazers isolated from our Viman Nagar store collection.',
+    note: 'Leather Jackets From ₹900',
+    image: './assets/images/clean/Dgn_027.jpg',
+    filterCategory: 'leather-jackets',
   },
 ];

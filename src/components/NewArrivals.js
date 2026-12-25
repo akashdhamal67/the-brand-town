@@ -4,10 +4,21 @@ import { renderProductCard } from './ProductCard.js';
 export function renderNewArrivals(state) {
   const rawArrivals = getMergedCatalog(state)
     .filter((p) => hasRealPhoto(p) && p.isNewArrival && p.active !== false);
-  const arrivals = (rawArrivals.length > 3
-    ? [...rawArrivals.slice(3), ...rawArrivals.slice(0, 3)]
-    : rawArrivals
-  ).slice(0, 8);
+  const preferredOrder = [
+    'bt-sweatshirt-cobalt',
+    'bt-black-leather-blazer',
+    'bt-knit-polkadot-cream',
+    'bt-indigo-utility-denim',
+    'bt-sweatshirt-dustyrose',
+    'bt-ecru-denim-trucker',
+    'bt-slate-leather-jacket',
+    'bt-pearl-knit-sweater',
+  ];
+  const rank = (id) => {
+    const idx = preferredOrder.indexOf(id);
+    return idx === -1 ? 999 : idx;
+  };
+  const arrivals = [...rawArrivals].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 8);
 
   if (!arrivals.length) return '';
 
