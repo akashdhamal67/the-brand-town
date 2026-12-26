@@ -1,18 +1,9 @@
 import { BRAND } from '../data/brand.js';
-import { SHOP_THE_LOOKS } from '../data/looks.js';
-import { PRODUCTS } from '../data/catalog.js';
-import { hasRealPhoto } from '../data/liveCatalog.js';
+import { SHOP_THE_LOOKS } from '../data/looks.js?v=2';
 import { Icons } from './Icons.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderShopTheLook() {
-  const productById = new Map(PRODUCTS.filter(hasRealPhoto).map((p) => [p.id, p]));
-  const visibleLooks = SHOP_THE_LOOKS.map((look) => ({
-    ...look,
-    linkedProducts: look.productIds.map((id) => productById.get(id)).filter(Boolean),
-  })).filter((look) => look.linkedProducts.length > 0);
-  if (!visibleLooks.length) return '';
-
   return `
     <section class="section section--ivory" id="shop-the-look" aria-labelledby="shop-look-heading">
       <div class="container">
@@ -30,77 +21,92 @@ export function renderShopTheLook() {
               <span>${escapeHtml(BRAND.instagramHandle)}</span>
             </a>
           </div>
-          <p class="section-subtitle">
-            Complete silhouettes worn on campaign & store models. Select any marker or piece below to inspect its verified studio garment card.
-          </p>
         </div>
 
         <div class="looks-layout">
-          ${visibleLooks.map((look) => {
-            const linkedProducts = look.linkedProducts;
-
-            return `
-              <article class="look-card reveal">
-                <div class="look-media">
-                  <video
-                    src="${escapeHtml(look.videoUrl)}"
-                    poster="${escapeHtml(look.poster)}"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                    aria-label="${escapeHtml(look.title)}"
-                  ></video>
-                </div>
-
-                <div class="look-card__body">
-                  <div>
-                    <span class="eyebrow">${escapeHtml(look.number)}</span>
-                    <h3 class="look-card__title" style="margin-top: 0.3rem;">${escapeHtml(look.title)}</h3>
-                    <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.25rem;">
-                      ${escapeHtml(look.subtitle)}
-                    </p>
-                  </div>
-
-                  <div class="look-items">
-                    ${linkedProducts
-                      .map(
-                        (item) => `
-                      <button
-                        type="button"
-                        class="look-item-row"
-                        data-action="quick-view"
-                        data-product-id="${escapeHtml(item.id)}"
-                      >
-                        ${
-                          item.imageStatus === 'approved' && item.cleanImage
-                            ? `<img
-                                src="${escapeHtml(item.cleanImage)}"
-                                alt="${escapeHtml(item.title)}"
-                                class="look-item-row__thumb"
-                                style="object-fit:contain;background:#f4f4f4;"
-                                loading="lazy"
-                  decoding="async"
-                              />`
-                            : `<div class="look-item-row__thumb" style="background:#f4f4f4;display:flex;align-items:center;justify-content:center;font-size:7px;letter-spacing:0.06em;text-transform:uppercase;text-align:center;color:#777;padding:2px;">Soon</div>`
-                        }
-                        <div class="look-item-row__info">
-                          <div class="look-item-row__name">${escapeHtml(item.title)}</div>
-                          <div class="look-item-row__price">${escapeHtml(item.priceLabel)}</div>
-                        </div>
-                        <span class="look-item-row__action">View</span>
-                      </button>
-                    `
-                      )
-                      .join('')}
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join('')}
+          ${SHOP_THE_LOOKS.map(
+            (look) => `
+              <a
+                href="${escapeHtml(BRAND.instagramUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="look-card reveal"
+                aria-label="${escapeHtml(look.title)} — View on Instagram"
+              >
+                <video
+                  src="${escapeHtml(look.videoUrl)}"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="${escapeHtml(look.title)}"
+                ></video>
+              </a>
+            `
+          ).join('')}
         </div>
       </div>
     </section>
   `;
+}
+
+export function initShopTheLookVideos(root = document) {
+  const videos = Array.from(root.querySelectorAll('#shop-the-look .look-card video'));
+  if (!videos.length) return;
+
+  const markUnavailable = (video) => {
+    video.dataset.unavailable = 'true';
+    video.style.display = 'none';
+  };
+
+  videos.forEach((video) => {
+    video.muted = true;
+    video.playsInline = true;
+
+    if (video.error) {
+      markUnavailable(video);
+      return;
+    }
+
+    video.addEventListener('error', () => markUnavailable(video));
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach((video) => {
+      if (video.dataset.unavailable === 'true') return;
+      const playPromise = video.play?.();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target;
+        if (video.dataset.unavailable === 'true') {
+          observer.unobserve(video);
+          continue;
+        }
+        if (entry.isIntersecting) {
+          const playPromise = video.play?.();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      }
+    },
+    { threshold: 0.2 }
+  );
+
+  videos.forEach((video) => {
+    if (video.dataset.unavailable === 'true') return;
+    if (!video.paused) video.pause();
+    observer.observe(video);
+  });
 }

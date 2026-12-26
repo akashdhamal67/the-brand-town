@@ -16,7 +16,7 @@ import {
 } from './components/FeaturedCatalog.js';
 import { renderProductCard } from './components/ProductCard.js';
 import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js';
-import { renderShopTheLook } from './components/ShopTheLook.js';
+import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=2';
 import { renderBrandStory } from './components/BrandStory.js';
 import { renderVisitStore } from './components/VisitStore.js';
 import { renderFooter } from './components/Footer.js';
@@ -206,6 +206,7 @@ function renderStaticShell() {
     animateIntroEntrance();
   }
   attachHeroVideoFallback();
+  initShopTheLookVideos(app);
   initScrollAnimations();
   observeReveals(app);
   initMobileSliders(app);
