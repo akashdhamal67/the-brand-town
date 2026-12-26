@@ -827,31 +827,20 @@
   border: 1px solid var(--color-border);
 }
 
-.look-card__stage {
+.look-media {
   position: relative;
-  aspect-ratio: 3 / 4;
+  width: 100%;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   background-color: var(--color-bg-stone);
 }
 
-.look-card__img {
-  display: block;
+.look-media video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--ease-editorial);
-}
-
-.look-card:hover .look-card__img {
-  transform: scale(1.03);
-}
-
-.look-card__embed {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background-color: var(--color-bg-stone);
 }
 
 .look-card__body {
