@@ -3,9 +3,8 @@ import { BRAND } from './data/brand.js';
 import { getMergedCatalog, getSizeStock } from './data/liveCatalog.js';
 import { renderCinematicIntro } from './components/CinematicIntro.js';
 import { renderNavbar, renderCampaignRibbon, getCartTotalCount } from './components/Navbar.js';
-import { renderHero } from './components/Hero.js';
-import { renderNewArrivals } from './components/NewArrivals.js';
-import { renderTrendingCollections } from './components/TrendingCollections.js';
+import { renderHero } from './components/Hero.js?v=3';
+import { renderTrendingCollections } from './components/TrendingCollections.js?v=3';
 import {
   renderFeaturedCatalog,
   getFilteredProducts,
@@ -13,12 +12,12 @@ import {
   getCatalogInitialCount,
   getCatalogBatchSize,
   MOBILE_CATALOG_BREAKPOINT,
-} from './components/FeaturedCatalog.js';
+} from './components/FeaturedCatalog.js?v=3';
 import { renderProductCard } from './components/ProductCard.js';
-import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js';
-import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=2';
-import { renderBrandStory } from './components/BrandStory.js';
-import { renderVisitStore } from './components/VisitStore.js';
+import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js?v=3';
+import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=3';
+import { renderBrandStory } from './components/BrandStory.js?v=3';
+import { renderVisitStore } from './components/VisitStore.js?v=3';
 import { renderFooter } from './components/Footer.js';
 import { renderOverlays, computeBagSummary } from './components/Drawers.js';
 import { computeImageAuditSummary, buildDownloadableHtmlReport } from './components/ImageReviewModal.js';
@@ -183,7 +182,6 @@ function renderStaticShell() {
     <main id="main-content">
       ${renderHero()}
       ${renderCampaignRibbon()}
-      ${renderNewArrivals(state)}
       ${renderTrendingCollections()}
       <div id="featured-mount">
         ${renderFeaturedCatalog(state)}
@@ -617,11 +615,15 @@ function bindEvents() {
       setTimeout(revealVisibleOrAbove, 420);
     }
 
-    const filterLink = e.target.closest('[data-filter-category]');
+    const filterLink = e.target.closest('[data-filter-category], [data-sort-by]');
     if (filterLink) {
       const category = filterLink.getAttribute('data-filter-category');
+      const sortBy = filterLink.getAttribute('data-sort-by');
       if (category) {
         store.setCategory(category);
+      }
+      if (sortBy) {
+        store.setSortBy(sortBy);
       }
       if (filterLink.getAttribute('data-action') === 'mobile-nav-link') {
         store.closeOverlays();

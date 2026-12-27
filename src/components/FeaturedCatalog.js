@@ -3,8 +3,24 @@ import { getMergedCatalog, getProductEffectivePrice, hasRealPhoto } from '../dat
 import { renderProductCard } from './ProductCard.js';
 import { escapeHtml } from '../utils/html.js';
 
+const NEW_ARRIVALS_ORDER = [
+  'bt-sweatshirt-cobalt',
+  'bt-black-leather-blazer',
+  'bt-knit-polkadot-cream',
+  'bt-indigo-utility-denim',
+  'bt-sweatshirt-dustyrose',
+  'bt-ecru-denim-trucker',
+  'bt-slate-leather-jacket',
+  'bt-pearl-knit-sweater',
+];
+
 export function getFilteredProducts(activeCategory, sortBy = 'featured', state = null) {
-  const catalog = getMergedCatalog(state).filter(hasRealPhoto);
+  const seen = new Set();
+  const catalog = getMergedCatalog(state).filter((p) => {
+    if (!hasRealPhoto(p) || seen.has(p.id)) return false;
+    seen.add(p.id);
+    return true;
+  });
   let list =
     !activeCategory || activeCategory === 'all'
       ? [...catalog]
@@ -31,7 +47,13 @@ export function getFilteredProducts(activeCategory, sortBy = 'featured', state =
       return pb - pa;
     });
   } else if (sortBy === 'newest') {
-    list.sort((a, b) => Number(Boolean(b.isNewArrival)) - Number(Boolean(a.isNewArrival)));
+    const rank = (id) => {
+      const idx = NEW_ARRIVALS_ORDER.indexOf(id);
+      return idx === -1 ? 999 : idx;
+    };
+    list = list
+      .filter((p) => p.isNewArrival && p.active !== false)
+      .sort((a, b) => rank(a.id) - rank(b.id));
   } else if (sortBy === 'featured' && list.length > 4) {
     list = [...list.slice(4), ...list.slice(0, 4)];
   }
@@ -103,7 +125,7 @@ export function renderFeaturedCatalog(state) {
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow">03 / Complete Catalog</span>
+            <span class="eyebrow">02 / Complete Catalog</span>
             <h2 class="section-title" id="featured-heading">Featured Products</h2>
           </div>
           <p class="section-subtitle">
@@ -143,7 +165,11 @@ export function renderFeaturedCatalog(state) {
         </div>
 
         <div class="catalog-grid" id="catalog-grid">
-          ${visibleItems.map((product) => renderProductCard(product, state)).join('')}
+          ${
+            visibleItems.length
+              ? visibleItems.map((product) => renderProductCard(product, state)).join('')
+              : `<p style="grid-column: 1 / -1; color: var(--color-text-muted); padding: 2rem 0;">No new arrivals in this category yet.</p>`
+          }
         </div>
 
         ${renderCatalogActions(items.length, visibleItems.length)}

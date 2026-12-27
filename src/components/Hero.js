@@ -51,7 +51,7 @@ export function renderHero() {
 
           <div class="hero__aside">
             <span class="hero__meta">LG 10 · Phoenix Marketcity</span>
-            <a href="#new-arrivals" class="hero__scroll">
+            <a href="#featured" data-filter-category="all" data-sort-by="newest" class="hero__scroll">
               Scroll to Explore
             </a>
           </div>

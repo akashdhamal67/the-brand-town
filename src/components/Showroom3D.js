@@ -24,7 +24,7 @@ export function renderShowroom3D(state) {
       <div class="container">
         <div class="explore-3d-banner reveal">
           <div>
-            <span class="eyebrow showroom-eyebrow">04 / Interactive 3D Experience</span>
+            <span class="eyebrow showroom-eyebrow">03 / Interactive 3D Experience</span>
             <h2 class="explore-3d-banner__title" id="showroom-heading">
               Explore the 3D Store
             </h2>
