@@ -15,7 +15,7 @@ import {
 } from './components/FeaturedCatalog.js?v=3';
 import { renderProductCard } from './components/ProductCard.js';
 import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js?v=3';
-import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=3';
+import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=4';
 import { renderBrandStory } from './components/BrandStory.js?v=3';
 import { renderVisitStore } from './components/VisitStore.js?v=3';
 import { renderFooter } from './components/Footer.js';
