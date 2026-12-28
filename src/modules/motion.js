@@ -112,6 +112,7 @@ export function animateIntroExit(onDone) {
   const finish = () => {
     if (finished) return;
     finished = true;
+    el.remove();
     onDone();
   };
 
@@ -136,23 +137,5 @@ export function initScrollAnimations() {
 
   gsap.registerPlugin(ScrollTrigger);
 
-  // Subtle parallax scrub on hero video
-  const heroVideo = document.querySelector('.hero__video');
-  if (heroVideo) {
-    gsap.fromTo(
-      heroVideo,
-      { yPercent: 0, scale: 1.04 },
-      {
-        yPercent: 8,
-        scale: 1.08,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      }
-    );
-  }
+  // Hero video stays anchored with no vertical offset or extra scale
 }

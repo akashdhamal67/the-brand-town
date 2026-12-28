@@ -73,6 +73,14 @@ function attachHeroVideoFallback() {
 
   const showPosterFallback = () => {
     video.style.display = 'none';
+    const media = document.getElementById('hero-media');
+    if (media && !media.querySelector('.hero__fallback-img')) {
+      const img = document.createElement('img');
+      img.src = './assets/images/hero-poster.jpg';
+      img.alt = 'THE BRAND TOWN — Fashion campaign outerwear';
+      img.className = 'hero__fallback-img';
+      media.prepend(img);
+    }
   };
 
   video.addEventListener('error', showPosterFallback);

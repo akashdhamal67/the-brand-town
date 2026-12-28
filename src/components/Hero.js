@@ -6,11 +6,6 @@ export function renderHero() {
   return `
     <section class="hero" id="hero" aria-label="Featured fashion campaign">
       <div class="hero__media" id="hero-media">
-        <img
-          src="./assets/images/hero-poster.jpg"
-          alt="THE BRAND TOWN — Fashion campaign outerwear"
-          class="hero__fallback-img" fetchpriority="high" decoding="async"
-        />
         <video
           id="hero-video"
           class="hero__video"
