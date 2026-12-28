@@ -8,7 +8,7 @@ export function renderVisitStore() {
       <div class="container">
         <div class="visit-store-card reveal">
           <div class="visit-store-card__left">
-            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;">
+            <div class="visit-store-badge-row">
               <div class="brand-seal brand-seal--md">
                 <img src="${escapeHtml(BRAND.logoImage)}" alt="${escapeHtml(BRAND.name)} Logo" />
               </div>
@@ -44,7 +44,7 @@ export function renderVisitStore() {
               </div>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:2rem;">
+            <div class="visit-store-cta-row">
               <a
                 href="${escapeHtml(BRAND.whatsappHref)}"
                 target="_blank"

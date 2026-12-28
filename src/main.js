@@ -18,7 +18,7 @@ import { renderShowroom3D, getApprovedShowroomProducts } from './components/Show
 import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=4';
 import { renderBrandStory } from './components/BrandStory.js?v=3';
 import { renderVisitStore } from './components/VisitStore.js?v=3';
-import { renderFooter } from './components/Footer.js';
+import { renderFooter } from './components/Footer.js?v=4';
 import { renderOverlays, computeBagSummary } from './components/Drawers.js';
 import { computeImageAuditSummary, buildDownloadableHtmlReport } from './components/ImageReviewModal.js';
 import { Icons } from './components/Icons.js';
@@ -783,8 +783,25 @@ function bindEvents() {
   });
 }
 
+let _hdrObserver = null;
+function syncHeaderHeightVar() {
+  const hdr = document.querySelector('.site-header');
+  if (!hdr) return;
+  const update = () => {
+    const h = Math.round(hdr.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--tbt-header-height', `${h}px`);
+  };
+  update();
+  if (!_hdrObserver && typeof ResizeObserver !== 'undefined') {
+    _hdrObserver = new ResizeObserver(update);
+    _hdrObserver.observe(hdr);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderStaticShell();
+  syncHeaderHeightVar();
+  window.addEventListener('resize', syncHeaderHeightVar, { passive: true });
   bindEvents();
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(() => { ensurePaymentConfig(); syncOrderHistory(); syncCatalogAndSettings(); });
