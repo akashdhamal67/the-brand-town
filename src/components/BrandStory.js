@@ -9,8 +9,8 @@ export function renderBrandStory() {
           <div class="brand-story-visual reveal">
             <div class="brand-story-frame">
               <img
-                src="./assets/images/lookbook/storefront-vimannagar.jpg"
-                alt="The Brand Town Viman Nagar Storefront"
+                src="./assets/images/lookbook/storefront-new.png"
+                alt="The Brand Town fashion store in Pune"
                 loading="lazy"
               />
               <div class="brand-story-frame__overlay">
