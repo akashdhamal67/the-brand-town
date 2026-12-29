@@ -1,7 +1,7 @@
 import { BRAND } from '../data/brand.js';
 import { SIZE_OPTIONS } from '../data/catalog.js';
 import { getMergedCatalog, getSizeStock, getProductEffectivePrice } from '../data/liveCatalog.js';
-import { NAV_LINKS } from '../data/navigation.js?v=2';
+import { NAV_LINKS } from '../data/navigation.js?v=3';
 import { Icons } from './Icons.js';
 import { renderPlaceholderMedia } from './ProductCard.js?v=2';
 import { renderImageReviewModal } from './ImageReviewModal.js?v=2';

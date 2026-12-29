@@ -1,4 +1,4 @@
-import { FILTER_CATEGORIES } from '../data/navigation.js?v=2';
+import { FILTER_CATEGORIES } from '../data/navigation.js?v=3';
 import { getMergedCatalog, getProductEffectivePrice, hasRealPhoto } from '../data/liveCatalog.js';
 import { renderProductCard } from './ProductCard.js?v=2';
 import { renderCtaButton } from './CtaButton.js';

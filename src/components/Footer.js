@@ -1,5 +1,5 @@
 import { BRAND } from '../data/brand.js';
-import { NAV_LINKS, FILTER_CATEGORIES } from '../data/navigation.js?v=2';
+import { NAV_LINKS, FILTER_CATEGORIES } from '../data/navigation.js?v=3';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderFooter() {

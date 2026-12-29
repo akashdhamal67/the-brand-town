@@ -1,6 +1,6 @@
 export const NAV_LINKS = [
   { label: 'Home', href: '#hero', filter: null },
-  { label: 'Shop', href: '#featured', filter: 'all' },
+  { label: 'Shop', href: '/shop', filter: null },
   { label: 'Collections', href: '#collections', filter: null },
   { label: 'Style Gallery', href: '#showroom-3d', filter: null },
 ];

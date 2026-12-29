@@ -427,7 +427,7 @@ function render() {
 
         <nav class="nav-right-links" aria-label="Fitting Room Navigation">
           <a href="./index.html" class="nav-link">Home</a>
-          <a href="./index.html#featured" class="nav-link">Shop</a>
+          <a href="/shop" class="nav-link">Shop</a>
           <a href="./index.html#showroom-3d" class="nav-link">Style Gallery</a>
           <a href="./index.html#featured" class="nav-link">Bag${bagCount ? ` (${bagCount})` : ''}</a>
         </nav>

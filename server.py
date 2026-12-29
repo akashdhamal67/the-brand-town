@@ -225,6 +225,8 @@ class BrandTownHandler(SimpleHTTPRequestHandler):
                             self.wfile.write(f.read(end - start + 1))
                         return
 
+        if path in ("/shop", "/shop/"):
+            self.path = "/shop.html"
         super().do_GET()
 
     def do_POST(self):
