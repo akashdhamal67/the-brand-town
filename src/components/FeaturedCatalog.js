@@ -1,6 +1,6 @@
 import { FILTER_CATEGORIES } from '../data/navigation.js?v=3';
-import { getMergedCatalog, getProductEffectivePrice, hasRealPhoto } from '../data/liveCatalog.js';
-import { renderProductCard } from './ProductCard.js?v=3';
+import { getMergedCatalog, getProductEffectivePrice, hasRealPhoto } from '../data/liveCatalog.js?v=2';
+import { renderProductCard } from './ProductCard.js?v=5';
 import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 

@@ -1,7 +1,7 @@
 import { BRAND } from './data/brand.js';
-import { SIZE_OPTIONS } from './data/catalog.js';
-import { getMergedCatalog, getSizeStock, getProductEffectivePrice } from './data/liveCatalog.js';
-import { store } from './state/store.js';
+import { SIZE_OPTIONS } from './data/catalog.js?v=2';
+import { getMergedCatalog, getSizeStock, getProductEffectivePrice } from './data/liveCatalog.js?v=2';
+import { store } from './state/store.js?v=2';
 import { getCartTotalCount } from './components/Navbar.js';
 import { renderFooter } from './components/Footer.js';
 import { renderCtaButton } from './components/CtaButton.js';

@@ -56,7 +56,6 @@ const state = {
   orderIds: persisted.orderIds,
   orders: [],
   ordersLoading: false,
-  quickViewProductId: null,
   detailSize: 'M',
   detailQty: 1,
   showroomSize: 'M',
@@ -227,7 +226,6 @@ export const store = {
 
   openReview(filter = 'all') {
     state.activeDrawer = null;
-    state.quickViewProductId = null;
     state.searchOpen = false;
     state.checkoutOpen = false;
     state.reviewOpen = true;
@@ -242,7 +240,6 @@ export const store = {
 
   openSearch() {
     state.activeDrawer = null;
-    state.quickViewProductId = null;
     state.reviewOpen = false;
     state.checkoutOpen = false;
     state.searchOpen = true;
@@ -251,7 +248,6 @@ export const store = {
 
   openCheckout() {
     state.activeDrawer = null;
-    state.quickViewProductId = null;
     state.reviewOpen = false;
     state.searchOpen = false;
     state.orderConfirmed = null;
@@ -283,7 +279,6 @@ export const store = {
 
   closeOverlays() {
     state.activeDrawer = null;
-    state.quickViewProductId = null;
     state.searchOpen = false;
     state.reviewOpen = false;
     state.checkoutOpen = false;
@@ -294,23 +289,12 @@ export const store = {
 
   openDrawer(name) {
     state.searchOpen = false;
-    state.quickViewProductId = null;
     state.reviewOpen = false;
     state.checkoutOpen = false;
     state.activeDrawer = name;
     notify();
   },
 
-  openQuickView(productId, defaultSize = 'M') {
-    state.searchOpen = false;
-    state.activeDrawer = null;
-    state.reviewOpen = false;
-    state.checkoutOpen = false;
-    state.quickViewProductId = productId;
-    state.detailSize = defaultSize;
-    state.detailQty = 1;
-    notify();
-  },
 
   toggleWishlist(productId) {
     if (state.wishlist.includes(productId)) {
@@ -339,8 +323,7 @@ export const store = {
     state.checkoutIdempotencyKey = makeIdempotencyKey();
     persist();
     if (openBag) {
-      state.quickViewProductId = null;
-      state.reviewOpen = false;
+        state.reviewOpen = false;
       state.checkoutOpen = false;
       state.activeDrawer = 'bag';
     }

@@ -1,5 +1,5 @@
-import { SIZE_OPTIONS } from '../data/catalog.js';
-import { getMergedCatalog, getSizeStock } from '../data/liveCatalog.js';
+import { SIZE_OPTIONS } from '../data/catalog.js?v=2';
+import { getMergedCatalog, getSizeStock, getProductUrl } from '../data/liveCatalog.js?v=2';
 import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
@@ -87,16 +87,8 @@ export function renderShowroom3D(state) {
                         const zIndex = 10 - abs;
                         const floatDelay = ((idx % 5) * -0.9).toFixed(1);
 
-                        return `
-                          <button
-                            type="button"
-                            class="showroom-card showroom-card--dark ${offset === 0 ? 'is-center' : ''}"
-                            style="transform: translate3d(calc(-50% + ${tx}px), -50%, ${tz}px) rotateY(${ry}deg) scale(${scale}); opacity: ${opacity}; z-index: ${zIndex}; pointer-events: ${visible ? 'auto' : 'none'};"
-                            data-action="${offset === 0 ? 'quick-view' : 'showroom-goto'}"
-                            data-index="${idx}"
-                            data-product-id="${escapeHtml(item.id)}"
-                            aria-label="${escapeHtml(item.title)}"
-                          >
+                        const cardStyle = `transform: translate3d(calc(-50% + ${tx}px), -50%, ${tz}px) rotateY(${ry}deg) scale(${scale}); opacity: ${opacity}; z-index: ${zIndex}; pointer-events: ${visible ? 'auto' : 'none'};`;
+                        const cardInner = `
                             <span class="showroom-float-wrap" style="animation-delay:${floatDelay}s;">
                               <img
                                 src="${escapeHtml(item.cleanImage)}"
@@ -105,8 +97,27 @@ export function renderShowroom3D(state) {
                               />
                             </span>
                             <span class="showroom-card__tag">${escapeHtml(item.department)}</span>
-                          </button>
                         `;
+                        return offset === 0
+                          ? `
+                            <a
+                              href="${escapeHtml(getProductUrl(item))}"
+                              class="showroom-card showroom-card--dark is-center"
+                              style="${cardStyle}"
+                              aria-label="View ${escapeHtml(item.title)}"
+                            >${cardInner}</a>
+                          `
+                          : `
+                            <button
+                              type="button"
+                              class="showroom-card showroom-card--dark"
+                              style="${cardStyle}"
+                              data-action="showroom-goto"
+                              data-index="${idx}"
+                              data-product-id="${escapeHtml(item.id)}"
+                              aria-label="${escapeHtml(item.title)}"
+                            >${cardInner}</button>
+                          `;
                       })
                       .join('')}
                   </div>`
@@ -176,9 +187,10 @@ export function renderShowroom3D(state) {
                 attrs: `data-action="showroom-add-cart" data-product-id="${escapeHtml(activeItem.id)}"${sizeStock <= 0 ? ' disabled' : ''}`,
               })}
               ${renderCtaButton({
+                tag: 'a',
+                href: getProductUrl(activeItem),
                 label: 'Full Product Details',
                 block: true,
-                attrs: `data-action="quick-view" data-product-id="${escapeHtml(activeItem.id)}"`,
               })}
               ${renderCtaButton({
                 tag: 'a',

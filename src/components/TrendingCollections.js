@@ -1,4 +1,4 @@
-import { TRENDING_COLLECTIONS } from '../data/catalog.js';
+import { TRENDING_COLLECTIONS } from '../data/catalog.js?v=2';
 import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 

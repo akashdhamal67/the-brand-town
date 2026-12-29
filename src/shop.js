@@ -1,10 +1,10 @@
-import { store } from './state/store.js';
+import { store } from './state/store.js?v=2';
 import { BRAND } from './data/brand.js';
 import { FILTER_CATEGORIES } from './data/navigation.js?v=3';
-import { getMergedCatalog, getProductEffectivePrice, getSizeStock, hasRealPhoto } from './data/liveCatalog.js';
+import { getMergedCatalog, getProductEffectivePrice, getSizeStock, hasRealPhoto, getProductUrl } from './data/liveCatalog.js?v=2';
 import { renderNavbar, getCartTotalCount } from './components/Navbar.js?v=3';
 import { renderFooter } from './components/Footer.js?v=6';
-import { renderOverlays } from './components/Drawers.js?v=4';
+import { renderOverlays } from './components/Drawers.js?v=6';
 import { renderCtaButton } from './components/CtaButton.js';
 import { computeImageAuditSummary, buildDownloadableHtmlReport } from './components/ImageReviewModal.js?v=2';
 import {
@@ -114,7 +114,7 @@ function renderShopCard(product) {
   const priceClass = product.isVerifiedPrice
     ? 'shop-card__price'
     : 'shop-card__price shop-card__price--inquiry';
-  const detailUrl = `/?product=${encodeURIComponent(product.id)}`;
+  const detailUrl = getProductUrl(product);
   const unavailable = product.active === false || product.stockStatus === 'out_of_stock';
   const hasCleanImage = product.imageStatus === 'approved' && Boolean(product.cleanImage);
 
@@ -124,8 +124,6 @@ function renderShopCard(product) {
         <a
           href="${escapeHtml(detailUrl)}"
           class="product-card__media-link"
-          data-action="quick-view"
-          data-product-id="${escapeHtml(product.id)}"
           aria-label="View ${escapeHtml(product.title)}"
         >
           <img
@@ -138,9 +136,10 @@ function renderShopCard(product) {
         </a>
         <div class="product-card__quickbar">
           ${renderCtaButton({
-            label: 'Quick View',
+            tag: 'a',
+            href: detailUrl,
+            label: 'View',
             size: 'xs',
-            attrs: `data-action="quick-view" data-product-id="${escapeHtml(product.id)}"`,
           })}
           ${renderCtaButton({
             label: unavailable ? 'Out of Stock' : 'Add to Cart',
@@ -165,8 +164,6 @@ function renderShopCard(product) {
         <h2 class="shop-card__title">
           <a
             href="${escapeHtml(detailUrl)}"
-            data-action="quick-view"
-            data-product-id="${escapeHtml(product.id)}"
           >
             ${escapeHtml(product.title)}
           </a>
@@ -185,7 +182,6 @@ function renderShopCard(product) {
             label: 'View',
             size: 'sm',
             block: true,
-            attrs: `data-action="quick-view" data-product-id="${escapeHtml(product.id)}"`,
           })}
         </div>
       </div>
@@ -292,7 +288,6 @@ function syncBadges(state) {
 function syncBodyScrollLock(state) {
   const anyModal = Boolean(
     state.activeDrawer ||
-      state.quickViewProductId ||
       state.searchOpen ||
       state.reviewOpen ||
       state.checkoutOpen
@@ -655,12 +650,6 @@ function bindEvents() {
         shopCategory = actionEl.getAttribute('data-category') || 'all';
         refreshCatalog();
         break;
-      case 'quick-view':
-        if (productId && getMergedCatalog(store.getState()).some((p) => p.id === productId)) {
-          e.preventDefault();
-          store.openQuickView(productId);
-        }
-        break;
       case 'toggle-wishlist':
         if (productId) store.toggleWishlist(productId);
         break;
@@ -801,6 +790,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const urlProd = params.get('product');
   if (urlProd) {
-    setTimeout(() => store.openQuickView(urlProd), 120);
+    window.location.replace(`/products/${encodeURIComponent(urlProd)}`);
   }
 });

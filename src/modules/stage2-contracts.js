@@ -12,8 +12,8 @@
 
 export const STAGE2_MODULES = {
   productDetailRoute: {
-    status: 'planned',
-    routePattern: '/products/:id',
+    status: 'active',
+    routePattern: '/products/:slug',
     requiresVerifiedVariants: true,
   },
   checkoutAndPayments: {
@@ -27,11 +27,11 @@ export const STAGE2_MODULES = {
   },
   virtualTryOn: {
     status: 'planned',
-    entryPoint: 'quick-view-modal',
+    entryPoint: 'product-detail-page',
     supportedCategories: ['leather-jackets', 'denim-jackets', 'hoodies', 'tops'],
   },
 };
 
 export function createProductDetailUrl(productId) {
-  return `#product-${encodeURIComponent(productId)}`;
+  return `/products/${encodeURIComponent(productId)}`;
 }

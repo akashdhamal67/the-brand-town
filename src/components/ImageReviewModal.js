@@ -1,6 +1,6 @@
-import { PRODUCTS } from '../data/catalog.js';
+import { PRODUCTS } from '../data/catalog.js?v=2';
 import { Icons } from './Icons.js';
-import { renderPlaceholderMedia } from './ProductCard.js';
+import { renderPlaceholderMedia } from './ProductCard.js?v=5';
 import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 

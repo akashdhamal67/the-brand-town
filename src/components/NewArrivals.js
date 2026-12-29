@@ -1,5 +1,5 @@
-import { getMergedCatalog, hasRealPhoto } from '../data/liveCatalog.js';
-import { renderProductCard } from './ProductCard.js';
+import { getMergedCatalog, hasRealPhoto } from '../data/liveCatalog.js?v=2';
+import { renderProductCard } from './ProductCard.js?v=5';
 
 export function renderNewArrivals(state) {
   const rawArrivals = getMergedCatalog(state)

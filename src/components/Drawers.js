@@ -1,9 +1,8 @@
 import { BRAND } from '../data/brand.js';
-import { SIZE_OPTIONS } from '../data/catalog.js';
-import { getMergedCatalog, getSizeStock, getProductEffectivePrice } from '../data/liveCatalog.js';
+import { getMergedCatalog, getProductEffectivePrice, getProductUrl } from '../data/liveCatalog.js?v=2';
 import { NAV_LINKS } from '../data/navigation.js?v=3';
 import { Icons } from './Icons.js';
-import { renderPlaceholderMedia } from './ProductCard.js?v=3';
+import { renderPlaceholderMedia } from './ProductCard.js?v=5';
 import { renderImageReviewModal } from './ImageReviewModal.js?v=2';
 import { getCartTotalCount } from './Navbar.js';
 import { renderCheckoutModalContent, renderOrderHistorySection } from './CheckoutAndOrders.js?v=2';
@@ -44,17 +43,12 @@ export function computeBagSummary(bag, state = null) {
 export function renderOverlays(state) {
   const anyBackdrop = Boolean(
     state.activeDrawer ||
-      state.quickViewProductId ||
       state.searchOpen ||
       state.reviewOpen ||
       state.checkoutOpen
   );
   const catalog = getMergedCatalog(state);
   const productById = new Map(catalog.map((p) => [p.id, p]));
-  const qvProduct = state.quickViewProductId
-    ? productById.get(state.quickViewProductId)
-    : null;
-
   const q = state.searchQuery.trim().toLowerCase();
   const searchMatches = q
     ? catalog.filter(
@@ -92,32 +86,6 @@ export function renderOverlays(state) {
     taxAmountINR: taxAmount,
   };
   const bagFinalTotal = bagSummary.pricedSubtotal + calcShipFee + taxAmount;
-
-  let relatedProducts = [];
-  if (qvProduct) {
-    relatedProducts = catalog.filter(
-      (p) =>
-        p.id !== qvProduct.id &&
-        p.imageStatus === 'approved' &&
-        p.active !== false &&
-        (p.category === qvProduct.category ||
-          (p.categories && p.categories.some((c) => qvProduct.categories?.includes(c))))
-    ).slice(0, 4);
-    if (relatedProducts.length < 4) {
-      const seen = new Set([qvProduct.id, ...relatedProducts.map((r) => r.id)]);
-      for (const p of catalog) {
-        if (p.imageStatus === 'approved' && p.active !== false && !seen.has(p.id)) {
-          relatedProducts.push(p);
-          seen.add(p.id);
-          if (relatedProducts.length === 4) break;
-        }
-      }
-    }
-  }
-
-  const qvSizes = qvProduct?.sizes || SIZE_OPTIONS;
-  const activeQvSize = qvSizes.includes(state.detailSize) ? state.detailSize : qvSizes[0];
-  const qvSizeStock = qvProduct ? getSizeStock(qvProduct, activeQvSize) : 0;
 
   const whatsappOrderText = bagSummary.lines
     .map(
@@ -165,11 +133,9 @@ export function renderOverlays(state) {
               ? searchMatches
                   .map(
                     (p) => `
-                  <button
-                    type="button"
-                    style="text-align:left;"
-                    data-action="quick-view"
-                    data-product-id="${escapeHtml(p.id)}"
+                  <a
+                    href="${escapeHtml(getProductUrl(p))}"
+                    style="display:block;text-align:left;"
                   >
                     <div class="product-card__media product-card__media--studio">
                       ${
@@ -183,7 +149,7 @@ export function renderOverlays(state) {
                       <div class="product-card__title">${escapeHtml(p.title)}</div>
                       <div class="product-card__price">${escapeHtml(p.priceLabel)}</div>
                     </div>
-                  </button>
+                  </a>
                 `
                   )
                   .join('')
@@ -305,9 +271,10 @@ export function renderOverlays(state) {
                         attrs: `data-action="add-bag" data-product-id="${escapeHtml(item.id)}"`,
                       })}
                       ${renderCtaButton({
+                        tag: 'a',
+                        href: getProductUrl(item),
                         label: 'View Details',
                         size: 'xs',
-                        attrs: `data-action="quick-view" data-product-id="${escapeHtml(item.id)}"`,
                       })}
                     </div>
                   </div>
@@ -470,158 +437,6 @@ export function renderOverlays(state) {
         </div>
       </div>
     </aside>
-
-    <!-- Product Detail Experience Modal -->
-    <div
-      class="modal modal--detail ${qvProduct ? 'is-open' : ''}"
-      role="dialog"
-      aria-modal="true"
-      aria-label="${qvProduct ? escapeHtml(qvProduct.title) : 'Product Detail'}"
-    >
-      ${
-        qvProduct
-          ? `
-        <div class="modal-grid">
-          <div class="modal-media" style="background:#f4f4f4;">
-            ${
-              qvProduct.imageStatus === 'approved' && qvProduct.cleanImage
-                ? `<img src="${escapeHtml(qvProduct.cleanImage)}" alt="${escapeHtml(qvProduct.title)}" style="object-fit:contain;" />`
-                : renderPlaceholderMedia(qvProduct.title)
-            }
-          </div>
-          <div class="modal-body">
-            <div>
-              <div class="modal-close-row">
-                <span class="eyebrow">${escapeHtml(qvProduct.department)}</span>
-                <button type="button" class="icon-btn" aria-label="Close product view" data-action="close-overlays">
-                  ${Icons.close}
-                </button>
-              </div>
-              <h3 class="modal-title">${escapeHtml(qvProduct.title)}</h3>
-              <p class="modal-price">${escapeHtml(qvProduct.priceLabel)}</p>
-              <p class="modal-desc">${escapeHtml(qvProduct.description)}</p>
-
-              <div class="detail-controls">
-                <div class="detail-control-block">
-                  <div class="detail-label">
-                    <span>Size Selection</span>
-                    <span style="color:var(--color-text-subtle);">${
-                      qvProduct.stockBySize
-                        ? qvSizeStock <= 0
-                          ? `Size ${escapeHtml(activeQvSize)} out of stock`
-                          : `${qvSizeStock} available in size ${escapeHtml(activeQvSize)}`
-                        : escapeHtml(qvProduct.sizeNote || 'Confirmed in store')
-                    }</span>
-                  </div>
-                  <div class="size-pills">
-                    ${qvSizes
-                      .map(
-                        (sz) => `
-                      <button
-                        type="button"
-                        class="size-pill ${activeQvSize === sz ? 'is-active' : ''}"
-                        data-action="set-detail-size"
-                        data-size="${escapeHtml(sz)}"
-                      >
-                        ${escapeHtml(sz)}
-                      </button>
-                    `
-                      )
-                      .join('')}
-                  </div>
-                </div>
-
-                <div class="detail-control-block">
-                  <div class="detail-label">
-                    <span>Quantity</span>
-                  </div>
-                  <div class="qty-row">
-                    <button type="button" class="qty-btn" aria-label="Decrease quantity" data-action="detail-qty-dec">−</button>
-                    <span class="qty-val">${state.detailQty}</span>
-                    <button type="button" class="qty-btn" aria-label="Increase quantity" data-action="detail-qty-inc">+</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="modal-facts">
-                <div class="modal-fact-row">
-                  <span>Colour</span>
-                  <span style="text-align:right;">${escapeHtml(qvProduct.color || 'As photographed')}</span>
-                </div>
-                <div class="modal-fact-row">
-                  <span>Price Source</span>
-                  <span style="text-align:right;">${escapeHtml(qvProduct.priceSource)}</span>
-                </div>
-                <div class="modal-fact-row">
-                  <span>Instagram Post</span>
-                  <a href="${escapeHtml(qvProduct.sourcePostUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">
-                    View Original Reel ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:0.65rem;">
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.65rem;">
-                ${renderCtaButton({
-                  label: qvSizeStock <= 0 ? 'Out of Stock' : 'Add to Cart',
-                  block: true,
-                  attrs: `data-action="detail-add-cart" data-product-id="${escapeHtml(qvProduct.id)}"${qvSizeStock <= 0 ? ' disabled' : ''}`,
-                })}
-                ${renderCtaButton({
-                  label: 'Buy Now',
-                  block: true,
-                  attrs: `data-action="buy-now" data-product-id="${escapeHtml(qvProduct.id)}"${qvSizeStock <= 0 ? ' disabled' : ''}`,
-                })}
-              </div>
-              ${renderCtaButton({
-                label: state.wishlist.includes(qvProduct.id) ? 'Saved in Wishlist' : 'Save to Wishlist',
-                block: true,
-                attrs: `data-action="toggle-wishlist" data-product-id="${escapeHtml(qvProduct.id)}"`,
-              })}
-              ${renderCtaButton({
-                tag: 'a',
-                href: `./virtual-tryon.html?product=${qvProduct.id}&size=${encodeURIComponent(state.detailSize)}`,
-                label: '✨ AI Virtual Try-On',
-                block: true,
-              })}
-            </div>
-          </div>
-        </div>
-
-        ${
-          relatedProducts.length
-            ? `
-          <div class="related-strip">
-            <span class="eyebrow">Related From The Brand Town Catalogue</span>
-            <div class="related-grid">
-              ${relatedProducts
-                .map(
-                  (rp) => `
-                <button
-                  type="button"
-                  class="related-card"
-                  data-action="quick-view"
-                  data-product-id="${escapeHtml(rp.id)}"
-                >
-                  <div class="related-card__media">
-                    <img src="${escapeHtml(rp.cleanImage)}" alt="${escapeHtml(rp.title)}" loading="lazy" />
-                  </div>
-                  <div class="related-card__title">${escapeHtml(rp.title)}</div>
-                  <div class="related-card__price">${escapeHtml(rp.priceLabel)}</div>
-                </button>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-        `
-            : ''
-        }
-      `
-          : ''
-      }
-    </div>
 
     <!-- Checkout & Order Confirmation Modal -->
     <div

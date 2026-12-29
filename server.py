@@ -227,6 +227,13 @@ class BrandTownHandler(SimpleHTTPRequestHandler):
 
         if path in ("/shop", "/shop/"):
             self.path = "/shop.html"
+        elif path in ("/products", "/products/"):
+            self.send_response(HTTPStatus.FOUND)
+            self.send_header("Location", "/shop")
+            self.end_headers()
+            return
+        elif path in ("/product", "/product/") or (path.startswith("/products/") and len(path) > len("/products/")):
+            self.path = "/product.html"
         super().do_GET()
 
     def do_POST(self):

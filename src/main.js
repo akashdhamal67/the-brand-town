@@ -1,6 +1,6 @@
-import { store } from './state/store.js';
+import { store } from './state/store.js?v=2';
 import { BRAND } from './data/brand.js';
-import { getMergedCatalog, getSizeStock } from './data/liveCatalog.js';
+import { getMergedCatalog, getSizeStock } from './data/liveCatalog.js?v=2';
 import { renderCinematicIntro } from './components/CinematicIntro.js?v=2';
 import { renderNavbar, renderCampaignRibbon, getCartTotalCount } from './components/Navbar.js?v=3';
 import { renderHero } from './components/Hero.js?v=5';
@@ -12,14 +12,14 @@ import {
   getCatalogInitialCount,
   getCatalogBatchSize,
   MOBILE_CATALOG_BREAKPOINT,
-} from './components/FeaturedCatalog.js?v=6';
-import { renderProductCard } from './components/ProductCard.js?v=3';
-import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js?v=4';
+} from './components/FeaturedCatalog.js?v=8';
+import { renderProductCard } from './components/ProductCard.js?v=5';
+import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js?v=6';
 import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=5';
 import { renderBrandStory } from './components/BrandStory.js?v=5';
 import { renderVisitStore } from './components/VisitStore.js?v=5';
 import { renderFooter } from './components/Footer.js?v=6';
-import { renderOverlays, computeBagSummary } from './components/Drawers.js?v=4';
+import { renderOverlays, computeBagSummary } from './components/Drawers.js?v=6';
 import { computeImageAuditSummary, buildDownloadableHtmlReport } from './components/ImageReviewModal.js?v=2';
 import { Icons } from './components/Icons.js';
 import {
@@ -160,7 +160,6 @@ function syncBodyScrollLock(state) {
   const anyModal = Boolean(
     state.introOpen ||
       state.activeDrawer ||
-      state.quickViewProductId ||
       state.searchOpen ||
       state.reviewOpen ||
       state.checkoutOpen
@@ -557,7 +556,7 @@ function bindEvents() {
       store.closeOverlays();
       return;
     }
-    const noModalOpen = !(s.activeDrawer || s.quickViewProductId || s.searchOpen || s.reviewOpen || s.checkoutOpen);
+    const noModalOpen = !(s.activeDrawer || s.searchOpen || s.reviewOpen || s.checkoutOpen);
     if (noModalOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       const showroom = document.getElementById('showroom-3d');
       if (showroom) {
@@ -760,11 +759,6 @@ function bindEvents() {
       case 'refresh-orders':
         syncOrderHistory();
         break;
-      case 'quick-view':
-        if (productId && getMergedCatalog(store.getState()).some((p) => p.id === productId)) {
-          store.openQuickView(productId);
-        }
-        break;
       case 'showroom-prev':
         store.setShowroomIndex(store.getState().showroomIndex - 1, showroomTotal);
         break;
@@ -868,7 +862,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const urlProd = new URLSearchParams(window.location.search).get('product');
   if (urlProd) {
-    store.dismissIntro();
-    setTimeout(() => store.openQuickView(urlProd), 120);
+    window.location.replace(`/products/${encodeURIComponent(urlProd)}`);
   }
 });

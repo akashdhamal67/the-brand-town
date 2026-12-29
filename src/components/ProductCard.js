@@ -1,5 +1,6 @@
 import { Icons } from './Icons.js';
 import { renderCtaButton } from './CtaButton.js';
+import { getProductUrl } from '../data/liveCatalog.js?v=2';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderPlaceholderMedia(title = 'Photo coming soon', compact = false) {
@@ -20,16 +21,15 @@ export function renderProductCard(product, state) {
   const sizesText = Array.isArray(product.sizes) ? product.sizes.join(' · ') : 'In-store';
   const unavailable = product.active === false || product.stockStatus === 'out_of_stock';
   const hasSale = typeof product.salePriceINR === 'number' && typeof product.unitPrice === 'number' && product.salePriceINR > 0 && product.salePriceINR < product.unitPrice;
+  const productUrl = getProductUrl(product);
 
   return `
     <article class="product-card reveal" data-product-id="${escapeHtml(product.id)}">
       <div class="product-card__media product-card__media--studio">
-        <button
-          type="button"
+        <a
+          href="${escapeHtml(productUrl)}"
           class="product-card__media-link"
           aria-label="View details for ${escapeHtml(product.title)}"
-          data-action="quick-view"
-          data-product-id="${escapeHtml(product.id)}"
         >
           ${
             hasCleanImage
@@ -41,7 +41,7 @@ export function renderProductCard(product, state) {
                 />`
               : renderPlaceholderMedia(product.title)
           }
-        </button>
+        </a>
 
         ${
           unavailable
@@ -65,9 +65,10 @@ export function renderProductCard(product, state) {
 
         <div class="product-card__quickbar">
           ${renderCtaButton({
-            label: 'Quick View',
+            tag: 'a',
+            href: productUrl,
+            label: 'View',
             size: 'xs',
-            attrs: `data-action="quick-view" data-product-id="${escapeHtml(product.id)}"`,
           })}
           ${renderCtaButton({
             label: unavailable ? 'Out of Stock' : 'Add to Cart',
@@ -78,7 +79,7 @@ export function renderProductCard(product, state) {
             hasCleanImage
               ? renderCtaButton({
                   tag: 'a',
-                  href: `./virtual-tryon.html?product=${escapeHtml(product.id)}`,
+                  href: `/virtual-tryon.html?product=${encodeURIComponent(product.id)}`,
                   label: 'Try It On',
                   size: 'xs',
                   attrs: `aria-label="AI Virtual Try-On for ${escapeHtml(product.title)}"`,
@@ -94,14 +95,9 @@ export function renderProductCard(product, state) {
           ${product.isNewArrival ? '<span>New</span>' : ''}
         </div>
         <h3 class="product-card__title">
-          <button
-            type="button"
-            style="text-align:left;"
-            data-action="quick-view"
-            data-product-id="${escapeHtml(product.id)}"
-          >
+          <a href="${escapeHtml(productUrl)}">
             ${escapeHtml(product.title)}
-          </button>
+          </a>
         </h3>
         <p class="${priceClass}">
           ${

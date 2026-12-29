@@ -31,6 +31,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Minimalist slate-blue faux-leather jacket featuring a clean mandarin band collar, concealed placket, and straight tailored hem.',
+    slug: 'bt-slate-leather-jacket',
+    details: {
+      fabric: null,
+      fit: 'Tailored',
+      sleeve: 'Long sleeves',
+      neckline: 'Mandarin band collar',
+      closure: 'Concealed placket',
+      pockets: 'Two vertical side welt pockets',
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-black-leather-blazer',
@@ -59,6 +89,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Single-breasted black leather blazer-jacket with notched lapels and front flap pockets.',
+    slug: 'bt-black-leather-blazer',
+    details: {
+      fabric: null,
+      fit: 'Tailored',
+      sleeve: 'Long sleeves',
+      neckline: 'Notched lapels',
+      closure: 'Single-breasted button closure',
+      pockets: 'Two front flap pockets',
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-indigo-utility-denim',
@@ -88,6 +148,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Longline washed indigo denim utility jacket with four-pocket front, rope drawstring waist, and chest crest patch.',
+    slug: 'bt-indigo-utility-denim',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: 'Long sleeves',
+      neckline: 'Point collar',
+      closure: 'Snap-button front',
+      pockets: 'Four buttoned flap front pockets',
+      length: 'Longline',
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-ecru-denim-trucker',
@@ -117,6 +207,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Crisp off-white cotton denim trucker jacket with twin buttoned flap chest pockets and metal tack buttons.',
+    slug: 'bt-ecru-denim-trucker',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: 'Long sleeves',
+      neckline: 'Point collar',
+      closure: 'Metal tack buttons',
+      pockets: 'Twin buttoned flap chest pockets & two side welt pockets',
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-blush-utility-shacket',
@@ -145,6 +265,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Relaxed band-collar oversized shirt jacket in muted blush with twin angled patch pockets.',
+    slug: 'bt-blush-utility-shacket',
+    details: {
+      fabric: null,
+      fit: 'Relaxed, oversized',
+      sleeve: 'Long sleeves',
+      neckline: 'Band collar',
+      closure: 'Button front',
+      pockets: 'Twin angled patch pockets',
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-jeans-iceblue-wide',
@@ -174,6 +324,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'High-waisted ice-blue wash wide-leg denim with subtle front crease lines and relaxed drape.',
+    slug: 'bt-jeans-iceblue-wide',
+    details: {
+      fabric: null,
+      fit: 'Wide-leg, relaxed',
+      sleeve: null,
+      neckline: null,
+      closure: 'Button & zip fly',
+      pockets: 'Front curved pockets',
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-jeans-wideleg-vintage',
@@ -203,6 +383,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'High-rise double-button vintage indigo wide-leg jeans with classic contrast stitching.',
+    slug: 'bt-jeans-wideleg-vintage',
+    details: {
+      fabric: null,
+      fit: 'Wide-leg',
+      sleeve: null,
+      neckline: null,
+      closure: 'Double-button & zip fly',
+      pockets: 'Front scoop pockets & coin pocket',
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-jeans-ashgrey-wide',
@@ -232,6 +442,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Washed ash-grey wide-leg denim trousers with relaxed hip and straight full-length leg.',
+    slug: 'bt-jeans-ashgrey-wide',
+    details: {
+      fabric: null,
+      fit: 'Wide-leg, relaxed',
+      sleeve: null,
+      neckline: null,
+      closure: 'Button & zip fly',
+      pockets: 'Front scoop pockets & coin pocket',
+      length: 'Full-length',
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-trousers-ecru-wide',
@@ -260,6 +500,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Warm ecru straight-cut twill trousers with five-pocket styling and clean minimal finish.',
+    slug: 'bt-trousers-ecru-wide',
+    details: {
+      fabric: null,
+      fit: 'Straight-cut, wide-leg',
+      sleeve: null,
+      neckline: null,
+      closure: 'Button & zip fly',
+      pockets: 'Five-pocket styling',
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-sweatshirt-cobalt',
@@ -289,6 +559,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Cobalt-blue drop-shoulder crewneck sweatshirt featuring tonal portrait artwork and "One Time" print.',
+    slug: 'bt-sweatshirt-cobalt',
+    details: {
+      fabric: null,
+      fit: 'Drop-shoulder',
+      sleeve: 'Long sleeves',
+      neckline: 'Crewneck',
+      closure: 'Pullover',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-sweatshirt-mustard',
@@ -318,6 +618,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Ochre-mustard cropped fleece crewneck finished with serif "WINTER" chest embroidery.',
+    slug: 'bt-sweatshirt-mustard',
+    details: {
+      fabric: null,
+      fit: 'Drop-shoulder',
+      sleeve: 'Long sleeves',
+      neckline: 'Crewneck',
+      closure: 'Pullover',
+      pockets: null,
+      length: 'Cropped',
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-sweatshirt-dustyrose',
@@ -347,6 +677,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Dusty-rose cropped crewneck sweatshirt with four-panel monochrome print and ribbed mock collar.',
+    slug: 'bt-sweatshirt-dustyrose',
+    details: {
+      fabric: null,
+      fit: 'Drop-shoulder',
+      sleeve: 'Long sleeves',
+      neckline: 'Crewneck, ribbed mock collar',
+      closure: 'Pullover',
+      pockets: null,
+      length: 'Cropped',
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-knit-slate-striped',
@@ -376,6 +736,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Plush slate-blue angoora-finish knit pullover with contrast ivory and ochre sleeve stripes.',
+    slug: 'bt-knit-slate-striped',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: 'Long sleeves',
+      neckline: 'Mock neck',
+      closure: 'Pullover',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-pearl-knit-sweater',
@@ -405,6 +795,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Pastel-flecked cream fuzzy knit pullover accented with radiating neckline pearls.',
+    slug: 'bt-pearl-knit-sweater',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: 'Long sleeves',
+      neckline: 'Round neck',
+      closure: 'Pullover',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-knit-polkadot-cream',
@@ -434,6 +854,36 @@ export const PRODUCTS = [
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description:
       'Soft ivory brushed knit sweater patterned with oversized muted rose and slate-blue dots.',
+    slug: 'bt-knit-polkadot-cream',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: 'Long sleeves',
+      neckline: 'Mock neck',
+      closure: 'Pullover',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
 
   // =========================================================================
@@ -465,6 +915,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description: 'Stand-collar cognac zip leather jacket. Clean uncropped studio photograph pending.',
+    slug: 'bt-cognac-leather-jacket',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: 'Stand collar',
+      closure: 'Zip',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-camel-leather-shacket',
@@ -492,6 +972,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description: 'Point-collar camel leather shirt-jacket. Clean standalone photograph pending.',
+    slug: 'bt-camel-leather-shacket',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: 'Point collar',
+      closure: 'Buttoned',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-icewash-denim-varsity',
@@ -519,6 +1029,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description: 'Full-zip two-tone ice-wash denim jacket. Clean standalone photograph pending.',
+    slug: 'bt-icewash-denim-varsity',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: 'Full-zip',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-stockholm-sweatshirt',
@@ -546,6 +1086,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description: 'Black Stockholm 1989 arc-print sweatshirt. Uncropped studio photograph pending.',
+    slug: 'bt-stockholm-sweatshirt',
+    details: {
+      fabric: null,
+      fit: 'Oversized',
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-knit-charcoal-ombre',
@@ -573,6 +1143,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description: 'Charcoal-to-ivory ombré fuzzy knit pullover. Clean studio cutout pending.',
+    slug: 'bt-knit-charcoal-ombre',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: 'Pullover',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-black-denim-trucker',
@@ -600,6 +1200,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhCW-83NE_3/',
     description: 'Washed black button-down utility denim jacket. Clean product photo pending.',
+    slug: 'bt-black-denim-trucker',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: 'Button-down',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-black-shearling-leather',
@@ -627,6 +1257,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhCW-83NE_3/',
     description: 'Glossy black belted leather jacket with cream shearling collar. Clean photo pending.',
+    slug: 'bt-black-shearling-leather',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: 'Cream shearling collar',
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-varsity-jackets-duo',
@@ -654,6 +1314,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description: 'Cream script and crimson snap-front varsity jackets. Separate clean photos pending.',
+    slug: 'bt-varsity-jackets-duo',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: 'Snap-front (crimson jacket)',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-letterman-lavender',
@@ -681,6 +1371,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgzvhtYgakr/',
     description: 'Two-tone ivory and pastel lavender letterman jacket. Unobstructed flat/hanger photo pending.',
+    slug: 'bt-letterman-lavender',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-crop-sweatshirt-blue',
@@ -708,6 +1428,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhKxf1osCVu/',
     description: 'Powder-blue graphic crop sweatshirt. Clean photo without overlay banner pending.',
+    slug: 'bt-crop-sweatshirt-blue',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: 'Cropped',
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-crop-sweatshirt-crimson',
@@ -735,6 +1485,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhKxf1osCVu/',
     description: 'Crimson tonal-embossed crop sweatshirt. Clean photo without overlay pending.',
+    slug: 'bt-crop-sweatshirt-crimson',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: 'Cropped',
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-crop-sweatshirt-emerald',
@@ -762,6 +1542,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhKxf1osCVu/',
     description: 'Emerald cotton crewneck sweatshirt. Clean photo without overlay pending.',
+    slug: 'bt-crop-sweatshirt-emerald',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: 'Crewneck',
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-crop-hoodie-terracotta',
@@ -789,6 +1599,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhKxf1osCVu/',
     description: 'Terracotta hooded crop sweatshirt. Clean photo without overlay pending.',
+    slug: 'bt-crop-hoodie-terracotta',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: 'Hooded',
+      closure: null,
+      pockets: null,
+      length: 'Cropped',
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-fleece-hoodie-ivory',
@@ -816,6 +1656,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhCW-83NE_3/',
     description: 'Plush ivory sherpa-fleece zip hoodie. Clean standalone photo pending.',
+    slug: 'bt-fleece-hoodie-ivory',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: 'Hooded',
+      closure: 'Zip',
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-mens-graphic-tees',
@@ -843,6 +1713,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgnEHsUtTLt/',
     description: 'Graphic street print black tee & drop-shoulder cobalt tee. Unobstructed photos pending.',
+    slug: 'bt-mens-graphic-tees',
+    details: {
+      fabric: null,
+      fit: 'Drop-shoulder (cobalt tee)',
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-mens-wear-shirts',
@@ -870,6 +1770,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgzvhtYgakr/',
     description: 'Men’s shirts & cotton tees. Individual clean garment photos pending.',
+    slug: 'bt-mens-wear-shirts',
+    details: {
+      fabric: null,
+      fit: 'Oversized (shirts)',
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-tops-pearl-pinstripe',
@@ -897,6 +1827,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhCW-83NE_3/',
     description: 'Pearl-studded black blouse & pinstripe collar top. Clean individual photos pending.',
+    slug: 'bt-tops-pearl-pinstripe',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-tops-crimson-gingham',
@@ -924,6 +1884,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhCW-83NE_3/',
     description: 'Crimson fold-collar top & gingham shirt. Clean standalone photos pending.',
+    slug: 'bt-tops-crimson-gingham',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: 'Fold-collar (crimson top)',
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-tops-floral-olive',
@@ -951,6 +1941,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgzvhtYgakr/',
     description: 'Pink tie-dye & olive ruffled cami tops. Clean individual photos pending.',
+    slug: 'bt-tops-floral-olive',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-skirts-cream-denim',
@@ -978,6 +1998,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgzvhtYgakr/',
     description: 'Double-button pleated ecru midi skirt & washed denim skirts. Clean photos pending.',
+    slug: 'bt-skirts-cream-denim',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: 'Double-button (ecru skirt)',
+      pockets: null,
+      length: 'Midi (ecru skirt)',
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-womens-shorts-duo',
@@ -1005,6 +2055,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgzgMR8RNhg/',
     description: 'Belted charcoal denim shorts & contrast-piped shorts. Clean individual photos pending.',
+    slug: 'bt-womens-shorts-duo',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-purses-tritone-tote',
@@ -1032,6 +2112,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgzvhtYgakr/',
     description: 'Tri-tone structured satchel & cream tote bag. Clean standalone product photos pending.',
+    slug: 'bt-purses-tritone-tote',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-handbags-collection',
@@ -1059,6 +2169,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DhCW-83NE_3/',
     description: 'Crimson, tan & cobalt crossbody bags. Clean standalone product photos pending.',
+    slug: 'bt-handbags-collection',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
   {
     id: 'bt-customized-perfumes',
@@ -1086,6 +2226,36 @@ export const PRODUCTS = [
     highlightLabel: null,
     sourcePostUrl: 'https://www.instagram.com/p/DgzvhtYgakr/',
     description: 'In-store custom fragrance bar & crystal watches. Individual studio photos pending.',
+    slug: 'bt-customized-perfumes',
+    details: {
+      fabric: null,
+      fit: null,
+      sleeve: null,
+      neckline: null,
+      closure: null,
+      pockets: null,
+      length: null,
+    },
+    sizeAndFit: {
+      sizeChart: null,
+      modelHeight: null,
+      modelSize: null,
+    },
+    careInstructions: {
+      washing: null,
+      drying: null,
+      ironing: null,
+    },
+    deliveryAndReturns: {
+      deliveryTime: null,
+      charges: null,
+      returnExchangePolicy: null,
+    },
+    storeInfo: {
+      availability: 'Available in-store at The Brand Town, Pune',
+      address: 'Shop No. LG 10, East Court, Phoenix Marketcity, Viman Nagar, Pune.',
+      contact: '+91 94200 16870',
+    },
   },
 ];
 

@@ -33,6 +33,14 @@
     {
       "source": "/api/vton/session/:jobId",
       "destination": "/api/vton/session?jobId=:jobId"
+    },
+    {
+      "source": "/products/:slug",
+      "destination": "/product"
+    },
+    {
+      "source": "/products/:slug/",
+      "destination": "/product"
     }
   ]
 }
