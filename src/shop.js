@@ -4,7 +4,7 @@ import { FILTER_CATEGORIES } from './data/navigation.js?v=3';
 import { getMergedCatalog, getProductEffectivePrice, getSizeStock, hasRealPhoto } from './data/liveCatalog.js';
 import { renderNavbar, getCartTotalCount } from './components/Navbar.js?v=3';
 import { renderFooter } from './components/Footer.js?v=6';
-import { renderOverlays } from './components/Drawers.js?v=3';
+import { renderOverlays } from './components/Drawers.js?v=4';
 import { renderCtaButton } from './components/CtaButton.js';
 import { computeImageAuditSummary, buildDownloadableHtmlReport } from './components/ImageReviewModal.js?v=2';
 import {

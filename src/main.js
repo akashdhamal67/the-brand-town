@@ -12,14 +12,14 @@ import {
   getCatalogInitialCount,
   getCatalogBatchSize,
   MOBILE_CATALOG_BREAKPOINT,
-} from './components/FeaturedCatalog.js?v=5';
-import { renderProductCard } from './components/ProductCard.js?v=2';
+} from './components/FeaturedCatalog.js?v=6';
+import { renderProductCard } from './components/ProductCard.js?v=3';
 import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js?v=4';
 import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=5';
 import { renderBrandStory } from './components/BrandStory.js?v=5';
 import { renderVisitStore } from './components/VisitStore.js?v=5';
 import { renderFooter } from './components/Footer.js?v=6';
-import { renderOverlays, computeBagSummary } from './components/Drawers.js?v=3';
+import { renderOverlays, computeBagSummary } from './components/Drawers.js?v=4';
 import { computeImageAuditSummary, buildDownloadableHtmlReport } from './components/ImageReviewModal.js?v=2';
 import { Icons } from './components/Icons.js';
 import {

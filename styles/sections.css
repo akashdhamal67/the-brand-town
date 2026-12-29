@@ -462,31 +462,46 @@
   height: 15px;
 }
 
+.product-card__media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: inherit;
+}
+
 .product-card__quickbar {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 0.65rem 0.75rem;
+  padding: 0.5rem 0.45rem;
   background: rgba(255, 255, 255, 0.94);
   border-top: 1px solid var(--color-border);
-  display: flex;
+  display: none;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.32rem;
   transform: translateY(100%);
-  transition: transform 300ms var(--ease-editorial);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 300ms var(--ease-editorial), opacity 220ms ease;
 }
 
-.product-card:hover .product-card__quickbar,
-.product-card:focus-within .product-card__quickbar {
-  transform: translateY(0);
-}
-
-@media (hover: none) {
+@media (hover: hover) and (pointer: fine) {
   .product-card__quickbar {
+    display: flex;
+  }
+
+  .product-card:hover .product-card__quickbar,
+  .product-card:focus-within .product-card__quickbar {
     transform: translateY(0);
-    background: rgba(255, 255, 255, 0.9);
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 
@@ -723,6 +738,21 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .product-card__actions {
+    top: 0.45rem;
+    right: 0.45rem;
+  }
+
+  .card-icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .card-icon-btn svg {
+    width: 13px;
+    height: 13px;
   }
 
   .catalog-grid .product-card__quickbar {
@@ -3079,9 +3109,17 @@ main {
     min-width: 40px;
     min-height: 40px;
   }
+  .product-card__actions {
+    top: 0.45rem;
+    right: 0.45rem;
+  }
   .card-icon-btn {
-    width: 40px;
-    height: 40px;
+    width: 28px;
+    height: 28px;
+  }
+  .card-icon-btn svg {
+    width: 13px;
+    height: 13px;
   }
   .btn {
     min-height: 44px;
@@ -3632,27 +3670,6 @@ main {
   .mobile-slider-controls--dark .mobile-slider-arrow {
     border-color: var(--color-border-inverse);
     color: var(--color-text-inverse);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   14. PRODUCT CARD QUICKBAR — PILL CTA FIT
-   -------------------------------------------------------------------------- */
-.product-card__quickbar {
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.32rem;
-  padding: 0.5rem 0.45rem;
-}
-
-@media (max-width: 768px) {
-  .catalog-grid .product-card__quickbar,
-  .arrivals-grid .product-card__quickbar {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem;
-    padding: 0.36rem 0.3rem;
   }
 }
 

@@ -24,16 +24,24 @@ export function renderProductCard(product, state) {
   return `
     <article class="product-card reveal" data-product-id="${escapeHtml(product.id)}">
       <div class="product-card__media product-card__media--studio">
-        ${
-          hasCleanImage
-            ? `<img
-                src="${escapeHtml(product.cleanImage)}"
-                alt="${escapeHtml(product.title)}"
-                class="product-card__img product-card__img--studio"
-                loading="lazy" decoding="async"
-              />`
-            : renderPlaceholderMedia(product.title)
-        }
+        <button
+          type="button"
+          class="product-card__media-link"
+          aria-label="View details for ${escapeHtml(product.title)}"
+          data-action="quick-view"
+          data-product-id="${escapeHtml(product.id)}"
+        >
+          ${
+            hasCleanImage
+              ? `<img
+                  src="${escapeHtml(product.cleanImage)}"
+                  alt="${escapeHtml(product.title)}"
+                  class="product-card__img product-card__img--studio"
+                  loading="lazy" decoding="async"
+                />`
+              : renderPlaceholderMedia(product.title)
+          }
+        </button>
 
         ${
           unavailable
