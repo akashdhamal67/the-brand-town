@@ -603,6 +603,37 @@ function bindEvents() {
     }
   });
 
+  // Track touch vs mouse so real touch phones reveal card actions on first tap and open details on second tap
+  let lastPointerType = 'mouse';
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (e.pointerType) lastPointerType = e.pointerType;
+    },
+    { passive: true, capture: true }
+  );
+  document.addEventListener(
+    'click',
+    (e) => {
+      const card = e.target.closest('.product-card, .shop-card');
+      if (!card) {
+        document.querySelectorAll('.is-touch-revealed').forEach((el) => el.classList.remove('is-touch-revealed'));
+        return;
+      }
+      if (lastPointerType === 'touch' && e.target.closest('.product-card__media-link')) {
+        if (!card.classList.contains('is-touch-revealed')) {
+          e.preventDefault();
+          e.stopPropagation();
+          document.querySelectorAll('.is-touch-revealed').forEach((el) => {
+            if (el !== card) el.classList.remove('is-touch-revealed');
+          });
+          card.classList.add('is-touch-revealed');
+        }
+      }
+    },
+    true
+  );
+
   document.addEventListener('click', (e) => {
     const footerFilter = e.target.closest('.site-footer [data-filter-category]');
     if (footerFilter) {

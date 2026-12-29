@@ -482,7 +482,7 @@
   padding: 0.5rem 0.45rem;
   background: rgba(255, 255, 255, 0.94);
   border-top: 1px solid var(--color-border);
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
@@ -497,20 +497,16 @@
     visibility 260ms var(--ease-editorial);
 }
 
-@media (hover: hover), (any-hover: hover) {
-  .product-card__quickbar {
-    display: flex;
-  }
-
-  .product-card:hover .product-card__quickbar,
-  .product-card:focus-within .product-card__quickbar,
-  .shop-card:hover .product-card__quickbar,
-  .shop-card:focus-within .product-card__quickbar {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
+.product-card:hover .product-card__quickbar,
+.product-card:focus-within .product-card__quickbar,
+.product-card.is-touch-revealed .product-card__quickbar,
+.shop-card:hover .product-card__quickbar,
+.shop-card:focus-within .product-card__quickbar,
+.shop-card.is-touch-revealed .product-card__quickbar {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .quickbar-btn {
