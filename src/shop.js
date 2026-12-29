@@ -115,24 +115,51 @@ function renderShopCard(product) {
     ? 'shop-card__price'
     : 'shop-card__price shop-card__price--inquiry';
   const detailUrl = `/?product=${encodeURIComponent(product.id)}`;
+  const unavailable = product.active === false || product.stockStatus === 'out_of_stock';
+  const hasCleanImage = product.imageStatus === 'approved' && Boolean(product.cleanImage);
 
   return `
     <article class="shop-card" data-product-id="${escapeHtml(product.id)}">
-      <a
-        href="${escapeHtml(detailUrl)}"
-        class="shop-card__media"
-        data-action="quick-view"
-        data-product-id="${escapeHtml(product.id)}"
-        aria-label="View ${escapeHtml(product.title)}"
-      >
-        <img
-          src="${escapeHtml(product.cleanImage)}"
-          alt="${escapeHtml(product.title)}"
-          class="shop-card__img"
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
+      <div class="shop-card__media">
+        <a
+          href="${escapeHtml(detailUrl)}"
+          class="product-card__media-link"
+          data-action="quick-view"
+          data-product-id="${escapeHtml(product.id)}"
+          aria-label="View ${escapeHtml(product.title)}"
+        >
+          <img
+            src="${escapeHtml(product.cleanImage)}"
+            alt="${escapeHtml(product.title)}"
+            class="shop-card__img"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <div class="product-card__quickbar">
+          ${renderCtaButton({
+            label: 'Quick View',
+            size: 'xs',
+            attrs: `data-action="quick-view" data-product-id="${escapeHtml(product.id)}"`,
+          })}
+          ${renderCtaButton({
+            label: unavailable ? 'Out of Stock' : 'Add to Cart',
+            size: 'xs',
+            attrs: `data-action="add-bag" data-product-id="${escapeHtml(product.id)}"${unavailable ? ' disabled' : ''}`,
+          })}
+          ${
+            hasCleanImage
+              ? renderCtaButton({
+                  tag: 'a',
+                  href: `./virtual-tryon.html?product=${escapeHtml(product.id)}`,
+                  label: 'Try It On',
+                  size: 'xs',
+                  attrs: `aria-label="AI Virtual Try-On for ${escapeHtml(product.title)}"`,
+                })
+              : ''
+          }
+        </div>
+      </div>
 
       <div class="shop-card__body">
         <h2 class="shop-card__title">
