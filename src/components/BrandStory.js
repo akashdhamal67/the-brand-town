@@ -1,5 +1,3 @@
-import { BRAND } from '../data/brand.js';
-import { escapeHtml } from '../utils/html.js';
 
 export function renderBrandStory() {
   return `
@@ -9,15 +7,10 @@ export function renderBrandStory() {
           <div class="brand-story-visual reveal">
             <div class="brand-story-frame">
               <img
-                src="./assets/images/lookbook/storefront-new.png"
+                src="./assets/images/lookbook/storefront-new-clean.jpg"
                 alt="The Brand Town fashion store in Pune"
                 loading="lazy"
               />
-              <div class="brand-story-frame__overlay">
-                <div class="brand-seal brand-seal--lg">
-                  <img src="${escapeHtml(BRAND.logoImage)}" alt="${escapeHtml(BRAND.name)} Circular Logo" />
-                </div>
-              </div>
             </div>
           </div>
 
