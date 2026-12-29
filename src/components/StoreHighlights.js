@@ -1,5 +1,6 @@
 import { PRODUCTS } from '../data/catalog.js';
 import { hasRealPhoto } from '../data/liveCatalog.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderStoreHighlights() {
@@ -41,14 +42,11 @@ export function renderStoreHighlights() {
                 <h3 class="highlight-card__title">${escapeHtml(item.title)}</h3>
                 <p class="highlight-card__price">${escapeHtml(item.priceLabel)}</p>
                 <div style="margin-top: 0.75rem;">
-                  <button
-                    type="button"
-                    class="btn btn--ghost-light btn--sm"
-                    data-action="quick-view"
-                    data-product-id="${escapeHtml(item.id)}"
-                  >
-                    Inspect Piece
-                  </button>
+                  ${renderCtaButton({
+                    label: 'Inspect Piece',
+                    size: 'sm',
+                    attrs: `data-action="quick-view" data-product-id="${escapeHtml(item.id)}"`,
+                  })}
                 </div>
               </div>
             </article>

@@ -1,6 +1,7 @@
 import { PRODUCTS } from '../data/catalog.js';
 import { Icons } from './Icons.js';
 import { renderPlaceholderMedia } from './ProductCard.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function computeImageAuditSummary() {
@@ -67,12 +68,16 @@ export function renderImageReviewModal(state) {
           <h2 class="section-title" style="font-size:1.85rem;">Product Image Review Gallery & Report</h2>
         </div>
         <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-          <button type="button" class="btn btn--outline btn--sm" data-action="download-review-json">
-            Download JSON Report
-          </button>
-          <button type="button" class="btn btn--primary btn--sm" data-action="download-review-html">
-            Download HTML Comparison
-          </button>
+          ${renderCtaButton({
+            label: 'Download JSON Report',
+            size: 'sm',
+            attrs: 'data-action="download-review-json"',
+          })}
+          ${renderCtaButton({
+            label: 'Download HTML Comparison',
+            size: 'sm',
+            attrs: 'data-action="download-review-html"',
+          })}
           <button type="button" class="icon-btn" aria-label="Close review gallery" data-action="close-overlays">
             ${Icons.close}
           </button>

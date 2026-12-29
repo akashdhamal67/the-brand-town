@@ -1,5 +1,5 @@
 import { TRENDING_COLLECTIONS } from '../data/catalog.js';
-import { Icons } from './Icons.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderTrendingCollections() {
@@ -37,15 +37,15 @@ export function renderTrendingCollections() {
                 </div>
                 <div>
                   <p class="editorial-panel__note">${escapeHtml(col.note)}</p>
-                  <a
-                    href="#featured"
-                    class="btn btn--outline btn--sm"
-                    style="margin-top: 1rem;"
-                    data-filter-category="${escapeHtml(col.filterCategory)}"
-                  >
-                    View Collection
-                    ${Icons.arrowRight}
-                  </a>
+                  <div style="margin-top: 1rem;">
+                    ${renderCtaButton({
+                      tag: 'a',
+                      href: '#featured',
+                      label: 'View Collection',
+                      size: 'sm',
+                      attrs: `data-filter-category="${escapeHtml(col.filterCategory)}"`,
+                    })}
+                  </div>
                 </div>
               </div>
             </article>

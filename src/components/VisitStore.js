@@ -1,5 +1,6 @@
 import { BRAND } from '../data/brand.js';
 import { Icons } from './Icons.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderVisitStore() {
@@ -45,23 +46,21 @@ export function renderVisitStore() {
             </div>
 
             <div class="visit-store-cta-row">
-              <a
-                href="${escapeHtml(BRAND.whatsappHref)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--primary"
-              >
-                WhatsApp Store · ${escapeHtml(BRAND.phoneDisplay)}
-              </a>
-              <a
-                href="${escapeHtml(BRAND.instagramUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--outline"
-              >
-                ${Icons.instagram}
-                Instagram
-              </a>
+              ${renderCtaButton({
+                tag: 'a',
+                href: BRAND.whatsappHref,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                label: `WhatsApp Store · ${BRAND.phoneDisplay}`,
+              })}
+              ${renderCtaButton({
+                tag: 'a',
+                href: BRAND.instagramUrl,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                label: `${Icons.instagram}<span>Instagram</span>`,
+                rawLabel: true,
+              })}
             </div>
           </div>
 

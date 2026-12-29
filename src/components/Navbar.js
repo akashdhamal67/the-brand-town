@@ -1,5 +1,5 @@
 import { BRAND } from '../data/brand.js';
-import { NAV_LINKS, CAMPAIGN_RIBBON } from '../data/navigation.js';
+import { NAV_LINKS, CAMPAIGN_RIBBON } from '../data/navigation.js?v=2';
 import { Icons } from './Icons.js';
 import { escapeHtml } from '../utils/html.js';
 

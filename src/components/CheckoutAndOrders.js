@@ -1,5 +1,6 @@
 import { BRAND } from '../data/brand.js';
 import { Icons } from './Icons.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 import { INDIAN_STATES, formatOrderDate } from '../modules/payments.js';
 
@@ -27,9 +28,11 @@ export function renderOrderHistorySection(state) {
     <div class="orders-history-block">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
         <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:400;">Order History</h3>
-        <button type="button" class="quickbar-btn" data-action="refresh-orders">
-          ${state.ordersLoading ? 'Refreshing...' : 'Refresh'}
-        </button>
+        ${renderCtaButton({
+          label: state.ordersLoading ? 'Refreshing...' : 'Refresh',
+          size: 'xs',
+          attrs: 'data-action="refresh-orders"',
+        })}
       </div>
 
       ${
@@ -164,15 +167,21 @@ export function renderCheckoutModalContent(state, bagSummary, shippingInfo) {
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
-          <button type="button" class="btn btn--primary" data-action="open-drawer" data-drawer="account">
-            View Order History
-          </button>
-          <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
-            WhatsApp Store (${escapeHtml(BRAND.phoneDisplay)})
-          </a>
-          <button type="button" class="btn btn--outline" data-action="close-overlays">
-            Continue Shopping
-          </button>
+          ${renderCtaButton({
+            label: 'View Order History',
+            attrs: 'data-action="open-drawer" data-drawer="account"',
+          })}
+          ${renderCtaButton({
+            tag: 'a',
+            href: waUrl,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            label: `WhatsApp Store (${BRAND.phoneDisplay})`,
+          })}
+          ${renderCtaButton({
+            label: 'Continue Shopping',
+            attrs: 'data-action="close-overlays"',
+          })}
         </div>
       </div>
     `;
@@ -276,30 +285,25 @@ export function renderCheckoutModalContent(state, bagSummary, shippingInfo) {
           }
 
           <div class="checkout-actions-stack">
-            <button
-              type="button"
-              class="btn btn--primary"
-              data-action="pay-razorpay"
-              ${!onlineConfigured || !hasOnlinePayable || busy ? 'disabled' : ''}
-            >
-              ${
+            ${renderCtaButton({
+              label:
                 state.checkoutStatus === 'creating_order'
                   ? 'Creating Secure Order...'
                   : state.checkoutStatus === 'verifying'
                   ? 'Verifying Payment Signature...'
                   : hasOnlinePayable
                   ? `Pay Now Online · ₹${finalPayable.toLocaleString('en-IN')}`
-                  : 'Online Payment Requires Priced Items'
-              }
-            </button>
+                  : 'Online Payment Requires Priced Items',
+              block: true,
+              attrs: `data-action="pay-razorpay"${!onlineConfigured || !hasOnlinePayable || busy ? ' disabled' : ''}`,
+            })}
 
-            <button
-              type="submit"
-              class="btn btn--outline"
-              ${busy ? 'disabled' : ''}
-            >
-              Submit Store Reservation Request (Pay Pending)
-            </button>
+            ${renderCtaButton({
+              type: 'submit',
+              label: 'Submit Store Reservation Request (Pay Pending)',
+              block: true,
+              attrs: busy ? 'disabled' : '',
+            })}
           </div>
         </form>
 

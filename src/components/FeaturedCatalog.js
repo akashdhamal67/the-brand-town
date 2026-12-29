@@ -1,6 +1,7 @@
-import { FILTER_CATEGORIES } from '../data/navigation.js';
+import { FILTER_CATEGORIES } from '../data/navigation.js?v=2';
 import { getMergedCatalog, getProductEffectivePrice, hasRealPhoto } from '../data/liveCatalog.js';
-import { renderProductCard } from './ProductCard.js';
+import { renderProductCard } from './ProductCard.js?v=2';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 const NEW_ARRIVALS_ORDER = [
@@ -95,13 +96,11 @@ export function renderCatalogActions(totalCount, visibleCount) {
   return `
     <div class="catalog-actions" id="catalog-actions">
       <p class="catalog-actions__status">Showing ${shownCount} of ${totalCount} pieces</p>
-      <button
-        type="button"
-        class="btn btn--outline catalog-toggle-btn"
-        data-action="${allVisible ? 'catalog-show-less' : 'catalog-show-more'}"
-      >
-        ${allVisible ? 'SHOW LESS' : 'SHOW MORE'}
-      </button>
+      ${renderCtaButton({
+        label: allVisible ? 'Show Less' : 'Show More',
+        className: 'catalog-toggle-btn',
+        attrs: `data-action="${allVisible ? 'catalog-show-less' : 'catalog-show-more'}"`,
+      })}
     </div>
   `;
 }

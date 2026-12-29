@@ -2,7 +2,7 @@ export const NAV_LINKS = [
   { label: 'Home', href: '#hero', filter: null },
   { label: 'Shop', href: '#featured', filter: 'all' },
   { label: 'Collections', href: '#collections', filter: null },
-  { label: '3D Store', href: '#showroom-3d', filter: null },
+  { label: 'Style Gallery', href: '#showroom-3d', filter: null },
 ];
 
 export const CAMPAIGN_RIBBON = [

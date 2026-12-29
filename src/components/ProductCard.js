@@ -1,4 +1,5 @@
 import { Icons } from './Icons.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderPlaceholderMedia(title = 'Photo coming soon', compact = false) {
@@ -55,26 +56,25 @@ export function renderProductCard(product, state) {
         </div>
 
         <div class="product-card__quickbar">
-          <button
-            type="button"
-            class="quickbar-btn"
-            data-action="quick-view"
-            data-product-id="${escapeHtml(product.id)}"
-          >
-            Quick View
-          </button>
-          <button
-            type="button"
-            class="quickbar-btn"
-            data-action="add-bag"
-            data-product-id="${escapeHtml(product.id)}"
-            ${unavailable ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}
-          >
-            ${unavailable ? 'Out of Stock' : 'Add to Cart'}
-          </button>
+          ${renderCtaButton({
+            label: 'Quick View',
+            size: 'xs',
+            attrs: `data-action="quick-view" data-product-id="${escapeHtml(product.id)}"`,
+          })}
+          ${renderCtaButton({
+            label: unavailable ? 'Out of Stock' : 'Add to Cart',
+            size: 'xs',
+            attrs: `data-action="add-bag" data-product-id="${escapeHtml(product.id)}"${unavailable ? ' disabled' : ''}`,
+          })}
           ${
             hasCleanImage
-              ? `<a href="./virtual-tryon.html?product=${escapeHtml(product.id)}" class="quickbar-btn" aria-label="AI Virtual Try-On for ${escapeHtml(product.title)}">TRY IT ON</a>`
+              ? renderCtaButton({
+                  tag: 'a',
+                  href: `./virtual-tryon.html?product=${escapeHtml(product.id)}`,
+                  label: 'Try It On',
+                  size: 'xs',
+                  attrs: `aria-label="AI Virtual Try-On for ${escapeHtml(product.title)}"`,
+                })
               : ''
           }
         </div>

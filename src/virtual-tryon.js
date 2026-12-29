@@ -4,6 +4,7 @@ import { getMergedCatalog, getSizeStock, getProductEffectivePrice } from './data
 import { store } from './state/store.js';
 import { getCartTotalCount } from './components/Navbar.js';
 import { renderFooter } from './components/Footer.js';
+import { renderCtaButton } from './components/CtaButton.js';
 import { escapeHtml } from './utils/html.js';
 
 const DEFAULT_CURATED_MODELS = [
@@ -427,10 +428,16 @@ function render() {
         <nav class="nav-right-links" aria-label="Fitting Room Navigation">
           <a href="./index.html" class="nav-link">Home</a>
           <a href="./index.html#featured" class="nav-link">Shop</a>
-          <a href="./index.html#showroom-3d" class="nav-link">3D Store</a>
+          <a href="./index.html#showroom-3d" class="nav-link">Style Gallery</a>
           <a href="./index.html#featured" class="nav-link">Bag${bagCount ? ` (${bagCount})` : ''}</a>
         </nav>
-        <a href="./index.html" class="vton-mobile-back btn btn--outline btn--sm">Store</a>
+        ${renderCtaButton({
+          tag: 'a',
+          href: './index.html',
+          label: 'Store',
+          size: 'sm',
+          className: 'vton-mobile-back',
+        })}
       </div>
     </header>
 
@@ -449,16 +456,16 @@ function render() {
             ? `<div class="vton-error-box" role="alert">
                 <div>${escapeHtml(vtonState.error)}</div>
                 <div style="margin-top:0.65rem;">
-                  <a
-                    href="${escapeHtml(BRAND.whatsappHref)}?text=${encodeURIComponent(
+                  ${renderCtaButton({
+                    tag: 'a',
+                    href: `${BRAND.whatsappHref}?text=${encodeURIComponent(
                       `Hi The Brand Town, I'd like to try on "${selected?.title || 'this outfit'}" and get styling help.`
-                    )}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn--outline btn--sm"
-                  >
-                    Try via WhatsApp Store
-                  </a>
+                    )}`,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    label: 'Try via WhatsApp Store',
+                    size: 'sm',
+                  })}
                 </div>
               </div>`
             : ''
@@ -580,8 +587,17 @@ function render() {
                             <img src="${escapeHtml(vtonState.photoDataUrl)}" alt="Uploaded customer portrait preview" />
                           </div>
                           <div style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;">
-                            <label class="btn btn--outline btn--sm" for="vton-file-input" style="cursor:pointer;">Replace Photo</label>
-                            <button type="button" class="btn btn--outline btn--sm" data-action="vton-delete-photo">Remove / Delete My Photo</button>
+                            ${renderCtaButton({
+                              tag: 'label',
+                              htmlFor: 'vton-file-input',
+                              label: 'Replace Photo',
+                              size: 'sm',
+                            })}
+                            ${renderCtaButton({
+                              label: 'Remove / Delete My Photo',
+                              size: 'sm',
+                              attrs: 'data-action="vton-delete-photo"',
+                            })}
                           </div>`
                         : `<div class="vton-guidelines">
                             <strong>Photo Guidelines for Accurate Previews:</strong>
@@ -592,8 +608,18 @@ function render() {
                             </ul>
                           </div>
                           <div style="display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center;">
-                            <label class="btn btn--primary btn--sm" for="vton-file-input" style="cursor:pointer;">Upload From Gallery / Computer</label>
-                            <label class="btn btn--outline btn--sm" for="vton-camera-input" style="cursor:pointer;">Use Camera (Mobile)</label>
+                            ${renderCtaButton({
+                              tag: 'label',
+                              htmlFor: 'vton-file-input',
+                              label: 'Upload From Gallery / Computer',
+                              size: 'sm',
+                            })}
+                            ${renderCtaButton({
+                              tag: 'label',
+                              htmlFor: 'vton-camera-input',
+                              label: 'Use Camera (Mobile)',
+                              size: 'sm',
+                            })}
                           </div>`
                     }
                   </div>`
@@ -626,28 +652,16 @@ function render() {
             }
 
             <div style="display:flex;flex-direction:column;gap:0.65rem;margin-top:1.15rem;">
-              <button
-                type="button"
-                class="btn btn--primary"
-                style="width:100%;"
-                data-action="vton-generate"
-                ${isBusy ? 'disabled style="opacity:0.65;cursor:wait;"' : ''}
-              >
-                ${
-                  isBusy
-                    ? 'Creating Your Look...'
-                    : 'TRY IT ON'
-                }
-              </button>
-              <button
-                type="button"
-                class="btn btn--outline"
-                style="width:100%;"
-                data-action="vton-add-cart"
-                ${!selected || sizeStock <= 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}
-              >
-                ${sizeStock <= 0 ? `Size ${escapeHtml(activeSize)} Out of Stock` : `Add Selected Product to Cart (${escapeHtml(activeSize)})`}
-              </button>
+              ${renderCtaButton({
+                label: isBusy ? 'Creating Your Look...' : 'Try It On',
+                block: true,
+                attrs: `data-action="vton-generate"${isBusy ? ' disabled' : ''}`,
+              })}
+              ${renderCtaButton({
+                label: sizeStock <= 0 ? `Size ${activeSize} Out of Stock` : `Add Selected Product to Cart (${activeSize})`,
+                block: true,
+                attrs: `data-action="vton-add-cart"${!selected || sizeStock <= 0 ? ' disabled' : ''}`,
+              })}
             </div>
           </section>
         </div>
@@ -683,20 +697,39 @@ function render() {
                 </div>
 
                 <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;">
-                  <button type="button" class="btn btn--primary" data-action="vton-add-cart" ${sizeStock <= 0 ? 'disabled' : ''}>
-                    Add to Cart · ${escapeHtml(selected?.priceLabel || '')} (${escapeHtml(activeSize)})
-                  </button>
-                  <button type="button" class="btn btn--outline" data-action="vton-download">
-                    Download Result
-                  </button>
-                  <button type="button" class="btn btn--outline" data-action="vton-try-another">Try Another Product</button>
+                  ${renderCtaButton({
+                    label: `Add to Cart · ${selected?.priceLabel || ''} (${activeSize})`,
+                    attrs: `data-action="vton-add-cart"${sizeStock <= 0 ? ' disabled' : ''}`,
+                  })}
+                  ${renderCtaButton({
+                    label: 'Download Result',
+                    attrs: 'data-action="vton-download"',
+                  })}
+                  ${renderCtaButton({
+                    label: 'Try Another Product',
+                    attrs: 'data-action="vton-try-another"',
+                  })}
                   ${
                     vtonState.selectedMode === 'self'
-                      ? `<label for="vton-file-input" class="btn btn--outline" style="cursor:pointer;">Upload Another Photo</label>
-                         <button type="button" class="btn btn--outline" data-action="vton-delete-photo" style="border-color:#b91c1c;color:#991b1b;">Delete My Photo</button>`
-                      : `<button type="button" class="btn btn--outline" data-action="vton-try-another-model">Try Another Model</button>`
+                      ? `${renderCtaButton({
+                          tag: 'label',
+                          htmlFor: 'vton-file-input',
+                          label: 'Upload Another Photo',
+                        })}
+                         ${renderCtaButton({
+                           label: 'Delete My Photo',
+                           attrs: 'data-action="vton-delete-photo"',
+                         })}`
+                      : renderCtaButton({
+                          label: 'Try Another Model',
+                          attrs: 'data-action="vton-try-another-model"',
+                        })
                   }
-                  <a href="./index.html?product=${escapeHtml(selected?.id || '')}#featured" class="btn btn--outline">Return to Product</a>
+                  ${renderCtaButton({
+                    tag: 'a',
+                    href: `./index.html?product=${selected?.id || ''}#featured`,
+                    label: 'Return to Product',
+                  })}
                 </div>
               </section>`
             : ''

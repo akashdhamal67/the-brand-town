@@ -1,10 +1,10 @@
 import { store } from './state/store.js';
 import { BRAND } from './data/brand.js';
 import { getMergedCatalog, getSizeStock } from './data/liveCatalog.js';
-import { renderCinematicIntro } from './components/CinematicIntro.js';
-import { renderNavbar, renderCampaignRibbon, getCartTotalCount } from './components/Navbar.js';
-import { renderHero } from './components/Hero.js?v=3';
-import { renderTrendingCollections } from './components/TrendingCollections.js?v=3';
+import { renderCinematicIntro } from './components/CinematicIntro.js?v=2';
+import { renderNavbar, renderCampaignRibbon, getCartTotalCount } from './components/Navbar.js?v=2';
+import { renderHero } from './components/Hero.js?v=4';
+import { renderTrendingCollections } from './components/TrendingCollections.js?v=4';
 import {
   renderFeaturedCatalog,
   getFilteredProducts,
@@ -12,15 +12,15 @@ import {
   getCatalogInitialCount,
   getCatalogBatchSize,
   MOBILE_CATALOG_BREAKPOINT,
-} from './components/FeaturedCatalog.js?v=3';
-import { renderProductCard } from './components/ProductCard.js';
-import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js?v=3';
-import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=4';
+} from './components/FeaturedCatalog.js?v=4';
+import { renderProductCard } from './components/ProductCard.js?v=2';
+import { renderShowroom3D, getApprovedShowroomProducts } from './components/Showroom3D.js?v=4';
+import { renderShopTheLook, initShopTheLookVideos } from './components/ShopTheLook.js?v=5';
 import { renderBrandStory } from './components/BrandStory.js?v=3';
-import { renderVisitStore } from './components/VisitStore.js?v=3';
-import { renderFooter } from './components/Footer.js?v=4';
-import { renderOverlays, computeBagSummary } from './components/Drawers.js';
-import { computeImageAuditSummary, buildDownloadableHtmlReport } from './components/ImageReviewModal.js';
+import { renderVisitStore } from './components/VisitStore.js?v=4';
+import { renderFooter } from './components/Footer.js?v=5';
+import { renderOverlays, computeBagSummary } from './components/Drawers.js?v=2';
+import { computeImageAuditSummary, buildDownloadableHtmlReport } from './components/ImageReviewModal.js?v=2';
 import { Icons } from './components/Icons.js';
 import {
   validateCustomerForm,
@@ -40,7 +40,7 @@ import {
   animateIntroExit,
   initScrollAnimations,
 } from './modules/motion.js';
-import { initMobileSliders } from './modules/mobileSliders.js';
+import { initMobileSliders } from './modules/mobileSliders.js?v=2';
 
 let revealObserver = null;
 let cleanupParticles = () => {};

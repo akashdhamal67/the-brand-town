@@ -1,12 +1,13 @@
 import { BRAND } from '../data/brand.js';
 import { SIZE_OPTIONS } from '../data/catalog.js';
 import { getMergedCatalog, getSizeStock, getProductEffectivePrice } from '../data/liveCatalog.js';
-import { NAV_LINKS } from '../data/navigation.js';
+import { NAV_LINKS } from '../data/navigation.js?v=2';
 import { Icons } from './Icons.js';
-import { renderPlaceholderMedia } from './ProductCard.js';
-import { renderImageReviewModal } from './ImageReviewModal.js';
+import { renderPlaceholderMedia } from './ProductCard.js?v=2';
+import { renderImageReviewModal } from './ImageReviewModal.js?v=2';
 import { getCartTotalCount } from './Navbar.js';
-import { renderCheckoutModalContent, renderOrderHistorySection } from './CheckoutAndOrders.js';
+import { renderCheckoutModalContent, renderOrderHistorySection } from './CheckoutAndOrders.js?v=2';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 function renderThumbOrPlaceholder(product) {
@@ -297,9 +298,17 @@ export function renderOverlays(state) {
                   <div>
                     <div class="drawer-item__title">${escapeHtml(item.title)}</div>
                     <div class="drawer-item__meta">${escapeHtml(item.priceLabel)}</div>
-                    <div style="margin-top:0.6rem;display:flex;gap:0.75rem;">
-                      <button type="button" class="quickbar-btn" data-action="add-bag" data-product-id="${escapeHtml(item.id)}">Add to Cart</button>
-                      <button type="button" class="quickbar-btn" data-action="quick-view" data-product-id="${escapeHtml(item.id)}">View Details</button>
+                    <div style="margin-top:0.6rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+                      ${renderCtaButton({
+                        label: 'Add to Cart',
+                        size: 'xs',
+                        attrs: `data-action="add-bag" data-product-id="${escapeHtml(item.id)}"`,
+                      })}
+                      ${renderCtaButton({
+                        label: 'View Details',
+                        size: 'xs',
+                        attrs: `data-action="quick-view" data-product-id="${escapeHtml(item.id)}"`,
+                      })}
                     </div>
                   </div>
                   <button type="button" class="icon-btn" aria-label="Remove from wishlist" data-action="toggle-wishlist" data-product-id="${escapeHtml(item.id)}">
@@ -390,18 +399,24 @@ export function renderOverlays(state) {
               : ''
           }
           <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <button type="button" class="btn btn--primary" style="width:100%;" data-action="open-checkout">
-              Proceed to Checkout
-            </button>
-            <button type="button" class="btn btn--outline" style="width:100%;" data-action="close-overlays">
-              Continue Shopping
-            </button>
+            ${renderCtaButton({
+              label: 'Proceed to Checkout',
+              block: true,
+              attrs: 'data-action="open-checkout"',
+            })}
+            ${renderCtaButton({
+              label: 'Continue Shopping',
+              block: true,
+              attrs: 'data-action="close-overlays"',
+            })}
           </div>
         `
             : `
-          <button type="button" class="btn btn--outline" style="width:100%;" data-action="close-overlays">
-            Continue Shopping
-          </button>
+          ${renderCtaButton({
+            label: 'Continue Shopping',
+            block: true,
+            attrs: 'data-action="close-overlays"',
+          })}
         `
         }
       </div>
@@ -426,15 +441,23 @@ export function renderOverlays(state) {
           Inspect side-by-side before-and-after product photography, rejection notes, and export the full image processing report.
         </p>
         <div style="display:flex;flex-direction:column;gap:0.65rem;margin-top:1.1rem;">
-          <a href="./admin.html" class="btn btn--primary" style="width:100%;">
-            Open Admin Dashboard
-          </a>
-          <a href="./virtual-tryon.html" class="btn btn--outline" style="width:100%;">
-            TRY IT ON
-          </a>
-          <button type="button" class="btn btn--outline" style="width:100%;" data-action="open-review">
-            Open Image Review Gallery
-          </button>
+          ${renderCtaButton({
+            tag: 'a',
+            href: './admin.html',
+            label: 'Open Admin Dashboard',
+            block: true,
+          })}
+          ${renderCtaButton({
+            tag: 'a',
+            href: './virtual-tryon.html',
+            label: 'Try It On',
+            block: true,
+          })}
+          ${renderCtaButton({
+            label: 'Open Image Review Gallery',
+            block: true,
+            attrs: 'data-action="open-review"',
+          })}
         </div>
 
         <hr style="border:0;border-top:1px solid var(--color-border);margin-block:1.75rem;" />
@@ -539,38 +562,29 @@ export function renderOverlays(state) {
             </div>
 
             <div style="display:flex;flex-direction:column;gap:0.65rem;">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
-                <button
-                  type="button"
-                  class="btn btn--primary"
-                  data-action="detail-add-cart"
-                  data-product-id="${escapeHtml(qvProduct.id)}"
-                  ${qvSizeStock <= 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}
-                >
-                  ${qvSizeStock <= 0 ? 'Out of Stock' : 'Add to Cart'}
-                </button>
-                <button
-                  type="button"
-                  class="btn btn--neon"
-                  data-action="buy-now"
-                  data-product-id="${escapeHtml(qvProduct.id)}"
-                  ${qvSizeStock <= 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}
-                >
-                  Buy Now
-                </button>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.65rem;">
+                ${renderCtaButton({
+                  label: qvSizeStock <= 0 ? 'Out of Stock' : 'Add to Cart',
+                  block: true,
+                  attrs: `data-action="detail-add-cart" data-product-id="${escapeHtml(qvProduct.id)}"${qvSizeStock <= 0 ? ' disabled' : ''}`,
+                })}
+                ${renderCtaButton({
+                  label: 'Buy Now',
+                  block: true,
+                  attrs: `data-action="buy-now" data-product-id="${escapeHtml(qvProduct.id)}"${qvSizeStock <= 0 ? ' disabled' : ''}`,
+                })}
               </div>
-              <button
-                type="button"
-                class="btn btn--outline"
-                style="width:100%;"
-                data-action="toggle-wishlist"
-                data-product-id="${escapeHtml(qvProduct.id)}"
-              >
-                ${state.wishlist.includes(qvProduct.id) ? 'Saved in Wishlist' : 'Save to Wishlist'}
-              </button>
-              <a href="./virtual-tryon.html?product=${escapeHtml(qvProduct.id)}&amp;size=${encodeURIComponent(state.detailSize)}" class="btn btn--primary" style="width:100%;letter-spacing:0.12em;">
-                ✨ AI VIRTUAL TRY-ON
-              </a>
+              ${renderCtaButton({
+                label: state.wishlist.includes(qvProduct.id) ? 'Saved in Wishlist' : 'Save to Wishlist',
+                block: true,
+                attrs: `data-action="toggle-wishlist" data-product-id="${escapeHtml(qvProduct.id)}"`,
+              })}
+              ${renderCtaButton({
+                tag: 'a',
+                href: `./virtual-tryon.html?product=${qvProduct.id}&size=${encodeURIComponent(state.detailSize)}`,
+                label: '✨ AI Virtual Try-On',
+                block: true,
+              })}
             </div>
           </div>
         </div>

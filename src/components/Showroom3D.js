@@ -1,6 +1,6 @@
 import { SIZE_OPTIONS } from '../data/catalog.js';
 import { getMergedCatalog, getSizeStock } from '../data/liveCatalog.js';
-import { Icons } from './Icons.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function getApprovedShowroomProducts(state = null) {
@@ -24,28 +24,33 @@ export function renderShowroom3D(state) {
       <div class="container">
         <div class="explore-3d-banner reveal">
           <div>
-            <span class="eyebrow showroom-eyebrow">03 / Interactive 3D Experience</span>
+            <span class="eyebrow showroom-eyebrow">03 / Style in Motion</span>
             <h2 class="explore-3d-banner__title" id="showroom-heading">
-              Explore the 3D Store
+              Style in Motion
             </h2>
           </div>
           <div class="explore-3d-banner__right">
             <p class="section-subtitle" style="color:rgba(255,255,255,0.72);">
-              Inspect ${total} verified Brand Town garments in an architectural dark-room 3D gallery. Glide the camera between pieces, select your size, and add directly to bag.
+              Inspect ${total} verified Brand Town garments in our curated dark-room lookbook gallery. Browse piece by piece, select your size, and add directly to bag.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-              <a href="#showroom-stage" class="btn btn--neon btn--sm">
-                Enter 3D Gallery ${Icons.arrowRight}
-              </a>
-              <button type="button" class="btn btn--ghost-light btn--sm" data-action="toggle-showroom-fallback">
-                ${useFallback ? 'Switch to 3D Stage' : 'Simple Grid View'}
-              </button>
+              ${renderCtaButton({
+                tag: 'a',
+                href: '#showroom-stage',
+                label: 'Browse Gallery',
+                size: 'sm',
+              })}
+              ${renderCtaButton({
+                label: useFallback ? 'Switch to Carousel View' : 'Simple Grid View',
+                size: 'sm',
+                attrs: 'data-action="toggle-showroom-fallback"',
+              })}
             </div>
           </div>
         </div>
 
         <div class="showroom-layout">
-          <div class="showroom-stage showroom-stage--dark" id="showroom-stage" role="region" aria-label="3D Garment Display">
+          <div class="showroom-stage showroom-stage--dark" id="showroom-stage" role="region" aria-label="Interactive Garment Gallery">
             <div class="showroom-grid-bg" aria-hidden="true"></div>
             ${
               useFallback
@@ -165,32 +170,22 @@ export function renderShowroom3D(state) {
             </div>
 
             <div class="showroom-inspector__actions">
-              <button
-                type="button"
-                class="btn btn--neon"
-                style="width:100%;"
-                data-action="showroom-add-cart"
-                data-product-id="${escapeHtml(activeItem.id)}"
-                ${sizeStock <= 0 ? 'disabled' : ''}
-              >
-                ${sizeStock <= 0 ? `Size ${escapeHtml(selectedSize)} Out of Stock` : `Add to Cart · Size ${escapeHtml(selectedSize)}`}
-              </button>
-              <button
-                type="button"
-                class="btn btn--ghost-light"
-                style="width:100%;"
-                data-action="quick-view"
-                data-product-id="${escapeHtml(activeItem.id)}"
-              >
-                Full Product Details ${Icons.arrowRight}
-              </button>
-              <a
-                href="./virtual-tryon.html?product=${escapeHtml(activeItem.id)}&amp;size=${encodeURIComponent(selectedSize)}"
-                class="btn btn--ghost-light"
-                style="width:100%;"
-              >
-                TRY IT ON
-              </a>
+              ${renderCtaButton({
+                label: sizeStock <= 0 ? `Size ${selectedSize} Out of Stock` : `Add to Cart · Size ${selectedSize}`,
+                block: true,
+                attrs: `data-action="showroom-add-cart" data-product-id="${escapeHtml(activeItem.id)}"${sizeStock <= 0 ? ' disabled' : ''}`,
+              })}
+              ${renderCtaButton({
+                label: 'Full Product Details',
+                block: true,
+                attrs: `data-action="quick-view" data-product-id="${escapeHtml(activeItem.id)}"`,
+              })}
+              ${renderCtaButton({
+                tag: 'a',
+                href: `./virtual-tryon.html?product=${activeItem.id}&size=${encodeURIComponent(selectedSize)}`,
+                label: 'Try It On',
+                block: true,
+              })}
             </div>
           </aside>
         </div>

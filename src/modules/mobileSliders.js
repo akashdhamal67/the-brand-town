@@ -4,7 +4,6 @@ const SLIDER_SELECTORS = [
   '.arrivals-grid',
   '.trending-grid',
   '.catalog-grid',
-  '.looks-layout',
   '.highlights-grid',
 ];
 

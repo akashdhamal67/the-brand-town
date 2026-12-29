@@ -1,3 +1,4 @@
+import { renderCtaButton } from './components/CtaButton.js';
 import { escapeHtml } from './utils/html.js';
 
 const adminState = {
@@ -107,7 +108,7 @@ function renderAuthView() {
             ? `<div class="admin-alert">
                 <strong>Admin Authentication Not Configured:</strong> Configure <code>TBT_ADMIN_USERNAME</code> and <code>TBT_ADMIN_PASSWORD_HASH</code> in your server environment / <code>.env</code> file before signing in (generate hash via <code>python3 api/hash_password.py</code>).
               </div>
-              <a href="./index.html" class="btn btn--outline" style="width:100%;">← Return to Storefront</a>`
+              ${renderCtaButton({ tag: 'a', href: './index.html', label: 'Return to Storefront', block: true })}`
             : `<form id="admin-login-form" style="display:flex;flex-direction:column;gap:0.9rem;">
                 <div>
                   <label class="eyebrow" for="adm-user" style="display:block;margin-bottom:0.35rem;">Admin Username</label>
@@ -117,10 +118,15 @@ function renderAuthView() {
                   <label class="eyebrow" for="adm-pass" style="display:block;margin-bottom:0.35rem;">Password</label>
                   <input id="adm-pass" type="password" name="password" required autocomplete="current-password" class="admin-input" />
                 </div>
-                <button type="submit" class="btn btn--primary" style="width:100%;margin-top:0.35rem;" ${adminState.busy ? 'disabled' : ''}>
-                  ${adminState.busy ? 'Signing In...' : 'Sign In to Dashboard'}
-                </button>
-                <a href="./index.html" class="btn btn--outline" style="width:100%;">← Back to Storefront</a>
+                <div style="margin-top:0.35rem;">
+                  ${renderCtaButton({
+                    type: 'submit',
+                    label: adminState.busy ? 'Signing In...' : 'Sign In to Dashboard',
+                    block: true,
+                    attrs: adminState.busy ? 'disabled' : '',
+                  })}
+                </div>
+                ${renderCtaButton({ tag: 'a', href: './index.html', label: 'Back to Storefront', block: true })}
               </form>`
         }
       </section>
@@ -148,7 +154,7 @@ function renderOverviewTab() {
           <span class="eyebrow">Stock Monitoring</span>
           <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:400;">Low & Out-of-Stock Products</h2>
         </div>
-        <button type="button" class="btn btn--outline btn--sm" data-admin-tab="inventory">Manage Inventory</button>
+        ${renderCtaButton({ label: 'Manage Inventory', size: 'sm', attrs: 'data-admin-tab="inventory"' })}
       </div>
       ${
         ov.lowStockProducts.length
@@ -172,7 +178,7 @@ function renderOverviewTab() {
     <div class="admin-panel">
       <div class="admin-panel__head">
         <h2 style="font-family:var(--font-display);font-size:1.45rem;font-weight:400;">Service Readiness</h2>
-        <a href="/api/admin/backup" class="btn btn--primary btn--sm">Download JSON Backup</a>
+        ${renderCtaButton({ tag: 'a', href: '/api/admin/backup', label: 'Download JSON Backup', size: 'sm' })}
       </div>
       <div class="admin-form-grid">
         <div class="admin-alert" style="margin:0;">
@@ -205,7 +211,7 @@ function renderProductsTab() {
           <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:400;">Product Catalogue (${list.length})</h2>
           <input type="search" id="adm-prod-search" class="admin-input" style="width:240px;" placeholder="Filter by title, ID, category..." value="${escapeHtml(adminState.productQuery)}" />
         </div>
-        <button type="button" class="btn btn--primary btn--sm" data-action="new-product">+ Add Product</button>
+        ${renderCtaButton({ label: '+ Add Product', size: 'sm', attrs: 'data-action="new-product"' })}
       </div>
 
       <div class="admin-table-wrap">
@@ -222,8 +228,10 @@ function renderProductsTab() {
                 <td>${p.totalStock} (${escapeHtml(p.stockStatus)})</td>
                 <td><span class="admin-badge ${p.active ? 'admin-badge--ok' : 'admin-badge--bad'}">${p.active ? 'Active' : 'Unavailable'}</span></td>
                 <td style="white-space:nowrap;">
-                  <button type="button" class="btn btn--outline btn--sm" data-action="edit-product" data-id="${escapeHtml(p.id)}">Edit</button>
-                  <button type="button" class="btn btn--outline btn--sm" data-action="confirm-delete-product" data-id="${escapeHtml(p.id)}" style="margin-left:0.35rem;border-color:#b91c1c;color:#991b1b;">Delete</button>
+                  <div style="display:inline-flex;gap:0.35rem;align-items:center;">
+                    ${renderCtaButton({ label: 'Edit', size: 'xs', attrs: `data-action="edit-product" data-id="${escapeHtml(p.id)}"` })}
+                    ${renderCtaButton({ label: 'Delete', size: 'xs', attrs: `data-action="confirm-delete-product" data-id="${escapeHtml(p.id)}"` })}
+                  </div>
                 </td>
               </tr>`
               )
@@ -259,7 +267,7 @@ function renderInventoryTab() {
                 <td><input type="number" min="0" class="admin-stock-input" data-sz="XL" value="${p.stockBySize.XL ?? 0}" /></td>
                 <td><span class="admin-badge ${p.stockStatus === 'out_of_stock' ? 'admin-badge--bad' : p.stockStatus === 'low_stock' ? 'admin-badge--warn' : 'admin-badge--ok'}">${escapeHtml(p.stockStatus)}</span></td>
                 <td><input type="checkbox" data-active-chk ${p.active ? 'checked' : ''} aria-label="Product active" /></td>
-                <td><button type="button" class="btn btn--primary btn--sm" data-action="save-inventory" data-id="${escapeHtml(p.id)}">Save</button></td>
+                <td>${renderCtaButton({ label: 'Save', size: 'xs', attrs: `data-action="save-inventory" data-id="${escapeHtml(p.id)}"` })}</td>
               </tr>`
               )
               .join('')}
@@ -306,7 +314,7 @@ function renderOrdersTab() {
                     <td><strong>${fmtINR(o.totals?.finalTotalINR || 0)}</strong></td>
                     <td><span class="admin-badge ${o.paymentStatus === 'paid' ? 'admin-badge--ok' : o.paymentStatus === 'unpaid' ? 'admin-badge--bad' : 'admin-badge--warn'}">${escapeHtml(o.paymentStatus)}</span></td>
                     <td>${escapeHtml(o.orderStatus)}</td>
-                    <td><button type="button" class="btn btn--outline btn--sm" data-action="inspect-order" data-id="${escapeHtml(o.orderId)}">Manage</button></td>
+                    <td>${renderCtaButton({ label: 'Manage', size: 'xs', attrs: `data-action="inspect-order" data-id="${escapeHtml(o.orderId)}"` })}</td>
                   </tr>`
                   )
                   .join('')}
@@ -382,8 +390,8 @@ function renderSettingsTab() {
           </label>
         </div>
         <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <button type="submit" class="btn btn--primary btn--sm">Save Store Settings</button>
-          <a href="/api/admin/backup" class="btn btn--outline btn--sm">Export Full Backup (.json)</a>
+          ${renderCtaButton({ type: 'submit', label: 'Save Store Settings', size: 'sm' })}
+          ${renderCtaButton({ tag: 'a', href: '/api/admin/backup', label: 'Export Full Backup (.json)', size: 'sm' })}
         </div>
       </form>
     </div>
@@ -401,7 +409,7 @@ function renderAdminModals() {
         <div class="admin-modal">
           <div class="admin-panel__head">
             <h3 style="font-family:var(--font-display);font-size:1.55rem;">${isNew ? 'Add New Product' : `Edit ${escapeHtml(p.title)}`}</h3>
-            <button type="button" class="btn btn--outline btn--sm" data-action="close-admin-modal">Close</button>
+            ${renderCtaButton({ label: 'Close', size: 'sm', attrs: 'data-action="close-admin-modal"' })}
           </div>
           <form id="admin-product-form" data-is-new="${isNew ? '1' : '0'}" style="display:flex;flex-direction:column;gap:0.85rem;">
             <div class="admin-form-grid">
@@ -432,8 +440,8 @@ function renderAdminModals() {
               </div>
             </div>
             <div style="display:flex;gap:0.65rem;margin-top:0.5rem;">
-              <button type="submit" class="btn btn--primary btn--sm">Save Product</button>
-              <button type="button" class="btn btn--outline btn--sm" data-action="close-admin-modal">Cancel</button>
+              ${renderCtaButton({ type: 'submit', label: 'Save Product', size: 'sm' })}
+              ${renderCtaButton({ label: 'Cancel', size: 'sm', attrs: 'data-action="close-admin-modal"' })}
             </div>
           </form>
         </div>
@@ -448,8 +456,8 @@ function renderAdminModals() {
           <h3 style="font-family:var(--font-display);font-size:1.45rem;">Confirm Delete Product</h3>
           <p style="font-size:0.875rem;color:var(--color-text-muted);margin-top:0.65rem;">Remove <code>${escapeHtml(adminState.deleteConfirmId)}</code> from the active database catalogue?</p>
           <div style="display:flex;gap:0.65rem;margin-top:1.25rem;">
-            <button type="button" class="btn btn--primary btn--sm" style="background:#991b1b;border-color:#991b1b;" data-action="execute-delete-product" data-id="${escapeHtml(adminState.deleteConfirmId)}">Confirm Delete</button>
-            <button type="button" class="btn btn--outline btn--sm" data-action="close-admin-modal">Cancel</button>
+            ${renderCtaButton({ label: 'Confirm Delete', size: 'sm', attrs: `data-action="execute-delete-product" data-id="${escapeHtml(adminState.deleteConfirmId)}"` })}
+            ${renderCtaButton({ label: 'Cancel', size: 'sm', attrs: 'data-action="close-admin-modal"' })}
           </div>
         </div>
       </div>
@@ -466,7 +474,7 @@ function renderAdminModals() {
               <span class="eyebrow">Order ${escapeHtml(o.orderId)}</span>
               <h3 style="font-family:var(--font-display);font-size:1.5rem;">${escapeHtml(o.customer.fullName)} · ${fmtINR(o.totals?.finalTotalINR || 0)}</h3>
             </div>
-            <button type="button" class="btn btn--outline btn--sm" data-action="close-admin-modal">Close</button>
+            ${renderCtaButton({ label: 'Close', size: 'sm', attrs: 'data-action="close-admin-modal"' })}
           </div>
           <p style="font-size:0.8125rem;line-height:1.6;">
             <strong>Contact:</strong> ${escapeHtml(o.customer.phone)} · ${escapeHtml(o.customer.email)}<br />
@@ -486,7 +494,7 @@ function renderAdminModals() {
               <div><label class="eyebrow">Courier</label><input type="text" name="trackingCarrier" value="${escapeHtml(o.trackingCarrier || '')}" class="admin-input" placeholder="e.g. Delhivery / BlueDart" /></div>
               <div><label class="eyebrow">Tracking ID</label><input type="text" name="trackingId" value="${escapeHtml(o.trackingId || '')}" class="admin-input" placeholder="AWB / Tracking ID" /></div>
             </div>
-            <button type="submit" class="btn btn--primary btn--sm" style="align-self:flex-start;">Update Order & Tracking</button>
+            <div style="align-self:flex-start;">${renderCtaButton({ type: 'submit', label: 'Update Order & Tracking', size: 'sm' })}</div>
           </form>
 
           <div style="margin-top:1.25rem;border-top:1px solid var(--color-border);padding-top:1rem;">
@@ -557,8 +565,8 @@ function render() {
               </div>
             </div>
             <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-              <a href="./index.html" class="btn btn--outline btn--sm">View Storefront</a>
-              <button type="button" class="btn btn--outline btn--sm" data-action="admin-logout">Sign Out</button>
+              ${renderCtaButton({ tag: 'a', href: './index.html', label: 'View Storefront', size: 'sm' })}
+              ${renderCtaButton({ label: 'Sign Out', size: 'sm', attrs: 'data-action="admin-logout"' })}
             </div>
           </div>
           <nav class="admin-tabs" aria-label="Admin sections">

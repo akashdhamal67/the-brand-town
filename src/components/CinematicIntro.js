@@ -1,5 +1,5 @@
 import { BRAND } from '../data/brand.js';
-import { Icons } from './Icons.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderCinematicIntro(isOpen) {
@@ -34,14 +34,11 @@ export function renderCinematicIntro(isOpen) {
         </p>
 
         <div class="cinematic-intro__actions" data-intro-anim="cta">
-          <button
-            type="button"
-            class="btn btn--light btn--intro"
-            data-action="enter-store"
-          >
-            Enter the Store
-            ${Icons.arrowRight}
-          </button>
+          ${renderCtaButton({
+            label: 'Enter the Store',
+            size: 'lg',
+            attrs: 'data-action="enter-store"',
+          })}
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { BRAND } from '../data/brand.js';
-import { Icons } from './Icons.js';
+import { renderCtaButton } from './CtaButton.js';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderHero() {
@@ -28,19 +28,24 @@ export function renderHero() {
             <h1 class="hero__title">The Brand<br />Town</h1>
             <p class="hero__tagline-line">${escapeHtml(BRAND.tagline)}</p>
             <p class="hero__lead">
-              ${escapeHtml(BRAND.address)} Outerwear, streetwear denim, crop silhouettes, and curated everyday fashion with our interactive 3D showroom.
+              ${escapeHtml(BRAND.address)} Outerwear, streetwear denim, crop silhouettes, and curated everyday fashion — shop the latest styles in Pune.
             </p>
             <div class="hero__actions">
-              <a href="#featured" class="btn btn--light">
-                Shop Now
-                ${Icons.arrowRight}
-              </a>
-              <a href="#showroom-3d" class="btn btn--ghost-light">
-                Explore 3D Store
-              </a>
-              <button type="button" class="hero__replay-btn" data-action="replay-intro">
-                Replay Opening
-              </button>
+              ${renderCtaButton({
+                tag: 'a',
+                href: '#featured',
+                label: 'Shop Now',
+              })}
+              ${renderCtaButton({
+                tag: 'a',
+                href: '#showroom-3d',
+                label: 'Explore Style Gallery',
+              })}
+              ${renderCtaButton({
+                label: 'Replay Opening',
+                size: 'sm',
+                attrs: 'data-action="replay-intro"',
+              })}
             </div>
           </div>
 

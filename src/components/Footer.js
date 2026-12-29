@@ -1,9 +1,12 @@
 import { BRAND } from '../data/brand.js';
-import { NAV_LINKS, FILTER_CATEGORIES } from '../data/navigation.js';
+import { NAV_LINKS, FILTER_CATEGORIES } from '../data/navigation.js?v=2';
 import { escapeHtml } from '../utils/html.js';
 
 export function renderFooter() {
   const year = new Date().getFullYear();
+  const hoursMatch = BRAND.hours.match(/^(.*?)(\s*·\s*[\d+\s-]+)$/);
+  const hoursText = hoursMatch ? hoursMatch[1] : BRAND.hours;
+  const hoursSuffix = hoursMatch ? hoursMatch[2] : '';
 
   return `
     <footer class="site-footer" id="contact" role="contentinfo">
@@ -13,15 +16,12 @@ export function renderFooter() {
             <h2 class="footer-brand__title">${escapeHtml(BRAND.shortName)}</h2>
             <p class="footer-brand__tagline">${escapeHtml(BRAND.tagline)}</p>
             <p class="footer-brand__copy">
-              Contemporary apparel, outerwear, and accessories in Viman Nagar, Pune. Stage 1 & Step 2 studio catalog prepared for 3D showroom, live cart, payments, and virtual try-on.
-            </p>
-            <p class="footer-brand__copy" style="font-size:0.75rem;opacity:0.72;">
-              ${escapeHtml(BRAND.instagramSyncNote)}
+              Contemporary apparel, outerwear, and accessories in Viman Nagar, Pune.
             </p>
           </div>
 
           <div>
-            <h3 class="footer-col__title">Navigation & Audit</h3>
+            <h3 class="footer-col__title">Explore</h3>
             <ul class="footer-links">
               ${NAV_LINKS.map(
                 (l) => `
@@ -35,11 +35,6 @@ export function renderFooter() {
                 </li>
               `
               ).join('')}
-              <li>
-                <button type="button" data-action="open-review" style="text-align:left;text-decoration:underline;text-underline-offset:4px;">
-                  Product Image Review Gallery & Report
-                </button>
-              </li>
             </ul>
           </div>
 
@@ -74,14 +69,13 @@ export function renderFooter() {
                   Instagram: ${escapeHtml(BRAND.instagramHandle)} ↗
                 </a>
               </li>
-              <li>${escapeHtml(BRAND.hours)}</li>
+              <li>${escapeHtml(hoursText)}${hoursSuffix ? `<span class="footer-hours-phone">${escapeHtml(hoursSuffix)}</span>` : ''}</li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
           <span>© ${year} ${escapeHtml(BRAND.name)}, ${escapeHtml(BRAND.city)}. All rights reserved.</span>
-          <span>Studio Catalog · #F4F4F4 · 3:4 Verified Assets</span>
         </div>
       </div>
     </footer>
