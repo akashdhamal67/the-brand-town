@@ -123,11 +123,6 @@ export const store = {
     notify();
   },
 
-  reopenIntro() {
-    state.introOpen = true;
-    notify();
-  },
-
   setCategory(category) {
     state.activeCategory = category;
     state.featuredVisibleCount = null;

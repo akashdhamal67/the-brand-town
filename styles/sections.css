@@ -2638,21 +2638,6 @@ main {
   color: rgba(255, 255, 255, 0.92);
 }
 
-.hero__replay-btn {
-  padding: 0.72rem 1.15rem;
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  transition: color 180ms ease, border-color 180ms ease;
-}
-
-.hero__replay-btn:hover {
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
 /* Explore the 3D Store Banner (inside existing Step 3 #showroom-3d dark architectural section) */
 .explore-3d-banner {
   display: flex;

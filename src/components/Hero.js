@@ -41,11 +41,6 @@ export function renderHero() {
                 href: '#showroom-3d',
                 label: 'Explore Style Gallery',
               })}
-              ${renderCtaButton({
-                label: 'Replay Opening',
-                size: 'sm',
-                attrs: 'data-action="replay-intro"',
-              })}
             </div>
           </div>
 

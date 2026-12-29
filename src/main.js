@@ -3,7 +3,7 @@ import { BRAND } from './data/brand.js';
 import { getMergedCatalog, getSizeStock } from './data/liveCatalog.js';
 import { renderCinematicIntro } from './components/CinematicIntro.js?v=2';
 import { renderNavbar, renderCampaignRibbon, getCartTotalCount } from './components/Navbar.js?v=3';
-import { renderHero } from './components/Hero.js?v=4';
+import { renderHero } from './components/Hero.js?v=5';
 import { renderTrendingCollections } from './components/TrendingCollections.js?v=4';
 import {
   renderFeaturedCatalog,
@@ -680,10 +680,6 @@ function bindEvents() {
     switch (action) {
       case 'enter-store':
         dismissIntroWithMotion();
-        break;
-      case 'replay-intro':
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        store.reopenIntro();
         break;
       case 'set-category':
         store.setCategory(actionEl.getAttribute('data-category') || 'all');
